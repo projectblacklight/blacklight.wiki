@@ -1,0 +1,20 @@
+Ensure that you're on the master branch.  Run all  tests and ensure that they pass.
+<code>rake solr:spec</code>
+<code>rake solr:features</code>
+
+<ol>
+  <li>Create a frozen branch (version.number-frozen)</li>
+  <ul><li><code>git checkout -b v.#-frozen</code></li></ul>
+  <li>Update version number in /lib/blacklight.rb</li>
+  <li>Update the links in the readme files to point at the correct version</li>
+  <ul><li>README.rdoc and INSTALLATION_README.rdoc</li></ul>
+  <li>Create new tag and push it to GitHub</li>
+  <ul>
+    <li><code>git tag -a v#.#.# -m "Tagging Blacklight version #.#.#"</code></li>
+    <li><code>git push origin --tags</code></li>
+  </ul>
+  <li>Write a blog post with release notes at projectblacklight.org</li>
+  <li>Write emails announcing the release and linking the blog post to OSS4LIB, CODE4LIB, Blacklight Development</li>
+  <li>Change the topic of the Blacklight IRC channel</li>
+  <ul><li><code>/topic Welcome to #blacklight | http://projectblacklight.org | Blacklight #.# is released!</code></li></ul>
+</ol>
