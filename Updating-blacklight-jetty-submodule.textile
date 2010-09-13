@@ -1,0 +1,1 @@
+cd jetty ; git pull origin master ; cd .. ; git add jetty ; git commit -m "bump jetty to current master head"
