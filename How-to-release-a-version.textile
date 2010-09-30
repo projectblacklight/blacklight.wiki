@@ -5,7 +5,7 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
 <ol>
   <li>Create a frozen branch (version.number-frozen)</li>
   <ul><li><code>git checkout -b v.#-frozen</code></li></ul>
-  <li>Update version number in /lib/blacklight.rb</li>
+  <li>Update version number in /lib/blacklight.rb , under self.version </li>
   <li>Update the links in the readme files to point at the correct version</li>
   <ul><li>README.rdoc and INSTALLATION_README.rdoc</li></ul>
   <li>Create new tag and push it to GitHub</li>
