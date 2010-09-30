@@ -27,7 +27,7 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
 
  <li>Prepare announcement</li>
       <ul><li>Include URL to JIRA closed issues for version (Browse Project / Versions / click on version -- copy URL)</li>
-      <li>Include URL to github commits between tags (how? working on it</li>
+      <li>Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0     Replace with previous version and current release version tags. </li>
       </ul>
    <li>Announce</li>
    <ul>
