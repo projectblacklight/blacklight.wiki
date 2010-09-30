@@ -8,6 +8,7 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
   <li>Update version number in /lib/blacklight.rb , under self.version </li>
   <li>Update the links in the readme files to point at the correct version</li>
   <ul><li>README.rdoc (jrochkind can't find a version number in here 30Sep2010) and doc/README_README.rdoc</li></ul>
+  <li>And push your new frozen branch with these changes back to shared repo: <code>git push origin v.#-frozen</code>
   <li>Create new tag and push it to GitHub</li>
   <ul>
     <li><code>git tag -a v#.#.# -m "Tagging Blacklight version #.#.#"</code></li>
