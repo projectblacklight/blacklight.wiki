@@ -31,8 +31,8 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
       </ul>
    <li>Announce</li>
    <ul>
-  <li>Write a blog post with release notes at projectblacklight.org</li>
-  <li>Write emails announcing the release and linking the blog post to OSS4LIB, CODE4LIB, Blacklight Development</li>
+  <li>Write a blog post with release notes at projectblacklight.org (how?)</li>
+  <li>Write emails announcing the release and linking the blog post to OSS4LIB, CODE4LIB, Blacklight Development (jrochkind questions whether it's really neccesary to publisize every release all over the place? But blacklight listserv definitely, of course.)</li>
   <li>Change the topic of the Blacklight IRC channel</li>
   <ul><li><code>/topic Welcome to #blacklight | http://projectblacklight.org | Blacklight #.# is released!</code></li></ul>
    </ul>
