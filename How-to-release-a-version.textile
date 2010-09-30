@@ -19,8 +19,10 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
   </ul>
   <li>Fix JIRA to know about the release</li>
   <ul>
+     <li>Create a milestone in JIRA for the NEXT version (you may not have permission, ask Sean)
+     <li>Move any open tickets for released version to the next version:   Browse Project / Open Issues / Click on version / Bulk Change all Issues /  Edit / Change Fix Versions </li>
     <li>Mark milestone for release as released (how?)</li>
-    <li>Move any open tickets for released version to the next version (how?)</li>
+
    </ul>
 
 
