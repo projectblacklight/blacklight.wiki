@@ -26,7 +26,7 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
    </ul>
 
  <li>Prepare announcement</li>
-      <ul><li>Include URL to JIRA closed issues for version (Browse Project / Versions / click on version)</li>
+      <ul><li>Include URL to JIRA closed issues for version (Browse Project / Versions / click on version -- copy URL)</li>
       <li>Include URL to github commits between tags (how? working on it</li>
       </ul>
    <li>Announce</li>
