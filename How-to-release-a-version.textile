@@ -17,6 +17,13 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
     <li><code>git tag -a v#.#.# -m "Tagging Blacklight version #.#.#"</code></li>
     <li><code>git push origin --tags</code></li>
   </ul>
+  <li>Fix JIRA to know about the release</li>
+  <ul>
+    <li>Mark milestone for release as released (how?)</li>
+    <li>Move any open tickets for released version to the next version (how?)</li>
+   </ul>
+
+
   <li>Write a blog post with release notes at projectblacklight.org</li>
   <li>Write emails announcing the release and linking the blog post to OSS4LIB, CODE4LIB, Blacklight Development</li>
   <li>Change the topic of the Blacklight IRC channel</li>
