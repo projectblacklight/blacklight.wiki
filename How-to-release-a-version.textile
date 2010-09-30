@@ -25,9 +25,15 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
 
    </ul>
 
-
+ <li>Prepare announcement</li>
+      <ul><li>Include URL to JIRA closed issues for version (Browse Project / Versions / click on version)</li>
+      <li>Include URL to github commits between tags (how? working on it</li>
+      </ul>
+   <li>Announce</li>
+   <ul>
   <li>Write a blog post with release notes at projectblacklight.org</li>
   <li>Write emails announcing the release and linking the blog post to OSS4LIB, CODE4LIB, Blacklight Development</li>
   <li>Change the topic of the Blacklight IRC channel</li>
   <ul><li><code>/topic Welcome to #blacklight | http://projectblacklight.org | Blacklight #.# is released!</code></li></ul>
+   </ul>
 </ol>
