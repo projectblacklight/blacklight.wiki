@@ -6,10 +6,9 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
   <li>Create a frozen branch (version.number-frozen)</li>
   <ul><li><code>git checkout -b v.#-frozen</code></li></ul>
   <li>Update version number in /lib/blacklight.rb , under self.version </li>
-  <li>Update the links in the readme files to point at the correct version</li>
+  <li>Update the links in the readme files to point at the correct version (change "master" to version number)</li>
   <ul>
-    <li>README.rdoc (change master to version number in pre-req and readme install docs)</li>
-    <li>doc/README_INSTALLATION.rdoc (Fix instruction for version specific install to use new version)</li>
+    <li>README.rdoc AND doc/README_INSTALLATION.rdoc</li>
   </ul>
   <li>And push your new frozen branch with these changes back to shared repo: 
   <ul>
