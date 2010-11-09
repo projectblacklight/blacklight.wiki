@@ -1,4 +1,5 @@
-# Overview
+# Extending Modifying Blacklight Search Behavior
+
 Solr parameters used by for a given request can come from several different places. 
 
 * Solr request handler: solrconfig.xml in your solr config
@@ -43,12 +44,12 @@ The #solr_search_params method produces a Hash of key/value pairs, that will be 
 The #solr_search_params logic is meant to handle very common cases and patterns based on simple configuration options, usually set in the config/blacklight_config.rb file.  
 
 * Blacklight.config[:default_solr_params]
-** Default params sent to solr with every search, including the default :qt param, which determines which Solr request handler will be targetted. Some people like to use solrconfig.xml request handler defaults exclusively, and include only a :qt here; others find it more convenient to specify some defaults at teh application level here. 
+    * Default params sent to solr with every search, including the default :qt param, which determines which Solr request handler will be targetted. Some people like to use solrconfig.xml request handler defaults exclusively, and include only a :qt here; others find it more convenient to specify some defaults at the application level here. 
 * Blacklight.config[:search_fields]
-** An array of hashes, each of which defines a 'search field' which will be presented in a select menu in the BL user interface search box. These 'search fields' don't neccesarily correspond 1-to-1 with Solr fields. What they instead correspond to is Solr parameter over-rides that will be used for this BL UI search field.  Those over-rides are present here. 
-** You could simply chose a different :qt Solr request handler for each search field, which has it's own default parameters in teh sorlconfig.xml. This is what we started out doing with Solr, but found it led to much duplication of information in solrconfig.xml. 
-** You can continue using the same Solr request handler, but simply specify different parameters which will be included in the http query string sent to Solr here, with the :solr_parameters  key. This works fine, but some people don't like how it makes your Solr requests much longer/more complex in the Solr logs; and/or they prefer to control this Solr side instead of Application side. 
-** For the best of both worlds, although it's a bit confusing at first, you can use the :solr_local_parameters key to have parameters supplied to Solr using the Solr LocalParams syntax, which means they can be dollar-sign-prefixed references to variables defined in solrconfig.xml request handler. This is what the current example BL setup does. 
+   * An array of hashes, each of which defines a 'search field' which will be presented in a select menu in the BL user interface search box. These 'search fields' don't neccesarily correspond 1-to-1 with Solr fields. What they instead correspond to is Solr parameter over-rides that will be used for this BL UI search field.  Those over-rides are present here. 
+   * You could simply chose a different :qt Solr request handler for each search field, which has it's own default parameters in teh sorlconfig.xml. This is what we started out doing with Solr, but found it led to much duplication of information in solrconfig.xml. 
+   * You can continue using the same Solr request handler, but simply specify different parameters which will be included in the http query string sent to Solr here, with the :solr_parameters  key. This works fine, but some people don't like how it makes your Solr requests much longer/more complex in the Solr logs; and/or they prefer to control this Solr side instead of Application side. 
+* For the best of both worlds, although it's a bit confusing at first, you can use the :solr_local_parameters key to have parameters supplied to Solr using the Solr LocalParams syntax, which means they can be dollar-sign-prefixed references to variables defined in solrconfig.xml request handler. This is what the current example BL setup does. 
 
 So the default implementation of #solr_search_params takes these configured parameters, combines them with certain query parameters from the current users HTTP request to the BL app, and prepares a Hash of parameters that will be sent to solr. For common use patterns, this is all you need. 
 
