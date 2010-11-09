@@ -1,8 +1,9 @@
 # Overview
 The most confusing part of the Blacklight search behavior is the three levels on which search parameters may be set:
+
 * Solr
-* RSolr
-* Blacklight
+*  RSolr
+*  Blacklight
 
 The Solr [[Request Handlers|http://wiki.apache.org/solr/SolrRequestHandler]] may be configured in the [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] and are baked into the request handler itself.
 
