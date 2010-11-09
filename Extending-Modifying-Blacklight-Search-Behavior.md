@@ -1,11 +1,14 @@
 # Overview
-The most confusing part of the Blacklight search behavior is the three levels on which search parameters may be set:
+It can be confusing that the Solr parameters used by for a given request can come from several different places. 
 
-* Solr
-*  RSolr
-*  Blacklight
+* Solr request handler
+* Application logic
 
-The Solr [[Request Handlers|http://wiki.apache.org/solr/SolrRequestHandler]] may be configured in the [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] and are baked into the request handler itself.
+## Solr request handler
+
+The Solr [[Request Handlers|http://wiki.apache.org/solr/SolrRequestHandler]] may be configured in the [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] and are baked into the request handler itself. Depending on how you have blacklight configured, your app may be using the same Solr request handler for all searches, or may be using different request handlers for different "search fields".  
+
+The request handler is often set up with default parameters:
 
 ```xml
   <requestHandler name="standard" class="solr.SearchHandler" >
@@ -31,9 +34,26 @@ The Solr [[Request Handlers|http://wiki.apache.org/solr/SolrRequestHandler]] may
   </requestHandler>
 ```
 
-[[RSolr|https://github.com/mwmitchell/rsolr/]] and [[RSolr-ext|https://github.com/mwmitchell/rsolr-ext]] is the Ruby library Blacklight uses to communicate with the Solr server. These handle the mapping of Ruby structures into URL parameters for Solr, including [[mapping common English terms to Solr parameter names|https://github.com/mwmitchell/rsolr-ext/blob/master/lib/rsolr-ext/request.rb#L5]]. 
+## Application logic
 
-Finally, within Blacklight itself, the [[Blacklight::SolrHelper|https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr_helper.rb#L59]] module handles the application logic for combining application-wide configuration, controller-provided defaults, and user-supplied parameters.
+The logic Blacklight uses to determine Solr paramters for a given application request is in the [#solr_search_params method in the SolrHelper module|https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr_helper.rb#L59]. CatalogController extends SolrHelper, so the SolrHelper method becomes available in the CatalogController (and sometimes other controllers, if they extend SolrHelper too). 
+
+The #solr_search_params method produces a Hash of key/value pairs, that will be sent to an [[RSolr|https://github.com/mwmitchell/rsolr/]] object, which will convert the hash into query parameters for a Solr request. One confusing thing is that RSolr and  [[RSolr-ext|https://github.com/mwmitchell/rsolr-ext]] provide their own mappings from certain custom terms to Solr-recognized request parameters. For instance, a :per_page key in that hash will get mapped to the Solr &rows parameter -- but a :rows key will also.  We Blacklight developers have found that using these special RSolr "aliases" leads to confusion, as well as confusing bugs (if both :per_page and :rows are set in the hash, what happens can be hard to predict).  So we try to avoid using the special RSolr aliases, and just use ordinary Solr parameters in our hashes. But you may encounter older code that uses the RSolr aliases. 
+
+The #solr_search_params logic is meant to handle very common cases and patterns based on simple configuration options, usually set in the config/blacklight_config.rb file.  
+
+* Blacklight.config[:default_solr_params]
+** Default params sent to solr with every search, including the default :qt param, which determines which Solr request handler will be targetted. Some people like to use solrconfig.xml request handler defaults exclusively, and include only a :qt here; others find it more convenient to specify some defaults at teh application level here. 
+* Blacklight.config[:search_fields]
+** An array of hashes, each of which defines a 'search field' which will be presented in a select menu in the BL user interface search box. These 'search fields' don't neccesarily correspond 1-to-1 with Solr fields. What they instead correspond to is Solr parameter over-rides that will be used for this BL UI search field.  Those over-rides are present here. 
+** You could simply chose a different :qt Solr request handler for each search field, which has it's own default parameters in teh sorlconfig.xml. This is what we started out doing with Solr, but found it led to much duplication of information in solrconfig.xml. 
+** You can continue using the same Solr request handler, but simply specify different parameters which will be included in the http query string sent to Solr here, with the :solr_parameters  key. This works fine, but some people don't like how it makes your Solr requests much longer/more complex in the Solr logs; and/or they prefer to control this Solr side instead of Application side. 
+** For the best of both worlds, although it's a bit confusing at first, you can use the :solr_local_parameters key to have parameters supplied to Solr using the Solr LocalParams syntax, which means they can be dollar-sign-prefixed references to variables defined in solrconfig.xml request handler. This is what the current example BL setup does. 
+
+So the default implementation of #solr_search_params takes these configured parameters, combines them with certain query parameters from the current users HTTP request to the BL app, and prepares a Hash of parameters that will be sent to solr. For common use patterns, this is all you need. 
+
+But sometimes you want to add some custom logic to #solr_search_params to come up with the solr params Hash in different ways. Typically to support a new UI feature of some kind, either in your local app or in a Blacklight add-on plugin you are developing. 
+
 
 # Extending Blacklight::SolrHelper#solr_search_params
 
@@ -55,12 +75,16 @@ Within the controller itself, you can provide an alternative #solr_search_params
 require_dependency 'vendor/plugins/blacklight/app/controllers/catalog_controller.rb'
 class CatalogController < ApplicationController 
   def solr_search_params(extra_controller_params={})
-    solr_parameters = super extra_controller_params
+    solr_parameters = super(extra_controller_params)
     # add custom logic here
+    # solr_parameters[:something] = "something" if something
+    # solr_parameters.delete(:some_key) if something_else
     return solr_parameters
   end
 end
 ```
+
+Note that it's important to call 'super' both to start with the default logic, which you probably don't want to disable -- but also to avoid accidentally disabling any logic added by other features or add-ons that may be installed. 
 
 ## The better approach
 
@@ -91,6 +115,31 @@ module MyApplication::SolrHelper::Authz
   end
 end
 ```
+
+## Yet another approach
+
+The behavior above counts on "Rails Engines" loading the original CatalogController from the BL plugin, as well as loading your local CatalogController, and merging them together.  It also counts on them being loaded in the right order. This sometimes works kind of weirdly, especially with Rails "rapid development " mode where classes are reloaded on any request. It's also not entirely clear how this will work in Rails 3. Here's another way to add on a module to a class defined somewhere else. 
+
+Any .rb file in config/initializers will get executed on application start up. So in any file in there, add this:
+
+```
+CatalogController.class_eval do 
+   include  MyApplication::SolrHelper::Authz # for instance
+end
+```
+
+Except, oops, that too will have problems with Rails development-mode class reloading. So somewhat more complicated attempt at a general purpose solution that will work making as few assumptions as possible about the current class reloading behavior:
+
+```
+ActionController::Dispatcher.to_prepare do 
+   unless CatalogController.kind_of?(  MyApplication::SolrHelper::Authz (
+     CatalogController.class_eval do 
+        include  MyApplication::SolrHelper::Authz # for instance
+     end
+   end
+end
+
+
 
 ## Other examples
 
