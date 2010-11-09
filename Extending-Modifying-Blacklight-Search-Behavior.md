@@ -39,7 +39,7 @@ The request handler is often set up with default parameters:
 
 The logic Blacklight uses to determine Solr paramters for a given application request is in the [[#solr_search_params method in the SolrHelper module|https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr_helper.rb#L59]]. `CatalogController` extends `SolrHelper`, so the SolrHelper method becomes available in the `CatalogController` (and sometimes other controllers, if they extend `SolrHelper` too). 
 
-The `#solr_search_params` method produces a `Hash` of key/value pairs, that will be sent to an [[RSolr|https://github.com/mwmitchell/rsolr/]] object, which will convert the hash into query parameters for a Solr request. One confusing thing is that RSolr and  [[RSolr-ext|https://github.com/mwmitchell/rsolr-ext]] provide their own mappings from certain custom terms to Solr-recognized request parameters. For instance, a :per_page key in that hash will get mapped to the Solr &rows parameter -- but a `:rows` key will also.  We Blacklight developers have found that using these special RSolr "aliases" leads to confusion, as well as confusing bugs (if both `:per_page` and `:rows` are set in the hash, what happens can be hard to predict).  So we try to avoid using the special RSolr aliases, and just use ordinary Solr parameters in our hashes. But you may encounter older code that uses the RSolr aliases. 
+The `#solr_search_params` method produces a `Hash` of key/value pairs, that will be sent to an [[RSolr|https://github.com/mwmitchell/rsolr/]] object, which will convert the hash into query parameters for a Solr request. One confusing thing is that RSolr and  [[RSolr-ext|https://github.com/mwmitchell/rsolr-ext]] provide their own mappings from certain custom terms to Solr-recognized request parameters. For instance, a `:per_page` key in that hash will get mapped to the Solr `&rows` parameter -- but a `:rows` key will also.  We Blacklight developers have found that using these special RSolr "aliases" leads to confusion, as well as confusing bugs (if both `:per_page` and `:rows` are set in the hash, what happens can be hard to predict).  So we try to avoid using the special RSolr aliases, and just use ordinary Solr parameters in our hashes. But you may encounter older code that uses the RSolr aliases. 
 
 The `#solr_search_params` logic is meant to handle very common cases and patterns based on simple configuration options, usually set in the `config/blacklight_config.rb` file.  
 
@@ -144,7 +144,7 @@ end
 
 ## Other examples
 
-In addition to providing this behavior locally, some Blacklight plugins also extend the #solr_search_params:
+In addition to providing this behavior locally, some Blacklight plugins also extend the `#solr_search_params`:
 
 * [[Blacklight Range Limit|https://github.com/projectblacklight/blacklight_range_limit/blob/master/lib/blacklight_range_limit/controller_override.rb]]
 
