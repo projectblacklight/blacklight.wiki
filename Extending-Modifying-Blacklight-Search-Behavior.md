@@ -123,7 +123,7 @@ The behavior above counts on "Rails Engines" loading the original CatalogControl
 
 Any .rb file in config/initializers will get executed on application start up. So in any file in there, add this:
 
-```
+```ruby
 CatalogController.class_eval do 
    include  MyApplication::SolrHelper::Authz # for instance
 end
@@ -131,7 +131,7 @@ end
 
 Except, oops, that too will have problems with Rails development-mode class reloading. So somewhat more complicated attempt at a general purpose solution that will work making as few assumptions as possible about the current class reloading behavior:
 
-```
+```ruby
 ActionController::Dispatcher.to_prepare do 
    unless CatalogController.kind_of?(  MyApplication::SolrHelper::Authz (
      CatalogController.class_eval do 
@@ -139,7 +139,7 @@ ActionController::Dispatcher.to_prepare do
      end
    end
 end
-
+```
 
 
 ## Other examples
