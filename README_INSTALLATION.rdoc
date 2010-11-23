@@ -1,10 +1,8 @@
 = Installing Blacklight 
 
-Please see {README_PROJECT.rdoc}[https://github.com/projectblacklight/blacklight/blob/master/doc/README_PROJECT.rdoc] for main information about this project and plugin.
+Please see [[PRE-REQUISITES]] for pre-requisites Blacklight needs.
 
-Please see {PRE-REQUISITES.rdoc}[https://github.com/projectblacklight/blacklight/blob/master/doc/PRE-REQUISITES.rdoc] for pre-requisites Blacklight needs.
-
-Please see {README_SOLR.rdoc}[https://github.com/projectblacklight/blacklight/blob/master/doc/README_SOLR.rdoc] for information about setting up and configuring SOLR (http://lucene.apache.org/solr).
+Please see [[README_SOLR]] for information about setting up and configuring SOLR (http://lucene.apache.org/solr).
 
 
 Note: these instructions apply to releases 2.5.0 and above.
