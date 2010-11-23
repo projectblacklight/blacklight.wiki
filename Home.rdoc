@@ -4,18 +4,18 @@ Blacklight is a free and open source ruby-on-rails based discovery interface (a.
 
 * [[Prerequisites|PRE REQUISITES]]
 * [[Installing Blacklight|README_INSTALLATION]]
-* [[Solr in Blacklight]]
+* [[Solr in Blacklight| README_SOLR]]
 * [[Running Blacklight in Production Mode|README_PRODUCTION]]
 
 = Customizing Blacklight
 
-* [[Introduction|Customizing Blacklight]]
+* [[Introduction|CUSTOMIZING]]
 * [[Extending Modifying Blacklight Search Behavior]]
 * [[Atom Responses]]
 
 = Contributing to Blacklight
 
-* [[Contributing to Blacklight]]
+* [[Contributing to Blacklight|README_GIT]]
 * [[How to release a version]]
 * [[testing]]
 * [[Updating blacklight jetty submodule]]
