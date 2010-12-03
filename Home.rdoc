@@ -13,6 +13,7 @@ Blacklight is a free and open source ruby-on-rails based discovery interface (a.
 * [[Extending Modifying Blacklight Search Behavior]]
 * [[Atom Responses]]
 * [[User authentication]]
+* [[Blacklight Add-ons]]
 
 = Contributing to Blacklight
 
