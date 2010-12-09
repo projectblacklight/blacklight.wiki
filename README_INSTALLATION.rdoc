@@ -11,10 +11,10 @@ Note: these instructions apply to releases 2.5.0 and above.
 Blacklight uses a new Rails feature called "templates". To install the Blacklight plugin into a new Rails application, run the following command (be sure to answer all of the installation questions):
 
 ===Installing Blacklight latest tagged version (recommended):
-  rails ./blacklight-app -m https://github.com/projectblacklight/blacklight/raw/v[version]/template.rb
+  rails ./blacklight-app -m http://projectblacklight.org/templates/latest.rb [or http://projectblacklight.org/templates/[x-y-z].rb for specific versions]
 
 === Installing the "trunk", or master branch:
-  rails ./blacklight-app -m https://github.com/projectblacklight/blacklight/raw/master/template.rb
+  rails ./blacklight-app -m http://projectblacklight.org/templates/master.rb
 
 After the installation process, make note of the instructions for starting Solr and indexing data. Blacklight depends on Solr so be sure it is running.
 Start Solr
