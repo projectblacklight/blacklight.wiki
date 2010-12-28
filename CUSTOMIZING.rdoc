@@ -13,7 +13,7 @@ As a Rails Engine, you can easily override views in your app. To see what views 
 
 Once you find the view you'd like to change, copy the source code from the plugin view (optional) into a new file, with the same name and path in your own app/views directory.
 
-It's best to over-ride as little as possible, to maximize your forward compatibility. Either a pretty small focused partial template; or a larger template which itself mostly calls out to helper functions or partial templates, so you're over-ridden version can call out to those same helpers or partial templates housed in blacklight core code. 
+It's best to over-ride as little as possible, to maximize your forward compatibility. Either a pretty small focused partial template; or a larger template which itself mostly calls out to helper functions or partial templates, so your over-ridden version can call out to those same helpers or partial templates housed in blacklight core code. 
 
 ==Overriding Controllers
 
