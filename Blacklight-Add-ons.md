@@ -6,6 +6,8 @@ This includes an advanced search plugin; a CQL search plugin; and a fancy GUI da
 
 Look around in the Blacklight github area for these: [[https://github.com/projectblacklight]]
 
+(Not all 'stable' add-ons neccesarily need to be in Blacklight github areas; if others come to exist that the community deems stable, feel free to add them here.)
+
 
 ## Unstable/Experimental
 
