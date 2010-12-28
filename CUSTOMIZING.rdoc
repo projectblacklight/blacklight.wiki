@@ -5,6 +5,8 @@ There are lots of way to override specific behaviors and views in Blacklight. On
 
 If you find that there is no other way to make your customization, please describe your problem on the mailing list: http://groups.google.com/group/blacklight-development -- we'll do the best we can to help out, and even make changes to Blacklight as needed.
 
+It's best to over-ride as little as possible, to maximize your forward compatibility. Either a pretty small focused partial template; or a larger template which itself mostly calls out to helper functions or partial templates, so you're over-ridden version can call out to those same helpers or partial templates housed in blacklight core code. 
+
 ==Overriding Views (templates and partials)
 As a Rails Engine, you can easily override views in your app. To see what views are available, look here:
   vendor/plugins/blacklight/app/views/
