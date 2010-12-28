@@ -4,6 +4,29 @@ Blacklight is bundled with the [[Authlogic|https://github.com/binarylogic/authlo
 
 ## Extending the User model
 
+## Customizing Authentication
+
+The default AuthLogic authentication is a username and password against the database.  
+
+One way to customize this behavior, for instance to support some kind of enterprise Single-Sign On, is to over-ride certain methods in the UserSessionsController.  (See "overriding controllers" in [[CUSTOMIZING]]).
+
+* UserSessionsController#new
+    * displays login form. Instead of over-riding the whole action (which doesn't do much), you can also just over-ride the app/views/user_sessions/new.html.erb template, or the _login_form.html.erb template. 
+* UserSessionsController#create
+    * login form POSTs here on submit. 
+* UserSessionsController#destroy
+    * called on logout action
+
+### A note on referer redirection
+
+The built-in simple authentication flow described below can be used to present a login form if a user tries to access a protected action without being logged in.  After the user has succesfully logged in, they are redirected back to where they came from, the protected action. 
+
+This redirection url is calculated by UserSessionsController#post_auth_redirect_url.   It's initially taken from the HTTP referer header, but since the authentication process generally involves multiple actions (at least presentation and then submission of a login form), the original referer needs to be preserved.  That's done by making sure to include a query parameter 'referer' with the original referer on every intermediate request. 
+
+If you customize the login process, you need to make sure to preserve that params['referer'] with every click too, if you want the redirection to work. 
+
+[Note also that when linking directly to /login action, you can choose to supply your own ?referer=url query parameter to request the user is returned to a specific url when complete.  The built-in logic will only honor this request if the supplied referer is internal to the app. ]
+
 ## Authorization integration
 Blacklight defines a very primitive access control mechanism, used primarily to redirect users to the login page as needed. It user the Rails [[#rescue_from|http://api.rubyonrails.org/classes/ActiveSupport/Rescuable/ClassMethods.html#method-i-rescue_from]] exception handler.
 
