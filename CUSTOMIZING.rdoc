@@ -16,11 +16,11 @@ Once you find the view you'd like to change, copy the source code from the plugi
 1. Find the controller you're interested in in blacklight's app/controllers/  . 
 2. Create a file with the same name in your local app/controllers. 
 3. This file requires the original class, and then re-opens it to add more methods. 
-   require_dependency('vendor/plugins/blacklight/app/controllers/some_controller.rb')
+           require_dependency('vendor/plugins/blacklight/app/controllers/some_controller.rb')
 
-   class SomeController < ApplicationController
-      # custom code goes here
-   end
+           class SomeController < ApplicationController
+                  # custom code goes here
+           end
 
 In that "custom code goes here", you can redefine certain methods (action methods or otherwise) to do something different.  You can also add new methods (again action methods or otherwise), etc. 
 
