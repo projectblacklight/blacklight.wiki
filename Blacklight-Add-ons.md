@@ -4,7 +4,7 @@ A number of add-ons are housed in the ProjectBlacklight github area, and all Bla
 
 This includes an advanced search plugin; a CQL search plugin; and a fancy GUI date range limit plugin.  
 
-Look around in the Blacklight github area for these: https://github.com/projectblacklight
+Look around in the Blacklight github area for these: [[https://github.com/projectblacklight]]
 
 
 ## Unstable/Experimental
