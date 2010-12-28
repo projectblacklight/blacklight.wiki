@@ -36,17 +36,17 @@ So basically, if you find yourself wanting to access some functionaltiy in the o
 ==Custom View Helpers
 One of the most common things you might need to is create a view helper. Blacklight comes packaged with several view helper modules, each corresponding to a specific controller. To override an existing helper method, You simply create a new helper file with the same name and path as the existing blacklight helper. You then add the module code. For example, the main layout view calls a helper named "application_name". The value of this is put into the HTML document's title tag. If you'd like to customize this:
 
-  1. create a new file here: app/helpers/application_helper.rb
-  2. bring in the existing application helper code by adding this line:
-    require 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
-  3. "re-open" the ApplicationHelper module by adding this to the file:
-    module AppliationHelper
+1. create a new file here: app/helpers/application_helper.rb
+2. bring in the existing application helper code by adding this line:
+      require 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
+3. "re-open" the ApplicationHelper module by adding this to the file:
+      module AppliationHelper
       
-    end
+      end
   4. add the application_name method to the module:
-    def application_name
-      'my new application name'
-    end
+      def application_name
+        'my new application name'
+      end
 
 You'll end up with something like this, in your app/helpers/application_helper.rb file:
   require 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
