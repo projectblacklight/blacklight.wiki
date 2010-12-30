@@ -143,6 +143,9 @@ ActionController::Dispatcher.to_prepare do
 end
 ```
 
+## Common Pitfalls
+
+When extending the Blacklight CatalogController or ApplicationHelper, as described in the above example, it's important to pull in the existing code using 'require_dependency' rather than simply 'require' which will only allow for adding new methods; attempts to override existing methods will fail.
 
 ## Other examples
 
