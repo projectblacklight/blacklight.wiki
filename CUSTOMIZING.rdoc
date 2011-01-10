@@ -65,7 +65,7 @@ You probably already have a local app/controllers/application_controller.rb.  If
 
     require_dependency('vendor/plugins/blacklight/app/controllers/application_controller.rb')
 
-        class ApplicationController < ActionController::Base
+    class ApplicationController < ActionController::Base
 
     end
 
