@@ -57,3 +57,29 @@ You'll end up with something like this, in your app/helpers/application_helper.r
       'my new application name'
     end
   end
+
+==Adding in your own CSS or Javascript
+
+You probably already have a local app/controllers/application_controller.rb.  If you don't, create one that looks like this:
+
+
+    require_dependency('vendor/plugins/blacklight/app/controllers/application_controller.rb')
+
+        class ApplicationController < ActionController::Base
+
+    end
+
+
+Now create a css file called whatever you want in your own public/stylesheets. Say public/stylesheets/my_css.css . And/or a JS file, say public/stylesheets/my_js.js
+
+inside the class definition, add like so:
+
+    class ApplicationController < ActionController::Base
+        before_filter add_my_own_assets
+
+        protected
+        def add_my_own_assets
+            stylesheet_links << "my_css"
+            javascript_includes << "my_js"
+        end
+    end
