@@ -2,9 +2,10 @@ If you have a Rails application as your data store, you may look to [Sunspot](ht
 
 When a Sunspot-indexed Solr is used with Blacklight your model names and primary keys are exposed in your URLs. You may want to use a different value as your id value for Blacklight to use for document recall and URLs. For instance you want to use a unique filename as your id value for Blacklight.  
 
-You can use something like the following monkeypatch of Sunspot (1.2) by placing it in config/initializers/sunspot_monkeypatch_id.rb. It takes the value of the id field that Sunspot creates (Resource 123) and places it in the resource_id_ss field. It then overwrites the id value with the value from the filename field.
+You can use something like the following monkeypatch of Sunspot (1.2) by placing it in config/initializers/sunspot_monkeypatch_id.rb. It takes the value of the id field that Sunspot creates (Resource 123) and places it in the resource_id_ss field. It then overwrites the id value with the value from the filename field. The second part then takes a Solr hit and reverses it so that Sunspot can retrieve your models.
 
 ```ruby
+     # for using a different value for the id field of your Solr documents
      Sunspot::Indexer.module_eval do
        alias :old_prepare :prepare
        def prepare(model)
@@ -16,20 +17,20 @@ You can use something like the following monkeypatch of Sunspot (1.2) by placing
          document
        end
      end
+
+     # to allow searching with Sunspot's DSL as well to retrieve your models
+     class Sunspot::Search::Hit
+       def initialize(raw_hit, highlights, search) 
+         raw_hit['id'] = raw_hit['resource_id_ss']
+         @class_name, @primary_key = *raw_hit['id'].match(/([^ ]+) (.+)/)[1..2]
+         @score = raw_hit['score']
+         @search = search
+         @stored_values = raw_hit
+         @stored_cache = {}
+         @highlights = highlights
+       end
+     end
 ```
 
-To allow searching through Sunspot to work as well you can reopen another class to return the id Sunspot needs to to retrieve the model.
 
-```ruby  
-  class Sunspot::Search::Hit
-    def initialize(raw_hit, highlights, search) 
-      raw_hit['id'] = raw_hit['resource_id_ss']
-      @class_name, @primary_key = *raw_hit['id'].match(/([^ ]+) (.+)/)[1..2]
-      @score = raw_hit['score']
-      @search = search
-      @stored_values = raw_hit
-      @stored_cache = {}
-      @highlights = highlights
-    end
-  end
-```
+
