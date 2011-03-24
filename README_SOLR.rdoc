@@ -137,10 +137,9 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
   in the result, it must be "stored" per the field definition in schema.xml.
 
   The "fl" parameter definition in the "search" handler looks like this:
+    <str name="fl">id,score,author_display,(....lots of other fields)</str>
+  You may also use an asterisk plus "score":
     <str name="fl">*,score</str>
-
-  The asterisk could be replaced by a list of specific field names:
-    <str name="fl">id,title_display,score</str>
     
 
 ======How the facet params work in Blacklight's request handlers
