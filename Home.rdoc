@@ -10,6 +10,8 @@ Blacklight is a free and open source ruby-on-rails based discovery interface (a.
 = Customizing Blacklight
 
 * [[Introduction|CUSTOMIZING]]
+* [[Using a custom Solr index]]
+* [[Extending Blacklight with the Document Extension Framework]]
 * [[Extending Modifying Blacklight Search Behavior]]
 * [[Atom Responses]]
 * [[User authentication]]
