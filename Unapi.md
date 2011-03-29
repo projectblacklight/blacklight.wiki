@@ -6,7 +6,7 @@ unAPI is a tiny HTTP API any web application may use to co-publish discretely id
 
 Provides a list of object formats available for all objects. By default, this is only OAI Dublin Core XML (which can be automatically generated from the Semantic Fields information).
 
-Unfortunately, there is currently no clean way to extract Document export formats from the Document Extension Framework mixins. As such, the generic export formats must be defined as part of the Blacklight configuration. Implementors SHOULD customize this list using the [Blacklight.config[:unapi]] (https://github.com/projectblacklight/blacklight/blob/master/config/initializers/blacklight_config.rb#L263) hash, which is the same format as the [Blacklight::Solr::Document#export_formats](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr/document.rb#L155) output. Ex:
+Unfortunately, there is currently no clean way to extract Document export formats from the Document Extension Framework mixins. As such, the generic export formats must be defined as part of the Blacklight configuration. Implementors SHOULD customize this list using the [[Blacklight.config[:unapi]|https://github.com/projectblacklight/blacklight/blob/master/config/initializers/blacklight_config.rb#L263]] hash, which is the same format as the [Blacklight::Solr::Document#export_formats](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr/document.rb#L155) output. Ex:
   
     config[:unapi] = {
       'oai_dc_xml' => { :content_type => 'text/xml' }, 
