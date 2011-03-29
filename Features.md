@@ -1,29 +1,32 @@
 # Discovery
-Relevancy
-  Fielded search
-  Advanced search available as a plugin
-Facets
-Spellcheck
-Persistent URLs
-Search History
-Atom/RSS
-OpenSearch
+## Search Features
+- Relevancy
+    - Fielded search
+    - Advanced search available as a plugin
+- Facets
+- Spellcheck
+
+## Other
+- Persistent URLs
+- Search History
+- Folder + Bookmarks
+- Atom/RSS
+- OpenSearch
 
 # Access
-Folder
-Export
-  - Cite
-  - Refwords
-  - Endnote
-  - Email
-  - SMS
-  - Librarian View
-  - Zotero / COinS
-  - unAPI
+## Export
+- Cite
+- Refwords
+- Endnote
+- Email
+- SMS
+- Librarian View
+- Zotero / COinS
+- unAPI
 
-Document Extension Framework
+## Document Extension Framework
 
-# Data Formats
+## Data Formats
 MaRC
 
 
