@@ -1,20 +1,20 @@
-# Discovery
-## Search Features
+## Discovery
+### Search Features
 - Relevancy
     - Fielded search
     - Advanced search available as a plugin
 - Facets
 - Spellcheck
 
-## Other
+### Other
 - Persistent URLs
 - Search History
 - Folder + Bookmarks
 - Atom/RSS
 - OpenSearch
 
-# Access
-## Export
+## Access
+### Export
 - Cite
 - Refwords
 - Endnote
@@ -24,9 +24,9 @@
 - Zotero / COinS
 - unAPI
 
-## Document Extension Framework
+### Document Extension Framework
 
-## Data Formats
+### Data Formats
 MaRC
 
 
