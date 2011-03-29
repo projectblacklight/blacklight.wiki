@@ -10,7 +10,7 @@ Blacklight uses Solr as its "search engine". More information about Solr is avai
 - Stable URLs allow users to bookmark, share, and save search queries for later access
 - Recent searches are saved in the Search History for quick access to previous queries
 - Folder + Bookmarks allow users to collect and keep track of items as they browse
-- Every Blacklight search provides RSS and Atom feeds of search results 
+- Every Blacklight search provides RSS and [[Atom Responses]] of search results 
 - Blacklight supports [[OpenSearch|http://www.opensearch.org/Home]], a collection of simple formats for the sharing of search results. The OpenSearch description document format can be used to describe a search engine so that it can be used by search client applications. The OpenSearch response elements can be used to extend existing syndication formats, such as RSS and Atom, with the extra metadata needed to return search results. (From OpenSearch Introduction)
 
 ## Access
