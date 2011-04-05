@@ -8,7 +8,7 @@ Blacklight is a free and open source ruby-on-rails based discovery interface (a.
 * [[Running Blacklight in Production Mode|README_PRODUCTION]]
 
 = Features
-* [[Features Overview]]
+* [[Features Overview|Features]]
 * [[Blacklight Add-ons]]
 * [[Document Extension Framework]]
 * [[Atom Responses]]
