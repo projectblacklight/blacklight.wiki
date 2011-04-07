@@ -56,7 +56,7 @@ You may also see messages to run refresh_spec when you run the ’’rake gems�
 
 
 ### Indexing data
-The plugin ships with a test data set if you choose to download it during installation. To index this data into the plugin's solr in order to run the plugin's tests run this command:
+The plugin ships with a test data set if you choose to download it during installation.  The installer will optionally index the demo and/or test data for you on installation.  If you did not choose to index the data on installation you can still do so manually. To index this data into the plugin's solr in order to run the plugin's tests run this command:
 ```
   rake solr:marc:index_test_data RAILS_ENV=test
 ```
