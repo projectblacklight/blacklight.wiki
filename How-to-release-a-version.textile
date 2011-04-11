@@ -8,7 +8,7 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
   <li>Update version number in /lib/blacklight.rb , under self.version </li>
   <li>Update the links in the readme files to point at the correct version so we're not linking to the documents in master which may not be correct for the specific tagged release (change "master" to version number)</li>
   <ul>
-    <li>README.rdoc AND doc/README_INSTALLATION.rdoc</li>
+    <li>README.rdoc AND doc/README_INSTALLATION.rdoc (Seems not to be neccesary in current version, README.rdoc doesn't reference a specific version, and doc/ does not exist.</li>
   </ul>
   <li>And push your new frozen branch with these changes back to shared repo: 
   <ul>
