@@ -29,7 +29,7 @@ Ensure that you're on the master branch.  Run all  tests and ensure that they pa
   <li>Fix JIRA to know about the release</li>
   <ul>
      <li>Create a milestone in JIRA for the NEXT version: Browse Project / Versions / use form to add new version
-     <li>Move any open tickets for released version to the next version:   Browse Project / Open Issues / Click on version / Bulk Change all Issues /  Edit / Change Fix Versions </li>
+     <li>Move any open tickets for released version to the next version:   "Blacklight Plugin" >> Issues >> Unresolved by version: (current version you are releasing) >> Tools / Bulk Change >> select all issues >> Edit Issues >> Change/Fix Versions (to next version) </li>
     <li>Mark milestone for release as released</li><ul><li>Browse the project and select the 'Versions' link/tab</li><li>Click "Manage Versions" in the upper right hand corner of the list of released and unreleased versions</li><li>In the 'Operations' column, click 'Release' next to the version to be released.</li></ul>
 
    </ul>
