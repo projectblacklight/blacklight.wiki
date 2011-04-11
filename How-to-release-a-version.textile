@@ -17,10 +17,17 @@
 ** <code>git tag -a v#.#.# -m "Tagging Blacklight version #.#.#"</code>
 ** <code>git push origin --tags</code>
 
-* Create rails template installers (needs more instructions, coudln't follow these --jrochkind)
-** Add templates/#-#-#.rb the projectblacklight/projectblacklight.github.com repository
-** <code>cp templates/#-#-#.rb templates/latest.rb</code>
-** <code>git add templates/#-#-#.rb templates/latest.rb && git commit -m "updated rails template installers for new release" && git push origin master</code>
+* Create rails template installers 
+** create <code>templates/#-#-#.rb</code> with the following content:
+<pre><code>---
+layout: template
+tag: "'v#.#.#'"
+branch: nil
+---
+</code></pre>
+*
+** Make the new release version the "latest": <code>cp templates/#-#-#.rb templates/latest.rb</code>
+** Add and commit the files. <code>git add templates/#-#-#.rb templates/latest.rb && git commit -m "updated rails template installers for new release" && git push origin master</code>
 
 * Fix JIRA to know about the release
 ** Create a milestone in JIRA for the NEXT version: Browse Project / Versions / use form to add new version
