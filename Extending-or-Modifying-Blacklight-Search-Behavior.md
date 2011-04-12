@@ -1,4 +1,4 @@
-# Extending Modifying Blacklight Search Behavior
+# Extending or Modifying Blacklight Search Behavior
 
 Solr parameters used by for a given request can come from several different places. 
 
