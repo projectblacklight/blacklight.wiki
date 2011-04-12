@@ -65,7 +65,7 @@ But sometimes you want to add some custom logic to `#solr_search_params` to come
 
 # Extending Blacklight::SolrHelper#solr_search_params
 
-(Blacklight 2.9+)
+**The approach described here was introduced in Blacklight 2.9 (unreleased). For earlier releases of Blacklight, please see the [[documentation for Blacklight 2.8 or earlier|https://github.com/projectblacklight/blacklight/wiki/Extending-or-Modifying-Blacklight-Search-Behavior/f6479524e857fe20a09aafe20e3d923941fdaea8]].**
 
 To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `#solr_search_params_logic`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). You can add custom steps within the blacklight_config.rb (or in many other places) by adding a Symbol with the name of the method you wish to use, e.g.:
 
@@ -82,10 +82,7 @@ Because `#solr_search_params_logic` is just an ordinary array, you may perform a
 require_dependency 'vendor/plugins/blacklight/app/controllers/catalog_controller.rb'
 class CatalogController < ApplicationController 
   include MyApplication::SolrHelper::Authz
-  self.solr_search_params_logic << :show_only_public_records
 end
-
-
 ```
 
 *./lib/my_application/solr_helper/authz.rb*
