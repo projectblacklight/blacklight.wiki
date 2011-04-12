@@ -65,6 +65,8 @@ But sometimes you want to add some custom logic to `#solr_search_params` to come
 
 # Extending Blacklight::SolrHelper#solr_search_params
 
+(Blacklight 2.9+)
+
 To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `#solr_search_params_logic`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). You can add custom steps within the blacklight_config.rb (or in many other places) by adding a Symbol with the name of the method you wish to use, e.g.:
 
 ```ruby
