@@ -82,6 +82,7 @@ Because `#solr_search_params_logic` is just an ordinary array, you may perform a
 require_dependency 'vendor/plugins/blacklight/app/controllers/catalog_controller.rb'
 class CatalogController < ApplicationController 
   include MyApplication::SolrHelper::Authz
+  self.solr_search_params_logic << :show_only_public_records
 end
 ```
 
