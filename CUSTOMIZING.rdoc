@@ -75,7 +75,7 @@ Now create a css file called whatever you want in your own public/stylesheets. S
 inside the class definition, add like so:
 
     class ApplicationController < ActionController::Base
-        before_filter add_my_own_assets
+        before_filter :add_my_own_assets
 
         protected
         def add_my_own_assets
