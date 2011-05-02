@@ -17,7 +17,7 @@
 ** <code>git tag -a v#.#.# -m "Tagging Blacklight version #.#.#"</code>
 ** <code>git push origin --tags</code>
 
-* Create rails template installers in the [[projectblcacklight.github.com repository|https://github.com/projectblacklight/projectblacklight.github.com]] (e.g. [[example commit|https://github.com/projectblacklight/projectblacklight.github.com/commit/6b3f1bbe84269a71cf63a582e96832af9a1d7d01]])
+* Create rails template installers in the [[projectblacklight.github.com repository|https://github.com/projectblacklight/projectblacklight.github.com]] (e.g. [[example commit|https://github.com/projectblacklight/projectblacklight.github.com/commit/6b3f1bbe84269a71cf63a582e96832af9a1d7d01]])
 ** create <code>templates/#-#-#.rb</code> with the following content:
 <pre><code>---
 layout: template
