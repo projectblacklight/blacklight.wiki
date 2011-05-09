@@ -1,6 +1,6 @@
 # Installing Blacklight 
 
-Please see [[Blacklight 2.x PRE-REQUISITES]] for pre-requisites Blacklight needs.
+Please see  [[Prerequisites|Blacklight 2.x PRE REQUISITES]] for pre-requisites Blacklight needs.
 
 Please see [[README_SOLR]] for information about setting up and configuring SOLR ([[http://lucene.apache.org/solr]]).
 
