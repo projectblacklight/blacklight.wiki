@@ -1,4 +1,6 @@
-*This is archival documentation for the Blacklight 2.x releases. For the latest documentation, see [[the wiki|Home]]*
+*This is documentation for the Blacklight 2.x releases. For the latest documentation, see [[the wiki|Home]]*
+
+Items marked with an asterisk are snapshots of documentation as it appeared in April 2011. 
 
 ## Getting Started
 
