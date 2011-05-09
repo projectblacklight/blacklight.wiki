@@ -5,3 +5,9 @@
 
 * [[Prerequisites|Blacklight 2.x PRE REQUISITES]]
 * [[Installing Blacklight|Blacklight 2.x README_INSTALLATION]]
+
+= Customizing Blacklight
+* [[Customizing Blacklight|Blacklight 2.x CUSTOMIZING]]
+
+= Developing
+* [[testing|Blacklight 2.x testing]]
