@@ -7,8 +7,8 @@
 
 In addition, you must have the Bundler and Rails ruby gems installed:
 ```bash
-gem install bundler
-gem install rails
+$ gem install bundler
+$ gem install rails
 ```
 
 ## Install and Use
