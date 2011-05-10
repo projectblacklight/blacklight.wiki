@@ -10,4 +10,4 @@ This means that if you add on a document extension that provides more export for
 
 If you choose to use the [[Blacklight CQL add-on|https://github.com/projectblacklight/blacklight_cql]] , the combination of [[CQL|http://www.loc.gov/standards/sru/specs/cql.html]]  requests and Atom responses provides a pretty good more-or-less standards-based API to search results through Blacklight. 
 
-The Atom response generating template is at app/catalog/index.builder.atom
+The Atom response generating template is at app/views/catalog/index.builder.atom

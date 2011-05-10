@@ -1,6 +1,6 @@
-== Pre-requisites
+## Pre-requisites
 
-===Ruby
+### Ruby
 
 Ruby version 1.8.7 (or 1.8.6 enterprise) is required. You can find out which version you are running by executing:
 	ruby -v
@@ -10,7 +10,7 @@ http://www.ruby-lang.org/en/downloads
 For installing Ruby and related goodies on Ubuntu, this may be helpful:
   http://www.rubyinside.com/how-to-install-a-ruby-18-stack-on-ubuntu-810-from-scratch-1566.html
 
-===Ruby Gems
+### Ruby Gems
 
 You'll need Ruby Gems version 1.3.1 or later. You can check which version of “gem” you have by running:
 	gem -v
@@ -30,7 +30,7 @@ You can also manually install Ruby Gems:
 
 These commands should work for Linux and OSX, but we haven't yet written any instructions for Windows installation. If anyone is able to volunteer for this task, please let us know! 
 
-===Ruby Gems Sources
+### Ruby Gems Sources
 
 Make sure you have the standard ruby gem sources available: 
 	gem sources -l
@@ -46,7 +46,7 @@ If you're missing those gem sources, add them like this:
 	gem sources -a http://gems.github.com
 	gem sources -a http://gemcutter.org
 
-===Git Client
+### Git Client
 
 Some of the rubygems required by blacklight are hosted in git repositories. 
 Information on getting the git client installed can be found here:
@@ -57,14 +57,14 @@ Information on getting the git client installed can be found here:
 	If you are behind a firewall, you may need to open port 9418 for Git.
 
 
-===Install Blacklight's Ruby Gem dependencies:
+### Install Blacklight's Ruby Gem dependencies:
 You will need Rails gem version 2.3.11.  You can check if you have it installed:
   gem list
   
 If you need to install rails 2.3.11:
   sudo gem install -v=2.3.11 rails
 	
-===Database dependencies
+### Database dependencies
 You can choose to use any database that has ruby on rails bindings, but sqlite and MySQL are used most commonly and are documented here. 
  
 * if you are using sqlite3:
@@ -86,7 +86,7 @@ If you want to use sqlite, you will need to install sqlite3 and its ruby binding
 * if you are using MySQL, make sure MySQL is installed, and run:
 	sudo gem install mysql	
 
-===Dependencies included with Blacklight
+### Dependencies included with Blacklight
 
 * ActsAsTaggableOnSteroids plugin docs: http://agilewebdevelopment.com/plugins/acts_as_taggable_on_steroids.
 

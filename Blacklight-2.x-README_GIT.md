@@ -1,7 +1,7 @@
-=Contributing to Blacklight
+#Contributing to Blacklight
 So you've found a bug you want to fix, or a feature you want to implement, thanks! If you follow this guide it will make it much easier for the community to review your changes, and the core team to get them included in the next release. If you need an introduction to git, check out the tutorial:http://www.kernel.org/pub/software/scm/git/docs/tutorial.html and every day git in 20 commands or so:http://www.kernel.org/pub/software/scm/git/docs/everyday.html
 
-==Making Your Changes
+##Making Your Changes
 
 The first thing you need to do is obtain a clone of the Blacklight repository
 
@@ -19,7 +19,7 @@ Now you're ready to get hacking. Be sure to include tests which demonstrate the 
   # Created commit 29f8baa: I made blacklight scale by adding magic beans
   # 1 files changed, 0 insertions(+), 1 deletions(-)
 
-==Preparing your changes for submission.
+##Preparing your changes for submission.
 
 Now that you've made your changes it's time to get them into a patch. We need to update Blacklight and fix any conflicts we had.
 
@@ -37,7 +37,7 @@ Once you've fixed any conflicts, you're ready to create a patch:
 
 Now you can attach that patch file to a Jira ticket: http://jira.projectblacklight.org and add the 'patch' tag. Once you have a patch and a Jira ticket you need to find some people to give you feedback. You can either email the core list or ask in #blacklight on irc.freenode.net
 
-==Reviewing Changes
+##Reviewing Changes
 
 To apply someone's changes you need to first create a branch:
 
@@ -47,7 +47,7 @@ Then you can apply their patch
 
   git am < their-patch-file.diff
 
-==GitHub Pull Requests
+##GitHub Pull Requests
 You can also fork Blacklight using GitHub. After you've created a fork, made your changes and tests, you can send a "pull request" to the "projectblacklight" team. A good overview for how to do this can be found here: http://help.github.com/forking
 
 The steps for a core-developer to merge a fork goes something like this. Let's say we have a github user, "sam" and the fork/branch that "sam" wants us to pull from is called "superduper". Here are the basic steps to get that branch merged in to your local blacklight:
@@ -83,32 +83,32 @@ Congratulations and Thank You!
 
 Once your changes have been applied, you've officially become part of the large community of independent contributors working to improve Blacklight.
 
-==Important Notes
+##Important Notes
 
 * Blacklight core team prefers that you create a github fork only for large changesets which are likely to involve a lot of code reviews/changes back and forth, or if 2 or more people are working on the same feature/bug. Docrails and Rack on Rails are good examples of cases where forks are preferable over git formatted patches. But of course, like all the rules, exceptions can be made for cases that demands for it.
 
 
 
-=Branching and Merging
-==Overview
-===master
+#Branching and Merging
+##Overview
+###master
 Blacklight uses branches in a couple of different ways. First, the "master" branch is the current, "bleeding-edge" branch, similar to a "trunk" in Subversion. This is normally the branch that will become the next major version.
 
-===Release Versioning
+###Release Versioning
 Blacklight uses a "<VERSION>-stable" naming format for creating version based branches. These branches represent a set of features defined by a Blacklight software "roadmap". Tags are then created for individual releases, based on the branch name.
 
-===Development branches
+###Development branches
 A developer can create any number of arbitrary branches for development. For example, if I needed to update the way Blacklight creates and reads facet URL parameters, I'd create a new branch called "better-facet-url-params" and make my changes there. At some later point, I'd merge those changes into the master branch.
 
-==Branch and tag naming conventions
-===Branches
+##Branch and tag naming conventions
+###Branches
 A branch for a major version will use the following naming scheme: <VERSION>-stable. This is the base branch that the release tags will be created from. Continuing development for this branch will depend on the "roadmap" and/or version-related bug fixes. For example, when Blacklight moves to version 2.5, the branch name would be "2.5-stable".
 
-===Tags
+###Tags
 Tags will use the following naming scheme: v<BRANCH-VERSION.MINOR>. For example, the first release tag of 2.5 would be "v2.5.0". The next release of 2.5 would be tagged "v2.5.1".
 
-==Creating, removing and merging branches
-===Creating
+##Creating, removing and merging branches
+###Creating
 In order to create a new branch, you'll need to have a local copy of the Blacklight master branch with commit rights. You'll need to be a "committer" and a member of the projectblacklight/blackight repo on github.
 
 If don't already have a local copy, run git-clone:
@@ -142,7 +142,7 @@ Once you're ready to push your new branch, use git-push:
 
 ... that will push the branch to the remote origin.
 
-===Removing
+###Removing
 If you decide that you don't want to push your changes and would rather forget the whole thing, you can remove the local branch by using git-branch:
   git branch -d <branch-name>
 
@@ -152,7 +152,7 @@ To force delete a local branch:
 If you've already pushed the branch to the remote repo, you can remove the remote branch by using git-push (notice the colon before "heads"):
   git push origin :heads/<branch-name>
 
-===Merging
+###Merging
 Say you have your new branch working exactly the way you want, and you'd like to push it back into the master branch. First, **please make sure your tests are all passing**:
   rake solr:spec
   rake solr:features
@@ -175,10 +175,10 @@ Merge your branch into the master branch:
 You can now push your merged changes to the remote master:
   git push origin master
 
-==Tagging
+##Tagging
 A tag in Git is a reference to a commit at some point in time. Think of a tag as a timeline pointer. We use tags to create "releases". You can also you "local" tags for your own development.
 
-==Release tags
+##Release tags
 To create a tag for new release, make sure you are in the correct branch by using git-checkout. For example, you want to create a v2.4.1 release:
   git checkout 2.4-stable
 
@@ -191,15 +191,15 @@ You can see your new tag by using git-tag:
 To push your tag to the remote repo:
   git push origin tag v2.4.1
 
-==Update your tags!
+##Update your tags!
 If another developer has created a new tag, you'll need to update your local tags:
   git fetch --tags
 
-==Checkout a tag:
+##Checkout a tag:
 A tag in Git can be checked-out like a branch, so:
   git checkout <tag-name>
 
-==Delete a tag:
+##Delete a tag:
 To remove a tag from your local repo:
   git tag -d <tag-name>
 

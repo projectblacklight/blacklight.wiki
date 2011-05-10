@@ -1,23 +1,29 @@
 To clone Blacklight and make a contribution to the project, follow these steps:
 If you are a committer:
-<pre><code>git clone git@github.com:projectblacklight/blacklight.git</code></pre>
+`git clone git@github.com:projectblacklight/blacklight.git`
 
 Everyone else:
-<pre><code>git clone git://github.com/projectblacklight/blacklight.git</code></pre>
+`git clone git://github.com/projectblacklight/blacklight.git`
 
 Then prepare blacklight for testing:
-<pre><code>cd blacklight
+```bash
+cd blacklight
 git submodule init && git submodule update
 rake solr:marc:index_test_data RAILS_ENV=test
-rake db:migrate</code></pre>
+rake db:migrate
+```
 
 Now run the tests:
-<pre><code>rake solr:spec
-rake solr:features</code></pre>
+```bash
+rake solr:spec
+rake solr:features
+```
 
 Once you've made your changes on a branch and written tests for them,
 make sure all the tests are passing again:
-<pre><code>rake solr:spec
-rake solr:features</code></pre>
+```bash
+rake solr:spec
+rake solr:features
+```
 
 If they pass go on to preparing your patch for submission.

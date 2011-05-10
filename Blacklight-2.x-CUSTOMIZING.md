@@ -1,4 +1,4 @@
-=Customizing Blacklight
+# Customizing Blacklight
 
 There are lots of way to override specific behaviors and views in Blacklight. One of the most important things though is to not change the blacklight source files unless you really know what you're doing. The problem with overriding sources files is that when you update your blacklight plugin, your changes will be lost! In short, stay away from making changes here:
   vendor/plugins/blacklight
@@ -7,7 +7,7 @@ If you find that there is no other way to make your customization, please descri
 
 
 
-==Overriding Views (templates and partials)
+## Overriding Views (templates and partials)
 As a Rails Engine, you can easily override views in your app. To see what views are available, look here:
   vendor/plugins/blacklight/app/views/
 
@@ -15,7 +15,7 @@ Once you find the view you'd like to change, copy the source code from the plugi
 
 It's best to over-ride as little as possible, to maximize your forward compatibility. Either a pretty small focused partial template; or a larger template which itself mostly calls out to helper functions or partial templates, so your over-ridden version can call out to those same helpers or partial templates housed in blacklight core code. 
 
-==Overriding Controllers
+## Overriding Controllers
 
 1. Find the controller you're interested in in blacklight's app/controllers/  . 
 2. Create a file with the same name in your local app/controllers. 
@@ -35,7 +35,7 @@ It's kind of hard to call 'super' to call original functionality:
 So basically, if you find yourself wanting to access some functionaltiy in the original implementation of a method that you also want to over-ride -- the best solution is probably to refactor Blacklight core code to put that functionality in a subsidiary method, so you can over-ride the action method entirely but call that logic from core.  Action methods should be short and sweet anyway. 
 
 
-==Custom View Helpers
+## Custom View Helpers
 One of the most common things you might need to is create a view helper. Blacklight comes packaged with several view helper modules, each corresponding to a specific controller. To override an existing helper method, You simply create a new helper file with the same name and path as the existing blacklight helper. You then add the module code. For example, the main layout view calls a helper named "application_name". The value of this is put into the HTML document's title tag. If you'd like to customize this:
 
 1. create a new file here: app/helpers/application_helper.rb
@@ -58,7 +58,7 @@ You'll end up with something like this, in your app/helpers/application_helper.r
     end
   end
 
-==Adding in your own CSS or Javascript
+## Adding in your own CSS or Javascript
 
 You probably already have a local app/controllers/application_controller.rb.  If you don't, create one that looks like this:
 
