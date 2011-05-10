@@ -16,6 +16,16 @@ You can use something like the following monkeypatch of Sunspot (1.2) by placing
          end
          document
        end
+
+       alias :old_remove :remove  
+       def remove(*models)
+         @connection.delete_by_id(
+           models.map do |model| 
+             prepare(model).fields_by_name(:id).first.value
+           end
+         )
+       end
+
      end
 
      # to allow searching with Sunspot's DSL as well to retrieve your models
