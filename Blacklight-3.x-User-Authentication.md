@@ -20,14 +20,14 @@ If you have a user model already, the Blacklight generator will connect to it au
   match 'new_user_session',          :to => 'Your User Session Controller # Log in action'
   match 'destroy_user_session',      :to => 'Your User Session Controller # Log Out action'
   match 'edit_user_registration',    :to => 'Your User Session Controller # Account edit action'
-```ruby  
+```
 
 One blacklight view uses #to_s on your user model to get a user-displayable account name/identifier for the currently logged in account, you probably want to have such a method. 
 
 And you will need to make sure the following methods are available both on controllers and as helpers:
 
- current_user   - Which should return a user object that include Blacklight::User
- user_session   - Which are included in your /config/routes.rb file:
+* `current_user`   - Which should return a user object that include Blacklight::User
+* `user_session`   - Which are included in your /config/routes.rb file:
 
 
 Once these are in place, you can run the Blacklight Installation Generator:
