@@ -28,7 +28,7 @@ $ cd my_app
 ```
 Rails automatically created an `index.html` file; Blacklight will provide a default `root` route, so you probably want to remove it:
 ```bash
-rm public/index.html
+$ rm public/index.html
 ```
 
 2. Add blacklight to your gem file,  by appending this line to your application's `Gemfile`
@@ -66,7 +66,7 @@ $ rails generate blacklight:solr_conf path/to/output/directory/
 ```  
 Start the Jetty/Solr server
 ```bash
-java -jar ./jetty/solr.jar &
+$ java -jar ./jetty/solr.jar &
 ```
 
 6. Start up your application
