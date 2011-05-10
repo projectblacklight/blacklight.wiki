@@ -1,6 +1,6 @@
-=Solr in Blacklight
+#Solr in Blacklight
 
-==Setting up Solr
+##Setting up Solr
 
 Blacklight uses Solr as its "search engine". 
 More information about Solr is available at the Solr web site ( http://lucene.apache.org/solr/)
@@ -8,11 +8,11 @@ More information about Solr is available at the Solr web site ( http://lucene.ap
 There are three sections to this document:
 * Getting Solr
 * Configuring Solr
-** schema.xml
-** solrconfig.xml
+  * schema.xml
+  * solrconfig.xml
 * SolrMARC
 
-=== Getting Solr
+### Getting Solr
   Create a directory for a solr distribution and download the latest Solr nightly build:
     cd <my-new-solr-dir>
     wget http://people.apache.org/builds/lucene/solr/nightly/solr-2009-01-27.tgz
@@ -22,8 +22,8 @@ There are three sections to this document:
 
 You now have a usable copy of Solr.
 
-=== Configuring Solr
-====Solr Schema.xml
+### Configuring Solr
+####Solr Schema.xml
 
 Solr uses a schema.xml file to define document fields (among other things). These fields store data for searching and for result display. 
 You can find the example/solr/conf/schema.xml file in the Solr distribution you just downloaded and uncompressed.
@@ -33,6 +33,7 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
   The default schema.xml file comes with some preset fields made to work with
   the example data. If you don't already have a schema.xml setup, we 
   recommend using a simplified "fields" section like this:
+```xml  
 	<fields>
 		<field name="id" type="string" indexed="true" stored="true" required="true" />
 		<field name="text" type="text" indexed="true" stored="false" multiValued="true"/>
@@ -50,15 +51,18 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
 		<dynamicField name="*_facet" type="string" indexed="true" stored="true" multiValued="true" />
 		<dynamicField name="*_display" type="string" indexed="false" stored="true" />
 	</fields>
+```        
 	
   Simply replace the "fields" section in the schema.xml with the block above.
 
   Additionally, replace all of the tags after the "fields" section, and before 
-  the </schema> tag with this:
+  the `</schema>` tag with this:
+```xml  
 	<uniqueKey>id</uniqueKey>
 	<defaultSearchField>text</defaultSearchField>
 	<solrQueryParser defaultOperator="OR"/>
 	<copyField source="*_facet" dest="text"/>
+```
 
   Now you have a basic schema.xml file ready. The required fields used by the 
   built in Blacklight rails views are:
@@ -96,7 +100,7 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
     http://wiki.apache.org/solr/SchemaXml
 
 
-====Solr Config.xml
+#####Solr Config.xml
 
 Solr uses the solrconfig.xml file to define searching configurations, set cache options, etc. 
 You can find the examples/solr/conf/solrconfig.xml in the distribution directory you just uncompressed.
@@ -109,7 +113,7 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
   You MUST set up these two request handlers.
 
 
-=====Solr Search Request Handlers
+#####Solr Search Request Handlers
 
   When Blacklight does a collection search, it sends a request to a Solr 
   request handler named "search". The most important settings in this handler 
@@ -125,7 +129,7 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
     http://wiki.apache.org/solr/SimpleFacetParameters
 
 
-======How the "fl" param works in Blacklight's request handlers
+######How the "fl" param works in Blacklight's request handlers
 
   Blacklight comes with a set of "default" views for rendering each document 
   in a search results page. This view simply loops through all of the fields 
@@ -137,21 +141,26 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
   in the result, it must be "stored" per the field definition in schema.xml.
 
   The "fl" parameter definition in the "search" handler looks like this:
+  ```xml
     <str name="fl">id,score,author_display,(....lots of other fields)</str>
+  ```  
   You may also use an asterisk plus "score":
+  ```xml
     <str name="fl">*,score</str>
-    
+  ```  
 
-======How the facet params work in Blacklight's request handlers
+######How the facet params work in Blacklight's request handlers
 
   In the search results view, Blacklight will look into the Solr response for 
   facets. If you specify any facet.field params in your "search" handler, 
   they will automatically get displayed in the facets list:
+  ```xml
     <str name="facet.field">format</str>
     <str name="facet.field">language_facet</str>
+  ```  
 
 
-=====Blacklight's "search" request handler: for search results
+#####Blacklight's "search" request handler: for search results
 
   When Blacklight displays a list of search results, it uses a Solr request 
   handler named "search." Thus, the field list (fl param) for the "search"
@@ -159,6 +168,7 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
   results page.  Generally, this will not include fields containing a large
   quantity of text.  The facet param should contain the facets to be 
   displayed with the search results.
+  ```xml
 
 	<requestHandler name="search" class="solr.SearchHandler" >
 		<lst name="defaults">
@@ -178,9 +188,9 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
 			<str name="q.alt">*:*</str>
 		</lst>
 	</requestHandler>
+   ```
 
-
-=====Blacklight's "document" request handler:  for a single record
+#####Blacklight's "document" request handler:  for a single record
 
   When Blacklight displays a single record it uses a Solr request handler 
   named "document".  The "document" handler doesn't necessarily need to be 
@@ -207,7 +217,7 @@ Documentation about the solrconfig.xml file is available at (http://wiki.apache.
    http://(yourSolrBaseUrl)/solr/select?id=my_doc_id&qt=document
 
 
-====Blacklight Solr Schema and Solrconfig File Templates
+####Blacklight Solr Schema and Solrconfig File Templates
 
 Blacklight provides schema.xml and solrconfig.xml files as starting points:
 
@@ -215,19 +225,19 @@ Blacklight provides schema.xml and solrconfig.xml files as starting points:
 
   https://github.com/projectblacklight/blacklight-jetty/blob/master/solr/conf/solrconfig.xml
 
-=SolrMARC:  from Marc data to Solr documents
+#SolrMARC:  from Marc data to Solr documents
 
 The SolrMARC project is designed to create a Solr index from raw MARC data.  
 It can be configured easily and used with the basic parsing and indexing 
 supplied.  It is also readily customized for a site's unique requirements.
 
-The project software and documentation is available at (http://code.google.com/p/solrmarc)
+The project software and documentation is available at [[http://code.google.com/p/solrmarc]]
 
 Blacklight comes with an embedded SolrMarc, with some default config that matches the default Blacklight setup, and provides some rake tasks to easily index docs with SolrMarc according to your app's environment.  There is no need to manually install/configure SolrMarc yourself.  From your application's home directory simply run:
-
+```bash
   rake solr:marc:index:info
-
-to see options.  Run "rake solr:marc:index" to actually do indexing. Like all rake tasks, by default this will use your 'development' environment; add "RAILS_ENV=production" to instead index to the solr you've labelled production in your config/solr.yml file. 
+```
+to see options.  Run `rake solr:marc:index` to actually do indexing. Like all rake tasks, by default this will use your 'development' environment; add "RAILS_ENV=production" to instead index to the solr you've labelled production in your config/solr.yml file. 
 
 The solrmarc config files are in your app's config/SolrMarc directory, you can edit them there for local config. 
 
