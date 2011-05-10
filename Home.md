@@ -33,7 +33,7 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 ## Releases
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
-* [[Blacklight 3.x]] (unreleased), for all the Blacklight 3.x releases.
+* [[Blacklight 3.x|Home]] (not yet released), for all the Blacklight 3.x releases.
 * [[Blacklight 2.x]] for all Blacklight 2.x releases; version-specific documentation is also available:
     * [[Blacklight 2.7|https://github.com/projectblacklight/blacklight/tree/v2.7.0/doc]]
     * [[Blacklight 2.6|https://github.com/projectblacklight/blacklight/tree/v2.6.0/doc]]
