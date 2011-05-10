@@ -1,14 +1,43 @@
-# Install and Use
+## Pre-requisites
+ * ruby v 1.8.7 or higher
+ * git
+ * java 1.5 or higher
+ * access to a command prompt on the machine to install
+    (preferably unix based)
+
+In addition, you must have the Bundler and Rails ruby gems installed:
+```bash
+gem install bundler
+gem install rails
+```
+
+## Install and Use
 
 1. Create a new rails 3 application
 ```bash
-$ rails new my_app
+$ rails new my_app      
+#      create  
+#      create  README
+#      create  Rakefile
+#      create  config.ru
+#      create  .gitignore
+#      create  Gemfile
+#      [...]
+
+$ cd my_app
+```
+Rails automatically created an `index.html` file; Blacklight will provide a default `root` route, so you probably want to remove it:
+```bash
+rm public/index.html
 ```
 
-2. Add blacklight to your gem file,  by editing the `Gemfile`
+2. Add blacklight to your gem file,  by appending this line to your application's `Gemfile`
 ```ruby.
-# Append this line to the end of the file:
-gem 'blackight'
+gem 'blacklight'
+```
+and update the bundle
+```bash
+$ bundle install
 ```
 
 3. Install blacklight using Devise for user authentication: 
@@ -35,6 +64,10 @@ that match what default Blacklight expects:
 ```ruby
 $ rails generate blacklight:solr_conf path/to/output/directory/
 ```  
+Start the Jetty/Solr server
+```bash
+java -jar ./jetty/solr.jar &
+```
 
 6. Start up your application
 ```ruby
@@ -42,5 +75,3 @@ $ rails server
 ```
 
 Visit the catalog at [[http://localhost:3000/catalog]]
-
-
