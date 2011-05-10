@@ -1,15 +1,15 @@
 # Customizing Blacklight
 
 There are lots of way to override specific behaviors and views in Blacklight. One of the most important things though is to not change the blacklight source files unless you really know what you're doing. The problem with overriding sources files is that when you update your blacklight plugin, your changes will be lost! In short, stay away from making changes here:
-  vendor/plugins/blacklight
+  `vendor/plugins/blacklight`
 
-If you find that there is no other way to make your customization, please describe your problem on the mailing list: http://groups.google.com/group/blacklight-development -- we'll do the best we can to help out, and even make changes to Blacklight as needed.
+If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed.
 
 
 
 ## Overriding Views (templates and partials)
 As a Rails Engine, you can easily override views in your app. To see what views are available, look here:
-  vendor/plugins/blacklight/app/views/
+  `vendor/plugins/blacklight/app/views/`
 
 Once you find the view you'd like to change, copy the source code from the plugin view (optional) into a new file, with the same name and path in your own app/views directory.
 
@@ -20,12 +20,13 @@ It's best to over-ride as little as possible, to maximize your forward compatibi
 1. Find the controller you're interested in in blacklight's app/controllers/  . 
 2. Create a file with the same name in your local app/controllers. 
 3. This file requires the original class, and then re-opens it to add more methods. 
-           require_dependency('vendor/plugins/blacklight/app/controllers/some_controller.rb')
+```ruby
+require_dependency('vendor/plugins/blacklight/app/controllers/some_controller.rb')
 
-           class SomeController < ApplicationController
-                  # custom code goes here
-           end
-
+class SomeController < ApplicationController
+   # custom code goes here
+end
+```
 In that "custom code goes here", you can redefine certain methods (action methods or otherwise) to do something different.  You can also add new methods (again action methods or otherwise), etc. 
 
 It's kind of hard to call 'super' to call original functionality: 
@@ -40,40 +41,47 @@ One of the most common things you might need to is create a view helper. Blackli
 
 1. create a new file here: app/helpers/application_helper.rb
 2. bring in the existing application helper code by adding this line:
+```ruby
       require_dependency 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
+```
 3. "re-open" the ApplicationHelper module by adding this to the file:
+```ruby
       module ApplicationHelper
       
       end
+```
 4. add the application_name method to the module:
+```ruby
       def application_name
         'my new application name'
       end
+```
 
 You'll end up with something like this, in your app/helpers/application_helper.rb file:
+```ruby
   require_dependency 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
   module ApplicationHelper
     def application_name
       'my new application name'
     end
   end
-
+```
 ## Adding in your own CSS or Javascript
 
-You probably already have a local app/controllers/application_controller.rb.  If you don't, create one that looks like this:
-
+You probably already have a local `app/controllers/application_controller.rb`.  If you don't, create one that looks like this:
+```ruby
 
     require_dependency('vendor/plugins/blacklight/app/controllers/application_controller.rb')
 
     class ApplicationController < ActionController::Base
 
     end
-
+```
 
 Now create a css file called whatever you want in your own public/stylesheets. Say public/stylesheets/my_css.css . And/or a JS file, say public/stylesheets/my_js.js
 
 inside the class definition, add like so:
-
+```ruby
     class ApplicationController < ActionController::Base
         before_filter :add_my_own_assets
 
@@ -83,3 +91,4 @@ inside the class definition, add like so:
             javascript_includes << "my_js"
         end
     end
+```
