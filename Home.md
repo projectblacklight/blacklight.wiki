@@ -1,12 +1,13 @@
 Blacklight is a free and open source ruby-on-rails based discovery interface (a.k.a. “next-generation catalog”) especially optimized for heterogeneous collections. You can use it as a library catalog, as a front end for a digital repository, or as a single-search interface to aggregate digital content that would otherwise be siloed.
 
+For documentation on the Rails 3 gem release of Blacklight, see [[Blacklight 3.x]] (unreleased).
 ## Getting Started
 
 * [[Prerequisites|PRE REQUISITES]]
 * [[Installing Blacklight|README_INSTALLATION]]
 * [[Solr in Blacklight| README_SOLR]]
 * [[Running Blacklight in Production Mode|README_PRODUCTION]]
-* [[Rails 3 Notes|Rails3]] (unreleased)
+
 
 ## Features
 * [[Features Overview|Features]]
