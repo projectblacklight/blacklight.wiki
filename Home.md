@@ -37,8 +37,6 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 * [[Contributing to Blacklight|README_GIT]]*
 * [[How to release a version|Blacklight 3.x How to release a version]]
 * [[Testing|Blacklight 3.x Testing]]
-* [[Updating blacklight jetty submodule]]*
-
 
 ## Releases
 Blacklight releases are published on the [[Rubygems.org blacklight project|https://rubygems.org/gems/blacklight]].
