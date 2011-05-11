@@ -69,7 +69,7 @@ To run the tests:
 ```
 
 * run `bundle install` in the test app, and don't forget `rake db:migrate`
-* complete the install of cucumber:  'rails g cucumber:install'
+* complete the install of cucumber:  `rails g cucumber:install`
 * remove /public/index.html (blacklight tests expect / to map to catalog)
 * You need to install a jetty/solr with test data for testing. You can do that
   like this (from your stub app home directory):
