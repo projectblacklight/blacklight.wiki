@@ -34,7 +34,7 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 
 ## Contributing to Blacklight
 
-* [[Contributing to Blacklight|README_GIT]]*
+* [[Contributing to Blacklight]]
 * [[How to release a version|Blacklight 3.x How to release a version]]
 * [[Testing|Blacklight 3.x Testing]]
 
