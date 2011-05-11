@@ -25,7 +25,7 @@ Items marked with an asterisk are snapshots of documentation as it appeared in A
 
 ## Contributing to Blacklight
 
-* [[Contributing to Blacklight|Blacklight 2.x README_GIT]]
+* [[Contributing to Blacklight]]: note that Blacklight 2.x is an older, less maintained version of Blacklight. While we gladly accept contributions and will continue to maintain Blacklight 2.x to the extent necessary, we encourage contributions to current development instead.
 * [[How to release a version|https://github.com/projectblacklight/blacklight/wiki/How-to-release-a-version/e067d7f4ec45ee39ac5f74d9318e3413b3f8ce4e]]*
 * [[testing|Blacklight 2.x testing]]
 * [[Updating blacklight jetty submodule|https://github.com/projectblacklight/blacklight/wiki/Updating-blacklight-jetty-submodule/b2523604add353e6db044b3a478744ab9dcc863a]]*
