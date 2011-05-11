@@ -81,7 +81,7 @@ Blacklight uses Solr as its "search engine". More information about Solr is avai
 * Blacklight provides basic spellcheck suggestions for poor search queries
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_spellcheck.png|frame|alt=Spellchecking user queries]]
 
-* Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridable in local applications
+* Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridable in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
 ```ruby
     # Each symbol identifies a _method_ that must be in
     # this class, taking two parameters (solr_parameters, user_parameters)
