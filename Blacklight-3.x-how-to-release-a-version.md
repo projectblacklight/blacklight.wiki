@@ -6,25 +6,34 @@ $ rake blacklight:cucumber:with_solr
 
 1.  Create a release branch (version.number-stable)
 ```bash
-$ git checkout -b release-#
+$ git checkout -b release-###
+# Switched to a new branch 'release-###'
 ```
 
 1. Update the version number in ./VERSION
 ```
-#
+###
 ```
 
 1. Update the links in the readme files to point at the correct version so we're not linking to the documents in master which may not be correct for the specific tagged release (change "master" to version number)
 
 1. And push your new release branch with these changes back to shared repo: 
 ```bash
-$ git add . && git commit -m "changed version numbers for release" && git push origin release-#
+$ git add . && git commit -m "changed version numbers for release" && git push origin release-###
+# Total 0 (delta 0), reused 0 (delta 0)
+# To git@github.com:projectblacklight/blacklight.git
+# * [new branch]      release-### -> release-###
 ```
 
     Create new tag and push it to GitHub
 ```bash
-git tag -a v# -m "Tagging Blacklight version #"
-git push origin --tags
+$ git tag -a v### -m "Tagging Blacklight version ###"
+$ git push origin --tags
+# Counting objects: 1, done.
+# Writing objects: 100% (1/1), 181 bytes, done.
+# Total 1 (delta 0), reused 0 (delta 0)
+# To git@github.com:projectblacklight/blacklight.git
+#  * [new tag]         v### -> v###
 ```
 
 1. Build the gem.  The command will create a blacklight-3.0pre3.gem in the base directory.
@@ -52,7 +61,9 @@ $ gem build blacklight.gemspec
    
 1. Push the gem up to Gem Cutter (For additional information please see https://rubygems.org/pages/gem_docs)
 ```bash
-$ gem push blacklight-#.gem
+$ gem push blacklight-###.gem
+# Pushing gem to RubyGems.org...
+# Successfully registered gem: blacklight (3.0.0pre3)
 ```
 
 1. Announce
