@@ -1,4 +1,4 @@
-[[http://projectblacklight.org/images/logo.png]]
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/logo.png]]
 
 Blacklight is a free and open source ruby-on-rails based discovery interface (a.k.a. “next-generation catalog”) especially optimized for heterogeneous collections. You can use it as a library catalog, as a front end for a digital repository, or as a single-search interface to aggregate digital content that would otherwise be siloed.
 
