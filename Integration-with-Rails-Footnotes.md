@@ -16,3 +16,5 @@ gem "rsolr-footnotes", :group => :development
 ```
 
 RSolr footnotes will capture every solr request with basic performance information and provide a link back to the Solr request URL.
+
+[[http://projectblacklight.org/images/rsolr_footnotes_example.png|frame|alt=Example of RSolr Footnotes in the Blacklight Demo App]]
