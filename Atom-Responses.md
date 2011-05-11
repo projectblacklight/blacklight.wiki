@@ -53,7 +53,35 @@ The same HTML summary included in your HTML results pages are included as an `at
 ## API Usage
 The Atom response is intended to be pretty full of data, so it can fill many traditional API requests.  It makes use of every relevant atom or [[OpenSearch|http://www.opensearch.org/Home]] element that could be conveniently included. 
 
-The Atom response also supports arbitrary format representations in the `atom:content` element.  You can include `&content_format=some_format` in your request URL (e.g. `[[/catalog.atom?content_format=marcxml|http://demo.projectblacklight.org/catalog.atom?q=urdu&content_format=marcxml]]`). Any format a given document can be exported as using the [[Blacklight document framework|Extending-blacklight-with-the-document-extension-framework]]  is available. Not every document can export in every format -- if a format is requested one or more of the items in your atom result can not export as, it will not have an `atom:content` element.  Non-XML-based formats are supported, as the content is Base64-encoded (as per Atom spec, unless the format is `text/plain`). 
+The Atom response also supports arbitrary format representations in the `atom:content` element.  You can include `&content_format=some_format` in your request URL (e.g. `[[/catalog.atom?content_format=oai_dc_xml|http://demo.projectblacklight.org/catalog.atom?q=urdu&content_format=oai_dc_xml]]`). Any format a given document can be exported as using the [[Blacklight document framework|Extending-blacklight-with-the-document-extension-framework]]  is available. Not every document can export in every format -- if a format is requested one or more of the items in your atom result can not export as, it will not have an `atom:content` element.  Non-XML-based formats are supported, as the content is Base64-encoded (as per Atom spec, unless the format is `text/plain`). 
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns="http://www.w3.org/2005/Atom">
+  <title>Blacklight Search Results</title>
+  <author>
+    <name>Blacklight</name>
+  </author>
+  <link href="http://demo.projectblacklight.org/?content_format=oai_dc_xml&amp;amp;format=atom&amp;amp;per_page=1" rel="self"/>
+<!-- [...] -->
+  <entry>
+    <title>The book of the dance in the 20th century selections from the Jane Bourne Parton collection of books on the dance</title>
+    <updated>2011-05-11T17:59:32Z</updated>
+    <link href="http://demo.projectblacklight.org/catalog/u1" rel="alternate" type="text/html"/>
+<link href="http://demo.projectblacklight.org/catalog/u1.dc_xml" rel="alternate" title="dc_xml" type="text/xml" />
+<link href="http://demo.projectblacklight.org/catalog/u1.xml" rel="alternate" title="xml" type="application/xml" />
+    <id>http://demo.projectblacklight.org/catalog/u1</id>
+    <author>
+      <name>Roatcap, Adela Spindler</name>
+    </author>
+    <summary type="html">
+<!-- [...] -->
+    </summary>
+<!-- [ Here is the export format as OAI Dublin Core XML ] -->
+    <content type="text/xml">
+<oai_dc:dc xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai_dc/ http://www.openarchives.org/OAI/2.0/oai_dc.xsd" xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:language>English</dc:language><dc:title>The book of the dance in the 20th century selections from the Jane Bourne Parton collection of books on the dance</dc:title><dc:format>Book</dc:format></oai_dc:dc>    </content>
+  </entry>
+</feed>
+```
 
 This means that if you add on a document extension that provides more export formats for some or all of your documents, that will automatically be available in the atom response. 
 
