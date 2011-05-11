@@ -19,7 +19,7 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 
 
 ## Features
-* [[Features Overview|Features]]*
+* [[Features Overview|Features]]
 * [[Blacklight Add-ons]]*
 * [[Atom Responses]]
 * [[unAPI]]
