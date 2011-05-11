@@ -1,32 +1,34 @@
 # Customizing Blacklight
 
-There are lots of way to override specific behaviors and views in Blacklight. One of the most important things though is to not change the blacklight source files unless you really know what you're doing. The problem with overriding sources files is that when you update your blacklight plugin, your changes will be lost! In short, stay away from making changes here:
-  `vendor/plugins/blacklight`
+There are lots of way to override specific behaviors and views in Blacklight. Blacklight is distributed as a Ruby gem with a Rails Engine framework built in. All customization of Blacklight behavior should be done within your application (partly as good practice, but also to not lose your changes with every new Blacklight release).
 
-If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed.
-
-
+If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed. If you are interested in contributing code to Blacklight, see the [[Contributing to Blacklight]] page.
 
 ## Overriding Views (templates and partials)
-As a Rails Engine, you can easily override views in your app. To see what views are available, look here:
-  `vendor/plugins/blacklight/app/views/`
+As a Rails Engine, you can easily override views in your app. You can see what views and partials are provided by looking in `[[./app/views|https://github.com/projectblacklight/blacklight/tree/master/app/views]]`.
 
-Once you find the view you'd like to change, copy the source code from the plugin view (optional) into a new file, with the same name and path in your own app/views directory.
+Once you find the view you'd like to change, you should create a file with the same name and relative path in your own application (e.g. if you wanted to override [[./app/views/catalog/_show_partials/_default.html.erb|https://github.com/projectblacklight/blacklight/blob/master/app/views/catalog/_show_partials/_default.html.erb]] you would create ./app/views/catalog/_show_partials/_default.html.erb in your local application. Frequently, you will start by copying the existing Blacklight view and modifying it from there.
 
-It's best to over-ride as little as possible, to maximize your forward compatibility. Either a pretty small focused partial template; or a larger template which itself mostly calls out to helper functions or partial templates, so your over-ridden version can call out to those same helpers or partial templates housed in blacklight core code. 
+It is generally recommended that you override as little as possible, in order to maximize your forward compatibility. Look to override either a small, focused partial template, or a helper method of partial template called from a larger template, so your application's version can call out to those same helpers or partial templates within blacklight core code. 
 
-## Overriding Controllers
+## Overriding the Catalog controller
+Overriding the Blacklight CatalogController implementation is easy, and the skeleton of the `CatalogController` is generated into your application for you when you install Blacklight. 
+
+See the [[Extending or Modifying Blacklight Search Behavior]] for tips and approaches to customizing the catalog.
+
+## Overriding Other Controllers
 
 1. Find the controller you're interested in in blacklight's app/controllers/  . 
 2. Create a file with the same name in your local app/controllers. 
 3. This file requires the original class, and then re-opens it to add more methods. 
 ```ruby
-require_dependency('vendor/plugins/blacklight/app/controllers/some_controller.rb')
+require "#{Blacklight.controllers_dir}/some_controller"
 
 class SomeController < ApplicationController
    # custom code goes here
 end
 ```
+
 In that "custom code goes here", you can redefine certain methods (action methods or otherwise) to do something different.  You can also add new methods (again action methods or otherwise), etc. 
 
 It's kind of hard to call 'super' to call original functionality: 
@@ -39,48 +41,28 @@ So basically, if you find yourself wanting to access some functionaltiy in the o
 ## Custom View Helpers
 One of the most common things you might need to is create a view helper. Blacklight comes packaged with several view helper modules, each corresponding to a specific controller. To override an existing helper method, You simply create a new helper file with the same name and path as the existing blacklight helper. You then add the module code. For example, the main layout view calls a helper named "application_name". The value of this is put into the HTML document's title tag. If you'd like to customize this:
 
-1. create a new file here: app/helpers/application_helper.rb
-2. bring in the existing application helper code by adding this line:
+1. Modify any of the helpers within `./app/helpers`, most commonly `app/helpers/application_helper.rb`.
+
+2. add the application_name method to the module:
 ```ruby
-      require_dependency 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
-```
-3. "re-open" the ApplicationHelper module by adding this to the file:
-```ruby
-      module ApplicationHelper
-      
-      end
-```
-4. add the application_name method to the module:
-```ruby
-      def application_name
-        'my new application name'
-      end
+module ApplicationHelper
+  def application_name
+    'my new application name'
+  end
+end
 ```
 
-You'll end up with something like this, in your app/helpers/application_helper.rb file:
-```ruby
-  require_dependency 'vendor/plugins/blacklight/app/helpers/application_helper.rb'
-  module ApplicationHelper
-    def application_name
-      'my new application name'
-    end
-  end
-```
 ## Adding in your own CSS or Javascript
 
-You probably already have a local `app/controllers/application_controller.rb`.  If you don't, create one that looks like this:
+You probably already have a local `app/controllers/application_controller.rb`. If you've installed the Blacklight plugin already, it probably looks something like this:
 ```ruby
-
-    require_dependency('vendor/plugins/blacklight/app/controllers/application_controller.rb')
-
-    class ApplicationController < ActionController::Base
-
-    end
+class ApplicationController < ActionController::Base
+  # Adds a few additional behaviors into the application controller 
+  include Blacklight::Controller
+end
 ```
 
-Now create a css file called whatever you want in your own public/stylesheets. Say public/stylesheets/my_css.css . And/or a JS file, say public/stylesheets/my_js.js
-
-inside the class definition, add like so:
+Now create a css file called whatever you want in the application's `./public/stylesheets` directory inside the class definition, add like so:
 ```ruby
     class ApplicationController < ActionController::Base
         before_filter :add_my_own_assets
@@ -88,7 +70,9 @@ inside the class definition, add like so:
         protected
         def add_my_own_assets
             stylesheet_links << "my_css"
-            javascript_includes << "my_js"
+
+            # You can do something similar with javascript files too:
+            # javascript_includes << "my_js"
         end
     end
 ```
