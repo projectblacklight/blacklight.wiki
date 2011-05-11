@@ -22,7 +22,7 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 * [[Features Overview|Features]]*
 * [[Blacklight Add-ons]]*
 * [[Atom Responses]]
-* [[unAPI]]*
+* [[unAPI]]
 * [[Integration with Rails Footnotes]]
 
 ## Customizing Blacklight
