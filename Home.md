@@ -9,6 +9,12 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 ## Getting Started
 * [[Quickstart|Blacklight 3.x Quickstart]]
 * [[Upgrading|Blacklight 3.x Upgrading Guide]]
+* [[Demo|http://demo.projectblacklight.org]]
+
+## Support
+* [[Bug Tracker|http://jira.projectblacklight.org]]
+* [[Mailing List|http://groups.google.com/group/blacklight-development]]
+* [[Hudson Continuous Integration|http://hudson.projectblacklight.org]]
 
 ## Features
 * [[Features Overview|Features]]*
@@ -33,6 +39,9 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 
 
 ## Releases
+Blacklight releases are published on the [[Rubygems.org blacklight project|https://rubygems.org/gems/blacklight]].
+
+### Documentation
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
 * [[Blacklight 3.x|Home]] (not yet released), for all the Blacklight 3.x releases.
