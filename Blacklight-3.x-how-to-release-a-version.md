@@ -6,26 +6,24 @@ $ rake blacklight:cucumber:with_solr
 
 1.  Create a release branch (version.number-stable)
 ```bash
-$ git checkout -b v.#-stable
+$ git checkout -b release-#
 ```
 
-1. Update the version in the file /lib/blacklight/version.rb
-```ruby
-module Blacklight
-  VERSION = "#"
-end
+1. Update the version number in ./VERSION
+```
+#
 ```
 
 1. Update the links in the readme files to point at the correct version so we're not linking to the documents in master which may not be correct for the specific tagged release (change "master" to version number)
 
 1. And push your new release branch with these changes back to shared repo: 
 ```bash
-$ git add . && git commit -m "changed version numbers for release" && git push origin v.#-stable
+$ git add . && git commit -m "changed version numbers for release" && git push origin release-#
 ```
 
     Create new tag and push it to GitHub
 ```bash
-git tag -a v#.#.# -m "Tagging Blacklight version #.#.#"
+git tag -a v# -m "Tagging Blacklight version #"
 git push origin --tags
 ```
 
