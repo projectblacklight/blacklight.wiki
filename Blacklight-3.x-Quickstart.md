@@ -42,6 +42,7 @@ $ bundle install
 
 3. Install blacklight using Devise for user authentication: 
 ```ruby
+$ gem install devise
 $ rails generate blacklight --devise
 ```
 If you would like to integrate with an existing user authentication provider, see [[Blacklight 3.x User Authentication]].
