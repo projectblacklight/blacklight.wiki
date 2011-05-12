@@ -67,7 +67,7 @@ $ rails generate blacklight:solr_conf path/to/output/directory/
 ```  
 Start the Jetty/Solr server
 ```bash
-$ java -jar ./jetty/solr.jar &
+$ java -jar ./jetty/start.jar &
 ```
 
 6. Start up your application
