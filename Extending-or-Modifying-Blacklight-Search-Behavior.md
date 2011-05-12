@@ -36,9 +36,9 @@ The request handler is often set up with default parameters:
 ```
 ## Configuration
 
-The default application logic (explained below) looks in configuration for things like the name of a the solr request handler to use, and default request parameters to send on every solr search request (or with every request from a certain blacklight search type/field). An example getting started configuration is generally installed into your app when you install Blacklight, at config/initializers/blacklight_config.rb.  Or see the current example in blacklight source: [https://github.com/projectblacklight/blacklight/blob/master/config/initializers/blacklight_config.rb]
+The default application logic (explained below) looks in configuration for things like the name of a the solr request handler to use, and default request parameters to send on every solr search request (or with every request from a certain blacklight search type/field). An example getting started configuration is generally installed into your app when you install Blacklight at `[[./config/initializers/blacklight_config.rb|https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/config/blacklight_config.rb]]`.
 
-Nothing special about the filename 'blacklight_config.rb', anything in a Rails app at config/initializers/*.rb gets run on application startup, what matters it the code.
+Nothing special about the filename 'blacklight_config.rb', anything in a Rails app at `./config/initializers/*.rb` gets run on application startup, what matters it the code.
 
 ## Application logic
 
@@ -46,7 +46,7 @@ The logic Blacklight uses to determine how to map user-supplied parameters into 
 
 Behind the scenes, #solr_search_params uses the `class_inheritable_accessor` method [[solr_search_params_logic|https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr_helper.rb#L30]]. solr_search_params_logic is essentially a class variable that is mixed into the CatalogController and provides an ordered list of methods to call that may inspect the supplied user parameters and add, remove, or modify the Solr request parameters that will be sent to an [[RSolr|https://github.com/mwmitchell/rsolr/]] object, which in turn will convert the hash into query parameters for a Solr request. One confusing thing is that RSolr and  [[RSolr-ext|https://github.com/mwmitchell/rsolr-ext]] provide their own mappings from certain custom terms to Solr-recognized request parameters. For instance, a `:per_page` key in that hash will get mapped to the Solr `&rows` parameter -- but a `:rows` key will also.  We Blacklight developers have found that using these special RSolr "aliases" leads to confusion, as well as confusing bugs (if both `:per_page` and `:rows` are set in the hash, what happens can be hard to predict).  So we try to avoid using the special RSolr aliases, and just use ordinary Solr parameters in our hashes. But you may encounter older code that uses the RSolr aliases. 
 
-There can be similar confusing behavior or bugs if one piece of code adds a key to a hash using a :symbol, but another piece of code looks for and/or adds that same key to hash using "string" instead. RSolr accepts either one, but if both are present RSolr behavior can be unexpected. And even before it gets to RSolr, you may have code that thinks it replaced a key but did not becuase it was using the wrong form. Blacklight developers have agreed to try and always use :symbol keys in hashes meant for Solr parameters, to try and avoid these problems. Longer term, we could probably make some code changes to make this kind of error less likely. 
+There can be similar confusing behavior or bugs if one piece of code adds a key to a `Hash` using a `Symbol`, but another piece of code looks for and/or adds that same key to the `Hash` using a `String` instead. RSolr happens to accepts either one, but if both are present RSolr behavior can be unexpected. And even before it gets to RSolr, you may have code that thinks it replaced a key but did not becuase it was using the wrong form. Blacklight developers have agreed to try and always use `Symbol` based keys in hashes meant for Solr parameters, to try and avoid these problems. Longer term, we could probably make some code changes to make this kind of error less likely. 
 
 The default `#solr_search_params_logic` is meant to handle very common cases and patterns based on simple configuration options, usually set in the `config/blacklight_config.rb` file, and the user-supplied URL parameters.
 
@@ -65,39 +65,57 @@ But sometimes you want to add some custom logic to `#solr_search_params` to come
 
 # Extending Blacklight::SolrHelper#solr_search_params
 
-**The approach described here was introduced in Blacklight 2.9 (unreleased). For earlier releases of Blacklight, please see the [[documentation for Blacklight 2.8 or earlier|https://github.com/projectblacklight/blacklight/wiki/Extending-or-Modifying-Blacklight-Search-Behavior/f6479524e857fe20a09aafe20e3d923941fdaea8]].**
+To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `#solr_search_params_logic`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). Because `#solr_search_params_logic` is just an ordinary array, you may perform any normal array operation (e.g. push/pop/delete/insert) to customize the parameter generation to meet your needs.
 
-To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `#solr_search_params_logic`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). You can add custom steps within the blacklight_config.rb (or in many other places) by adding a Symbol with the name of the method you wish to use, e.g.:
+`#solr_search_params_logic` steps take two inputs, the hash of `solr_parameters` and the hash of `user_parameters` (often provided by the URL parameters), and modifies the `solr_parameters` directly, as needed. 
 
+You can add custom solr_search_params_logic steps within the `blacklight_config.rb` (or in many other places) by adding a Symbol with the name of a method (provided by the controller) you wish to use, e.g.:
+
+*./config/initializers/blacklight_config.rb*
 ```ruby
 CatalogController.solr_search_params_logic << :show_only_public_records
 ```
 
-Because `#solr_search_params_logic` is just an ordinary array, you may perform any normal array operation (e.g. push/pop/delete/insert) to customize the parameter generation to meet your needs.
 
-`#solr_search_params_logic` steps take two inputs, the hash of `solr_parameters` and the hash of `user_parameters` (often provided by the URL parameters), and modifies the `solr_parameters` directly, as needed. 
+The controller must provide the `solr_search_params_logic` method. It is often convenient to do this in a separate `Module` and include it into the controller:
 
 *./app/controllers/catalog_controller.rb*
 ```ruby
-require_dependency 'vendor/plugins/blacklight/app/controllers/catalog_controller.rb'
+require 'blacklight/catalog'
 class CatalogController < ApplicationController 
-  include MyApplication::SolrHelper::Authz
-  self.solr_search_params_logic << :show_only_public_records
+  include Blacklight::Catalog
+  include MyApplication::SolrHelper::Authorization
+  
+  # Instead of defining this within an initializer, you may instead wish to do it on the controller directly:
+  # self.solr_search_params_logic << :show_only_public_records
+
+  # You could also define the actual method here, but this is not recommended.
+  # def show_only_public_records solr_parameters, user_parameters
+  #  [...]
+  # end
 end
 ```
 
-*./lib/my_application/solr_helper/authz.rb*
+The included module then defines the logic method:
+ 
+*./lib/my_application/solr_helper/authorization.rb*
 ```ruby
-module MyApplication::SolrHelper::Authz
+module MyApplication::SolrHelper::Authorization
+#  You could also add the logic here
+#  def self.included base
+#    base.solr_search_params_logic << :show_only_public_records
+#  end
+
+  # solr_search_params_logic methods take two arguments
+  # @param [Hash] solr_parameters a hash of parameters to be sent to Solr (via RSolr)
+  # @param [Hash] user_parameters a hash of user-supplied parameters (often via `params`)
   def show_only_public_records solr_parameters, user_parameters
+    # add a new solr facet query ('fq') parameter that limits results to those with a 'public_b' field of 1 
     solr_parameters[:fq] ||= []
     solr_parameters[:fq] << 'public_b:1'
   end
 end
 ```
-
-## Common Pitfalls
-When extending the Blacklight CatalogController (or other core Blacklight classes), as described in the above example, it's important to pull in the existing code using 'require_dependency' rather than simply 'require' which will only allow for adding new methods; attempts to override existing methods will fail.
 
 ## Other examples
 
