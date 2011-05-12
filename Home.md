@@ -29,7 +29,7 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 
 * [[Introduction|CUSTOMIZING]]
 * [[Extending Blacklight with the Document Extension Framework]]*
-* [[Extending or Modifying Blacklight Search Behavior]]*
+* [[Extending or Modifying Blacklight Search Behavior]]
 * [[User authentication|Blacklight 3.x User Authentication]]
 
 ## Contributing to Blacklight
