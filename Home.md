@@ -6,11 +6,12 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 
 ## Getting Started
 * [[Quickstart|Blacklight 3.x Quickstart]]
+* [[FAQs]]
 * [[Download|https://rubygems.org/gems/blacklight]]
 * [[Project News|http://projectblacklight.org/blog.html]]
 * [[Upgrading from Blacklight 2.x|Blacklight 3.x Upgrading Guide]]
 * [[Demo|http://demo.projectblacklight.org]]
-* [[Example installations|http://projectblacklight.org/examples.html]]
+* [[Example installations|Examples]]
 
 ## Support
 >
