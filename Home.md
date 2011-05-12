@@ -17,6 +17,8 @@ This wiki provides developer documentation for the Blacklight 3.x release, which
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
 * [[Hudson Continuous Integration|http://hudson.projectblacklight.org]]
 
+Some Blacklight developers hang out on our IRC channel, usually during North American office hours. On `chat.freenode.net`, channel `#blacklight`. Stop in and say hi, we're happy to help with questions when we have time. [[http://freenode.net/faq.shtml]].
+
 
 ## Features
 * [[Features Overview|Features]]
