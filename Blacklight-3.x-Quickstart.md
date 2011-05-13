@@ -74,7 +74,13 @@ or
 $ cd jetty && java -jar start.jar &
 ```
 
-6. Start up your application
+6. Index some data
+The easiest way is to index the test MARC data:
+```bash
+$ rake solr:marc:index_test_data
+```
+
+7. Start up your application
 ```ruby
 $ rails server
 ```
