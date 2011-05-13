@@ -69,6 +69,10 @@ Start the Jetty/Solr server
 ```bash
 $ java -jar ./jetty/start.jar &
 ```
+or
+```bash
+$ cd jetty && java -jar start.jar &
+```
 
 6. Start up your application
 ```ruby
