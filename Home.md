@@ -38,6 +38,7 @@ Some Blacklight developers hang out on our IRC channel, usually during North Ame
 * [[Extending Blacklight with the Document Extension Framework]]*
 * [[Extending or Modifying Blacklight Search Behavior]]
 * [[User authentication|Blacklight 3.x User Authentication]]
+* [[Using a custom solr uniqueKey field]]
 
 ## Contributing to Blacklight
 
