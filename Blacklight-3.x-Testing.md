@@ -12,15 +12,6 @@ Checkout the code:
   $ git clone git@github.com:projectblacklight/blacklight.git  
 ```
 
-(While the rails3 branch is still a seperate branch called 'rails3', 
-if you'd like to checkout the rails3 branch, or any other particular
-branch/tag using ordinary git commands:
-```bash
-  $ cd blacklight
-  $ git checkout -t origin/rails3
-```
-)
-  
 Now, in your local app's Gemfile, simply specify that it should find
 the Blacklight gem at this source checkout location:
 ```bash
