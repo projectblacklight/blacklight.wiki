@@ -12,12 +12,32 @@ Checkout the code:
   $ git clone git@github.com:projectblacklight/blacklight.git  
 ```
 
-Now, in your local app's Gemfile, simply specify that it should find
+
+## Install and Use
+
+1. Create a new rails 3 application
+```bash
+$ rails new test-app      
+#      create  
+#      create  README
+#      create  Rakefile
+#      create  config.ru
+#      create  .gitignore
+#      create  Gemfile
+#      [...]
+
+$ cd my_app
+```
+Rails automatically created an `index.html` file; Blacklight will provide a default `root` route, so you probably want to remove it:
+```bash
+$ rm public/index.html
+```
+
+2. In your local app's Gemfile, simply specify that it should find
 the Blacklight gem at this source checkout location:
 ```bash
    gem 'blacklight', :path=>"./relative/path/to/blacklight_checkout"
 ```
-   
 You can have the blacklight source checkout anywhere you want, referred
 to by absolute or relative path. You can have it inside your local app's
 directory if you want, or you can have it outside using a relative path
@@ -27,25 +47,12 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably
 don't want it in your local apps ./vendor/plugins, that'll likely
 confuse Rails, since it's already being referred to in your Gemfile). 
 
-## Running Blacklight's own tests
+3. update the bundle
+```bash
+$ bundle install
+```
 
-Any application that refers to a Blacklight gem using a source checkout
-(see above) can run the automated tests (cucumber and rspec) that
-come with Blacklight source. 
-
-Of course, if you've customized the app quite a bit, the tests may not
-pass, as they test expected default behavior in some cases. So ordinarily
-tests are run against a pretty basic stub app. The tests also
-test authentication features, so expect the app to have auth features
-installed, for instance with a Devise install.
-
-To run the tests:
-
-* Create a stub app with BL with devise, following the ordinary instructions for
-  installing blacklight, but linking to a source checkout of Blacklight
-  following the instructions above in "Using Blacklight source checkout
-  as gem for development"
-* You also need to include some gems in your test app's Gemfile needed for
+3. You also need to include some gems in your test app's Gemfile needed for
   running our tests:
 ```ruby
        group :development, :test do 
@@ -59,16 +66,30 @@ To run the tests:
        end
 ```
 
-* run `bundle install` in the test app, and don't forget `rake db:migrate`
-* complete the install of cucumber:  `rails g cucumber:install`
-* remove /public/index.html (blacklight tests expect / to map to catalog)
-* You need to install a jetty/solr with test data for testing. You can do that
-  like this (from your stub app home directory):
+3. Run the cucumber generator:
+```ruby
+rails g cucumber:install
+```
+
+3. Install blacklight using Devise for user authentication: 
+```ruby
+$ gem install devise
+$ rails generate blacklight --devise
+```
+If you would like to integrate with an existing user authentication provider, see [[Blacklight 3.x User Authentication]].
+
+4. Run your database migrations
+```ruby
+$ rake db:migrate
+```
+
+5. You need to install a jetty/solr with test data for testing. You can do that like this (from your stub app home directory):
 ```bash
 $  rails generate blacklight:jetty test_jetty -e test
 $  rake solr:marc:index_test_data RAILS_ENV=test
 ```
-* Now use some rake tasks that come with Blacklight to actually run the tests. 
+
+7. Now use some rake tasks that come with Blacklight to actually run the tests. 
   Run these from your stub app:
   * `rake blacklight:cucumber:with_solr` -- run tests in BL, start and stop the test jetty/solr around tests
   * `rake blacklight:cucumber` -- run tests in BL, no jetty/solr. (Tests will fail unless you start it yourself)
@@ -78,5 +99,3 @@ $  rake solr:marc:index_test_data RAILS_ENV=test
     blacklight: prefix, and should work as expected, but using
     specs/features defined in BL plugin instead of in your local
     app. (Not every variant has a :with_solr yet). 
-
-
