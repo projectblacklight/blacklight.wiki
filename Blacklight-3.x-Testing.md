@@ -13,7 +13,7 @@ Checkout the code:
 ```
 
 
-## Install and Use
+## Installing a test/stub application
 
 1. Create a new rails 3 application
 ```bash
@@ -89,13 +89,18 @@ $  rails generate blacklight:jetty test_jetty -e test
 $  rake solr:marc:index_test_data RAILS_ENV=test
 ```
 
-7. Now use some rake tasks that come with Blacklight to actually run the tests. 
-  Run these from your stub app:
-  * `rake blacklight:cucumber:with_solr` -- run tests in BL, start and stop the test jetty/solr around tests
-  * `rake blacklight:cucumber` -- run tests in BL, no jetty/solr. (Tests will fail unless you start it yourself)
+## Running the Tests
+Now use some rake tasks that come with Blacklight to actually run the tests. Run these from your stub app:
+
   * `rake blacklight:spec:with_solr`
+  * `rake blacklight:cucumber:with_solr` 
+
+You can also run the tests without starting the test_jetty (however, tests will fail unless you start it yourself):
+
+  * `rake blacklight:cucumber`
   * `rake blacklight:spec`
-  * the standard rails tasks for cucumber/rspec are all included with 
+
+The standard rails tasks for cucumber/rspec are all included with 
     blacklight: prefix, and should work as expected, but using
     specs/features defined in BL plugin instead of in your local
     app. (Not every variant has a :with_solr yet). 
