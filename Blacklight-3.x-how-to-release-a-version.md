@@ -4,7 +4,7 @@ $ rake blacklight:spec:with_solr
 $ rake blacklight:cucumber:with_solr
 ```
 
-1.  Create a release branch (version.number-stable)
+1.  Create a release branch, wit the format release-{major}.{minor}
 ```bash
 $ git checkout -b release-###
 # Switched to a new branch 'release-###'
