@@ -31,4 +31,6 @@ You must also modify the `document` request handler in Solr to map the user para
   </requestHandler>
 ```
 
+## Code Standards
 
+When writing code in Blacklight (or a dependent plugin or local app) that needs to look at the unique ID for a SolrDocument, you should always ask for someDocument.id and *not* someDocument['id'], in order for your code to work with configured unique_key, not hard-coded to a key named 'id'. 
