@@ -27,9 +27,9 @@ $ bundle install
 If you have a `User` model already, the Blacklight generator will connect to it automatically during installation.  However, you will need to make sure the following named routes are included in your /config/routes.rb file:
 
 ```ruby
-  match 'new_user_session',          :to => 'Your User Session Controller # Log in action'
-  match 'destroy_user_session',      :to => 'Your User Session Controller # Log Out action'
-  match 'edit_user_registration',    :to => 'Your User Session Controller # Account edit action'
+  match 'your_login',          :to => 'Your User Session Controller # Log in action',       :as => 'new_user_session'
+  match 'your_logout',         :to => 'Your User Session Controller # Log Out action',      :as => 'destroy_user_session'
+  match 'your_account_page',   :to => 'Your User Session Controller # Account edit action', :as => 'edit_user_registration'
 ```
 
 One blacklight view partial uses `#to_s` on your user model to get a user-displayable account name/identifier for the currently logged in account, so you probably want to have such a method. 
