@@ -8,6 +8,8 @@ Look around in the Blacklight github area for these: [[https://github.com/projec
 
 (Not all 'stable' add-ons neccesarily need to be in Blacklight github areas; if others come to exist that the community deems stable, feel free to add them here.)
 
+RSolr Footnotes is useful for debugging, to see the request/response sent to Solr via RSolr: [Integration with Rails Footnotes]
+
 
 ## Unstable/Experimental
 
