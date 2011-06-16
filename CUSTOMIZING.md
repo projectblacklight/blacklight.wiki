@@ -52,15 +52,32 @@ So basically, if you find yourself wanting to access some functionaltiy in the o
 
 
 ## Custom View Helpers
-One of the most common things you might need to is create a view helper. Blacklight comes packaged with several view helper modules, each corresponding to a specific controller. To override an existing helper method, You simply create a new helper file with the same name and path as the existing blacklight helper. You then add the module code. For example, the main layout view calls a helper named "application_name". The value of this is put into the HTML document's title tag. If you'd like to customize this:
+One of the most common things you might need to is create a view helper. Blacklight comes packaged with several view helper modules, each corresponding to a specific controller. 
 
-1. Modify any of the helpers within `./app/helpers`, most commonly `app/helpers/application_helper.rb`.
+In Rails 3.0, *all* view helpers, from the local app as well as plugins like Blacklight, are all mixed-in for every action, even though the names correspond to individual actions every single helper's methods are all combined together and available. 
 
-2. add the application_name method to the module:
+If you create a local helper with the same name as a helper in Blacklight, that will end up preventing the Blacklight helper from being loaded at all though, which is not what you want to do to override. 
+
+So to over-ride a Blacklight view helper, simply redefine a method with the same name you want to override, in any file you want in your own ./app/helpers/*_helper.rb.   You could make a new one or use an existing one.  You can call 'super' in such a re-definition, since gem helpers like Blacklight's get loaded earlier in the call chain than your local helpers. Because of how Rails 3.0 combines all view helpers together, you can over-ride a method from any of Blacklight's helpers (and call super!) from a helper of your own with any name at all.  
+
+To keep your code organized though, you might want to add over-rides to BlacklightHelper in your own own application_helper.rb.  For example, the main layout view calls a helper named "application_name", that's defined in BlacklightHelper.  The value of this is put into the HTML document's title tag. If you'd like to customize this:
+
+`./app/helpers/application_helper.rb`
 ```ruby
 module ApplicationHelper
   def application_name
     'my new application name'
+  end
+end
+```
+
+To over-ride a method from another helper, such as #item_page_entry_info in CatalogController, you might want to put it in your own LocalCatalogHelper:
+
+`./app/helpers/local_catalog_helper.rb`
+```ruby
+module LocalCatalogHelper
+  def item_page_page_entry_info
+    "Here's where you are:".html_safe + super
   end
 end
 ```
