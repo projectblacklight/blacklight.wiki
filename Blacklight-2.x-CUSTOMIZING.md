@@ -1,4 +1,4 @@
-# Customizing Blacklight
+# Customizing Blacklight (2.x)
 
 There are lots of way to override specific behaviors and views in Blacklight. One of the most important things though is to not change the blacklight source files unless you really know what you're doing. The problem with overriding sources files is that when you update your blacklight plugin, your changes will be lost! In short, stay away from making changes here:
   `vendor/plugins/blacklight`
