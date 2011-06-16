@@ -44,6 +44,7 @@ end
 In that "custom code goes here", you can redefine certain methods (action methods or otherwise) to do something different.  You can also add new methods (again action methods or otherwise), etc. 
 
 It's kind of hard to call 'super' to call original functionality: 
+
 * the ruby language features here make 'super' unavailable, although you can work around that confusingly with the rails #alias_method_chain method. 
 * but more importantly, action methods in particular don't really suit themselves to being over-ridden and called by super, because the original implementation often does something you'd want to change but there's no easy way to 'undo' -- calling 'render', which can only be called once. 
 
