@@ -82,6 +82,8 @@ module LocalCatalogHelper
 end
 ```
 
+One helper you might want to over-ride for customization is #render_document_partial (currently defined in [blacklight_helper|https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight_helper.rb]), which you can over-ride to choose differnet local partial views to display a document on search results or detail page, possibly varying depending on type of document according to your own local logic. 
+
 ## Adding in your own CSS or Javascript
 
 You probably already have a local `app/controllers/application_controller.rb`. If you've installed the Blacklight plugin already, it probably looks something like this:
