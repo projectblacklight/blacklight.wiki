@@ -52,6 +52,9 @@ So basically, if you find yourself wanting to access some functionaltiy in the o
 
 
 ## Custom View Helpers
+
+(jrochkind things something weird is going on here, but tried to document as best he could what mostly works...)
+
 One of the most common things you might need to is create a view helper. Blacklight comes packaged with several view helper modules, each corresponding to a specific controller. 
 
 In Rails 3.0, *all* view helpers, from the local app as well as plugins like Blacklight, are all mixed-in for every action, even though the names correspond to individual actions every single helper's methods are all combined together and available. 
