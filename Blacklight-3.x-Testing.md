@@ -12,8 +12,23 @@ Checkout the code:
   $ git clone git@github.com:projectblacklight/blacklight.git  
 ```
 
+## Running automated tests against a Blacklight checkout
+Blacklight comes with a bash script you can use to create a complete test application.  It supports Ruby 1.8.7, Ruby 1.9.2, and JRuby 1.6.2
 
-## Installing a test/stub application
+Requirements:
+  * rvm  - installed https://rvm.beginrescueend.com/
+     * You will need a least one of the following ruby versions installed: 1.8.7 or 1.9.2 or jruby
+  * Java (1.5 or above)
+
+From the root directory of your git checkout:
+```bash
+  $ ./test_support/bin/test.sh 1.8.7  
+```
+This bash script will create a fresh application in tmp/test_app -  Inside this test application it will run a bundle install, execute required generators, run migrations, configure the test environment, install a jetty server with test data, and execute all of blacklight's rspec and cucumber tests.  
+
+Subsequent calls to this script will overwrite the test application. 
+
+## Manually Installing a test/stub application 
 
 1. Create a new rails 3 application
 ```bash
