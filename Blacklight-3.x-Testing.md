@@ -12,7 +12,7 @@ Checkout the code:
   $ git clone git@github.com:projectblacklight/blacklight.git  
 ```
 
-## Running automated tests against a Blacklight checkout
+## Automatically generate a test application (and run the tests)
 Blacklight comes with a bash script you can use to create a complete test application.  It supports Ruby 1.8.7, Ruby 1.9.2, and JRuby 1.6.2
 
 Requirements:
