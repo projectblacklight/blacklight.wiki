@@ -26,7 +26,7 @@ If you want to change how pagination links are rendered, the easiest/cleanest th
 
 There are other ways you could change how Blacklight pagination renders, but by doing it this way, any code (in core Blacklight or additional plugins you install) that tries to render pagination using kaminari with 'blacklight' theme will get your locally defined theme. 
 
-The "pagination info" (showing X through Y of N) is not part of the kaminari theme, but just a blacklight view helper method, #render_pagination_info.  To change this, just over-ride this method over-ride locally like any other Blacklight view helper method ([CUSTOMIZING]). 
+The "pagination info" (showing X through Y of N) is not part of the kaminari theme, but just a blacklight view helper method, #render_pagination_info.  To change this, just over-ride this method [[over-ride locally|CUSTOMIZING]] like any other Blacklight view helper method. 
 
 ## Using kaminari theme for your own pagination
 
