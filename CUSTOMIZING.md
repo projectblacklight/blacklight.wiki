@@ -111,3 +111,8 @@ Now create a css file called whatever you want in the application's `./public/st
         end
     end
 ```
+
+## See also
+
+* [[Extending or Modifying Blacklight Search Behavior]]
+* [[Pagination]]
