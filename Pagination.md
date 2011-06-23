@@ -20,7 +20,7 @@ Additionally, we sometimes want to output a "Showing X through Y of N" message, 
 
     render_pagination_info(@response)
 
-== Changing the kaminari theme
+## Changing the kaminari theme
 
 If you want to change how pagination links are rendered, the easiest/cleanest thing to do is to over-ride the 'blacklight' theme that the Blacklight plugin defines. Copy the view templates in Blacklight source at app/views/kaminari/blacklight to your own local app/views/kaminari/blacklight.  You actually only need to copy files you'll want to modify, templates not overridden with a local copy will still be found by kaminari from the Blacklight gem.  You can use any techniques available for creating a kaminari theme when editing these files, including over-riding more kaminari view templates if available. See the kaminari documentation. 
 
@@ -28,7 +28,7 @@ There are other ways you could change how Blacklight pagination renders, but by 
 
 The "pagination info" (showing X through Y of N) is not part of the kaminari theme, but just a blacklight view helper method, #render_pagination_info.  To change this, just over-ride this method over-ride locally like any other Blacklight view helper method ([CUSTOMIZING]). 
 
-== Using kaminari theme for your own pagination
+## Using kaminari theme for your own pagination
 
 Your local app may show pagination of ActiveRecord objects, that you'd like to appear consistent with other Blacklight pagination. Just use kaminari to show the pagination HTML, with the theme :blacklight.  This technique can be used for anything kaminari can paginate, such as Mongoid et al, in addition to ActiveRecord. Fetch the ActiveRecords using ordinary kaminari techniques (see kaminari docs) and then:
 
