@@ -16,7 +16,7 @@ Look around in the Blacklight github area for these: [[https://github.com/projec
 ## Unstable/Experimental
 
 * [[Blacklight Sitemap Generator|https://github.com/jronallo/blacklight-sitemap]]: Rake task for generating sitemaps.
-* [[Blacklight Facet Extras|https://github.com/cbeer/blacklight_facets_extras]]: Exposes new faceting features present in Solr 3.1 and 3.4, such as facet queries, facet range requests, pivot facets, and tagged/excluded facets
+* [[Blacklight Facet Extras|https://github.com/cbeer/blacklight_facet_extras]]: Exposes new faceting features present in Solr 3.1 and 3.4, such as facet queries, facet range requests, pivot facets, and tagged/excluded facets
 * [[Blacklight Highlight|https://github.com/cbeer/blacklight_highlight]]: Expose Solr fulltext highlighting - italic.
 * [[Blacklight Unapi|https://github.com/cbeer/blacklight_unapi]]: alternative to Document Extension Framework, by providing [[unAPI|http://unapi.info]] endpoint for SolrDocument objects.
 * [[Blacklight oEmbed|https://github.com/cbeer/blacklight_oembed]]: [[oEmbed|http://oembed.com]] endpoint that provides framework for allowing third-party sites (Wordpress, Facebook, etc) to embed content given a URL. 
