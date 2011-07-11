@@ -1,7 +1,6 @@
 Before releasing, ensure that you're on the master branch.  Run all  tests and ensure that they pass. Also check the [[hudson site|http://hudson.projectblacklight.org/hudson/]] to make sure tests are passing.
 ```bash
-$ rake blacklight:spec:with_solr
-$ rake blacklight:cucumber:with_solr
+$ ./test_support/bin/test.sh 
 ```
 
 1.  Create a release branch, wit the format release-{major}.{minor}
