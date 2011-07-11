@@ -77,7 +77,7 @@ CatalogController.solr_search_params_logic << :show_only_public_records
 ```
 (note, this method of using an initiailizer has trouble if the local CatalogController is reloaded with Rails development-mode class reloading, it'll miss the mod to solr_search_params_logic on reload. To get around this, either use `to_prepare do`, or just mod the solr_search_params_logic in the local CatalogController class definition, as below)
 
-The controller must provide the `solr_search_params_logic` method. It is often convenient to do this in a separate `Module` and include it into the controller:
+The controller must provide the method added to `solr_search_params_logic`, in this case `show_only_public_records`. It is often convenient to do this in a separate `Module` and include it into the controller:
 
 *./app/controllers/catalog_controller.rb*
 ```ruby
