@@ -5,11 +5,11 @@ Blacklight is a free and open source ruby-on-rails based discovery interface (a.
 This wiki provides developer documentation for the Blacklight 3.x release, which is a Rails 3-based gem. For documentation on the Rails 2.x engines release, see [[Blacklight 2.x]]. Documents marked with an asterisk may still contain information only relevant to the Blacklight 2.x releases.
 
 ## Getting Started
-* [[Quickstart|Blacklight 3.x Quickstart]]
+* [[Quickstart|Quickstart]]
 * [[FAQs]]
 * [[Download|https://rubygems.org/gems/blacklight]]
 * [[Project News|http://projectblacklight.org/blog.html]]
-* [[Upgrading from Blacklight 2.x|Blacklight 3.x Upgrading Guide]]
+* [[Upgrading from Blacklight 2.x|Upgrading Guide]]
 * [[Demo|http://demo.projectblacklight.org]]
 * [[Example installations|Examples]]
 
@@ -37,15 +37,15 @@ Some Blacklight developers hang out on our IRC channel, usually during North Ame
 * [[Introduction|CUSTOMIZING]]
 * [[Extending Blacklight with the Document Extension Framework]]*
 * [[Extending or Modifying Blacklight Search Behavior]]
-* [[User authentication|Blacklight 3.x User Authentication]]
+* [[User authentication|User Authentication]]
 * [[Using a custom solr uniqueKey field]]
 
 ## Contributing to Blacklight
 
 * [[Contributing to Blacklight]]
 * [[Community Principles]]
-* [[How to release a version|Blacklight 3.x How to release a version]]
-* [[Testing|Blacklight 3.x Testing]]
+* [[How to release a version|How to release a version]]
+* [[Testing|Testing]]
 
 ## Releases
 Blacklight releases are published on the [[Rubygems.org blacklight project|https://rubygems.org/gems/blacklight]].
@@ -55,7 +55,7 @@ For a list of features and bugfixes in Blacklight releases, see the [[Changelog|
 ### Documentation
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
-* [[Blacklight 3.x|Home]]
+* [[Home]]
 * [[Blacklight 2.x]] for all Blacklight 2.x releases; version-specific documentation is also available:
     * [[Blacklight 2.7|https://github.com/projectblacklight/blacklight/tree/v2.7.0/doc]]
     * [[Blacklight 2.6|https://github.com/projectblacklight/blacklight/tree/v2.6.0/doc]]
