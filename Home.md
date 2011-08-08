@@ -27,9 +27,8 @@ Some Blacklight developers hang out on our IRC channel, usually during North Ame
 
 ## Features
 * [[Features Overview|Features]]
-* [[Blacklight Add-ons]]*
+* [[Blacklight Add-ons]]
 * [[Atom Responses]]
-* [[unAPI]]
 * [[Integration with Rails Footnotes]]
 
 ## Customizing Blacklight
