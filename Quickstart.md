@@ -6,6 +6,7 @@
     (preferably unix based)
 
 In addition, you must have the Bundler and Rails ruby gems installed:
+
 ```bash
 $ gem install bundler
 $ gem install rails
@@ -47,7 +48,7 @@ $ gem install rails
 
 3. Install blacklight using Devise for user authentication: 
 
-    ```ruby
+    ```bash
     $ gem install devise
     $ rails generate blacklight --devise
     ```
@@ -55,7 +56,7 @@ $ gem install rails
 
 4. Run your database migrations
 
-    ```ruby
+    ```bash
     $ rake db:migrate
     ```
 
@@ -63,7 +64,7 @@ $ gem install rails
 an example jetty container with Solr, that has Solr configured to work with
 Blacklight's defaults, like:
 
-    ```ruby
+    ```bash
     $ rails generate blacklight:jetty
     ```
 
@@ -72,7 +73,7 @@ configuration needs to match your Solr setup, and there are certain things
 in a Solr setup that Blacklight requires. To generate some Solr config files
 that match what default Blacklight expects:
 
-    ```ruby
+    ```bash
     $ rails generate blacklight:solr_conf path/to/output/directory/
     ```
   
@@ -96,7 +97,7 @@ that match what default Blacklight expects:
 
 7. Start up your application
 
-    ```ruby
+    ```bash
     $ rails server
     ```
 
