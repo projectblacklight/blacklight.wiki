@@ -14,75 +14,90 @@ $ gem install rails
 ## Install and Use
 
 1. Create a new rails 3 application
-```bash
-$ rails new my_app      
-#      create  
-#      create  README
-#      create  Rakefile
-#      create  config.ru
-#      create  .gitignore
-#      create  Gemfile
-#      [...]
 
-$ cd my_app
-```
-Rails automatically created an `index.html` file; Blacklight will provide a default `root` route, so you probably want to remove it:
-```bash
-$ rm public/index.html
-```
+    ```bash
+    $ rails new my_app      
+    #      create  
+    #      create  README
+    #      create  Rakefile
+    #      create  config.ru
+    #      create  .gitignore
+    #      create  Gemfile
+    #      [...]
+
+    $ cd my_app
+    ```
+
+    Rails automatically created an `index.html` file; Blacklight will provide a default `root` route, so you probably want to remove it:
+
+    ```bash
+    $ rm public/index.html
+    ```
 
 2. Add blacklight to your gem file,  by appending this line to your application's `Gemfile`
-```ruby.
-gem 'blacklight'
-```
-and update the bundle
-```bash
-$ bundle install
-```
+
+    ```ruby
+    gem 'blacklight'
+    ```
+    and update the bundle
+
+    ```bash
+    $ bundle install
+    ```
 
 3. Install blacklight using Devise for user authentication: 
-```ruby
-$ gem install devise
-$ rails generate blacklight --devise
-```
-If you would like to integrate with an existing user authentication provider, see [[User Authentication]].
+
+    ```ruby
+    $ gem install devise
+    $ rails generate blacklight --devise
+    ```
+    If you would like to integrate with an existing user authentication provider, see [[User Authentication]].
 
 4. Run your database migrations
-```ruby
-$ rake db:migrate
-```
+
+    ```ruby
+    $ rake db:migrate
+    ```
 
 5. You will need a Solr setup, referred to in your config/solr.yml. You can install
 an example jetty container with Solr, that has Solr configured to work with
 Blacklight's defaults, like:
-```ruby
-$ rails generate blacklight:jetty
-```
-You can also install your own Solr or use an existing install. But Blacklight
+
+    ```ruby
+    $ rails generate blacklight:jetty
+    ```
+
+    You can also install your own Solr or use an existing install. But Blacklight
 configuration needs to match your Solr setup, and there are certain things
 in a Solr setup that Blacklight requires. To generate some Solr config files
 that match what default Blacklight expects:
-```ruby
-$ rails generate blacklight:solr_conf path/to/output/directory/
-```  
-Start the Jetty/Solr server
-```bash
-$ java -jar ./jetty/start.jar &
-```
-or
-```bash
-$ cd jetty && java -jar start.jar &
-```
 
-6. Index some data
-The easiest way is to index the test MARC data:
-```bash
-$ rake solr:marc:index_test_data
-```
+    ```ruby
+    $ rails generate blacklight:solr_conf path/to/output/directory/
+    ```
+  
+    Start the Jetty/Solr server
+
+    ```bash
+    $ java -jar ./jetty/start.jar &
+    ```
+
+    or
+
+    ```bash
+    $ cd jetty && java -jar start.jar &
+    ```
+
+6. Index some data. The easiest way is to index the test MARC data:
+
+    ```bash
+    $ rake solr:marc:index_test_data
+    ```
 
 7. Start up your application
-```ruby
-$ rails server
-```
+
+    ```ruby
+    $ rails server
+    ```
 
 Visit the catalog at [[http://localhost:3000/catalog]]
