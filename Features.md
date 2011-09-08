@@ -31,6 +31,7 @@ Blacklight uses Solr as its "search engine". More information about Solr is avai
 
 - Faceted search allows users to constrain searches by controlled vocabulary items
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
+
 ```ruby
   # solr fields that will be treated as facets by the blacklight application
   #   The ordering of the field names is the order of the display
@@ -82,6 +83,7 @@ Blacklight uses Solr as its "search engine". More information about Solr is avai
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_spellcheck.png|frame|alt=Spellchecking user queries]]
 
 * Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridable in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
+
 ```ruby
     # Each symbol identifies a _method_ that must be in
     # this class, taking two parameters (solr_parameters, user_parameters)
