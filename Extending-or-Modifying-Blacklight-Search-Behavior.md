@@ -72,6 +72,7 @@ To add new search behaviors (e.g. authorization controls, pre-parsing query stri
 You can add custom solr_search_params_logic steps within the `blacklight_config.rb` (or in many other places) by adding a Symbol with the name of a method (provided by the controller) you wish to use, e.g.:
 
 *./config/initializers/blacklight_config.rb*
+
 ```ruby
 CatalogController.solr_search_params_logic << :show_only_public_records
 ```
@@ -80,6 +81,7 @@ CatalogController.solr_search_params_logic << :show_only_public_records
 The controller must provide the method added to `solr_search_params_logic`, in this case `show_only_public_records`. It is often convenient to do this in a separate `Module` and include it into the controller:
 
 *./app/controllers/catalog_controller.rb*
+
 ```ruby
 require 'blacklight/catalog'
 class CatalogController < ApplicationController 
@@ -99,6 +101,7 @@ end
 The included module then defines the logic method:
  
 *./lib/my_application/solr_helper/authorization.rb*
+
 ```ruby
 module MyApplication::SolrHelper::Authorization
 #  You could also add the logic here
