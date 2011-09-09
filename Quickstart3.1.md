@@ -39,12 +39,13 @@ $ gem install rails
 
 Appending this line to your application's `Gemfile`
 
-    ```ruby
+
+    ```bash
     gem 'blacklight', :git => "git://github.com/cul/blacklight.org", :branch => "rails31"
     ```
 And then append inside the "group :assets do" block 
 
-    ```ruby
+    ```bash
     gem 'compass', '0.12.alpha.0'
     ```
 
