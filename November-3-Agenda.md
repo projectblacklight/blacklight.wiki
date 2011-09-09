@@ -24,3 +24,4 @@ Please add/refine/elaborate as you see fit.  It would be AWESOME if we could act
    * heads down folks:  cbeer 
 * profile blacklight & optimization (jkeck) / probably will lead into a discussion of rails3 slowdowns
    * heads down folks:  jkeck 
+* rickj	"it might be good for me to try to attend to start a discussion of how best the work we have done extending Blacklight for exhibits fits in with Blacklight itself and how best to share"
