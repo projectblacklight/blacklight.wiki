@@ -37,10 +37,13 @@ $ gem install rails
 
 2. Add blacklight to your gem file:
 
-Appending this line to your application's `Gemfile`
+    Appending this line to your application's `Gemfile`
 
+    ```bash
+    $ rm public/index.html
+    ```
 
-    gem 'blacklight', :git => "git://github.com/cul/blacklight.org", :branch => "rails31"
+   gem 'blacklight', :git => "git://github.com/cul/blacklight.org", :branch => "rails31"
 
 And then append inside the "group :assets do" block 
 
