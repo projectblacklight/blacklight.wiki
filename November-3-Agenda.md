@@ -7,7 +7,7 @@ Please add/refine/elaborate as you see fit.  It would be AWESOME if we could act
 * Different views/skinning/CSS/local customizations
    * heads down folks:   
 * Book Cover fetching
-   * heads down folks:
+   * heads down folks: jkeck
 * Solr 3.1 upgrade (cbeer)
    * heads down folks:  cbeer, ndushay, ... 
 * "more like this"
