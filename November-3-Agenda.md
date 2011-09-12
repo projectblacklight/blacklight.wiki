@@ -24,7 +24,7 @@ Please add/refine/elaborate as you see fit.  It would be AWESOME if we could act
    * heads down folks:  cbeer 
 * profile blacklight & optimization (jkeck) / probably will lead into a discussion of rails3 slowdowns
    * heads down folks:  jkeck 
-* some kind of browse search or browse search substitute (jrochkind has ideas for various approaches, a top priority for JHU. UW's work in progress is one model)
+* some kind of browse/headings search or browse search substitute (jrochkind has ideas for various approaches, a top priority for JHU. UW's work in progress is one model)
 * Bug fix: exporting entire Folder, not just current page
 * Bug fix/refactor: The "search context" stuff, and how buggy and complicated it is (a top priority for jrochkind)
 
