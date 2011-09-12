@@ -1,6 +1,7 @@
 ## Discussion Topics
 
 Please add/refine/elaborate as you see fit.  It would be AWESOME if we could actually code some of this stuff while we're there.
+(heads down folks:  -> folks who will actually make it happen)
 
 * Documentation & getting organized about it (Hudson & test suite as well)
    * heads down folks:  ndushay
