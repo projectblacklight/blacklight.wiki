@@ -1,4 +1,4 @@
-Warning: only for new sites currently.
+Warning: only for new sites currently. Currently for an unpulled branch. Use at own risk.
 
 ## Pre-requisites
  * ruby v 1.8.7 or higher
