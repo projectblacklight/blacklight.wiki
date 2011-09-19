@@ -40,7 +40,7 @@ $ gem install rails
     Appending this line to your application's `Gemfile`
 
     ```ruby
-    gem 'blacklight', :git => "git://github.com/cul/blacklight.org", :branch => "rails31"
+    gem 'blacklight', :git => "git://github.com/cul/blacklight.git", :branch => "rails31"
     ```
 
 
