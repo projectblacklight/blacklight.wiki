@@ -3,8 +3,9 @@
 Please add/refine/elaborate as you see fit.  It would be AWESOME if we could actually code some of this stuff while we're there.
 (heads down folks:  -> folks who will actually make it happen, perhaps pair programming on a second day)
 
-Who is interested in staying another day to actually work on some of these things?  Put your names on the "heads down folks" lines for the topics below..
-* Naomi
+Who is interested in staying another day to actually work on some of these things?  Put your names on the "heads down folks" lines for the topics below.
+* Second Day Interest:
+** Naomi
 
 
 * Documentation & getting organized about it (Hudson & test suite as well)
