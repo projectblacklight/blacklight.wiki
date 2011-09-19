@@ -1,3 +1,5 @@
+Warning: only for new sites currently.
+
 ## Pre-requisites
  * ruby v 1.8.7 or higher
  * git
