@@ -58,7 +58,7 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably don't wa
 
         group :development, :test do 
           gem "rspec"
-          gem "rspec-rails", "~>2.5.0"       
+          gem "rspec-rails"    
           gem "cucumber-rails"
           gem "database_cleaner"  
           gem "capybara"
