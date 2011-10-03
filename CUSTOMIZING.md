@@ -10,9 +10,11 @@ The built-in Blacklight controllers all by default use a Rails view layout calle
 
 To change what layout the Blacklight controllers use, simply implement a method #layout_name in your local application_controller.rb that returns the name of the layout you'd like them to use. 
 
+```ruby
     def layout_name
        "application"
     end
+```
 
 When implmeenting your own layout instead of using the stock one, you may want to look at the Blacklight app/views/layouts/blacklight.html.erb file to see what helper methods are called there, to maintain full Blacklight functionality you may want to call these same helper methods. An example would be insertion of alternate format auto-discovery link tags in the head section; if you call out to BL helpers, BL will make sure it happens.  Another example would be the sidebar_items helper; if you don't call out to that, your page won't include sidebar content such as facet lists. 
 
@@ -32,7 +34,8 @@ See the [[Extending or Modifying Blacklight Search Behavior]] for tips and appro
 
 1. Find the controller you're interested in in blacklight's app/controllers/  . 
 2. Create a file with the same name in your local app/controllers. 
-3. This file requires the original class, and then re-opens it to add more methods. 
+3. This file requires the original class, and then re-opens it to add more methods.
+ 
 ```ruby
 require "#{Blacklight.controllers_dir}/some_controller"
 
