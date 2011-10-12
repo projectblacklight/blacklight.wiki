@@ -8,6 +8,8 @@ To run Blacklight in Production Mode:
 
 You will need to ensure that the database for your production instance exists.  See 
   `(your app)/config/database.yml`
+
+The default SQLite3 database is considered by some people to be a poor choice for production; most of us use MySQL, or postgres instead. 
   
 2. Do the database migration for production
   `rake db:migrate RAILS_ENV=”production”`
