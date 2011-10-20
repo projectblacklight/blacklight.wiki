@@ -52,7 +52,7 @@ $ gem install rails
     $ gem install devise
     $ rails generate blacklight --devise
     ```
-    If you would like to integrate with an existing user authentication provider, see [[User Authentication]].
+    If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
 
 4. Run your database migrations
 
