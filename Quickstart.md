@@ -78,7 +78,7 @@ configuration must match your Solr configuration. In addition, Blacklight has mi
     After you have configured Solr, start the Jetty/Solr server:
 
     ```bash
-    $ cd jetty && java -jar start.jar &
+    $ cd jetty && java -jar start.jar & && cd ..
     ```
 
 6. Index some data. The easiest way is to index the test MARC data:
