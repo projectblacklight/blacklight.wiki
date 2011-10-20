@@ -35,7 +35,7 @@ $ gem install rails
     $ rm public/index.html
     ```
 
-2. Add blacklight to your gem file,  by appending this line to your application's `Gemfile`
+2. Append this line to your application's `Gemfile`
 
     ```ruby
     gem 'blacklight'
