@@ -60,8 +60,8 @@ $ gem install rails
     $ rake db:migrate
     ```
 
-5. You will need a Solr setup, referred to in your config/solr.yml. You can install
-an example jetty container with Solr, that has Solr configured to work with
+5. You will need a Solr setup, referred to in your `config/solr.yml`. You can install
+Blacklight's example Solr configuration (using the jetty servlet container) that is configured to work with
 Blacklight's defaults, like:
 
     ```bash
