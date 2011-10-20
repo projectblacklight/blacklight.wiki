@@ -75,13 +75,13 @@ configuration must match your Solr configuration. In addition, Blacklight has mi
     $ rails generate blacklight:solr_conf path/to/output/directory/
     ```
   
-    After you have configured Solr, start the Jetty/Solr server:
+6.  Make sure your Solr server is running. If you installed the Blacklight demo Solr/Jetty package, you can start the Jetty/Solr server using:
 
     ```bash
     $ cd jetty && java -jar start.jar & && cd ..
     ```
 
-6. Index some data. The easiest way is to index the test MARC data:
+6. Index some data. You can index test MARC records provided Blacklight running:
 
     ```bash
     $ rake solr:marc:index_test_data
