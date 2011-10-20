@@ -119,8 +119,7 @@ For compatible records, an [[OpenURL/Z39.88 COinS|http://www.zotero.org/support/
 
 ### Document Extension Framework
 
-
-Underlying metadata formats, or other alternative document views, are linked to from the HTML page <head>. In addition, Blacklight provides an [[unAPI|http://unapi.info]] endpoint, a tiny HTTP API for the few basic operations necessary to copy discrete, identified content from any kind of web application.
+Underlying metadata formats, or other alternative document views, are linked to from the HTML page <head>. 
 
 
 ### Data Formats
