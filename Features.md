@@ -107,7 +107,7 @@ Blacklight uses Solr as its "search engine". More information about Solr is avai
 ## Access
 ### Export
 - Cite
-- Refwords
+- Refworks
 - Endnote
 - Email
 - SMS
