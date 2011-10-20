@@ -60,7 +60,7 @@ $ gem install rails
     $ rake db:migrate
     ```
 
-5. You will need a Solr setup, referred to in your `config/solr.yml`. You can install
+5. You will need to install and configure Solr. You can install
 Blacklight's example Solr configuration (using the jetty servlet container) that is configured to work with
 Blacklight's defaults, like:
 
@@ -68,22 +68,14 @@ Blacklight's defaults, like:
     $ rails generate blacklight:jetty
     ```
 
-    You can also install your own Solr or use an existing install. But Blacklight
-configuration needs to match your Solr setup, and there are certain things
-in a Solr setup that Blacklight requires. To generate some Solr config files
-that match what default Blacklight expects:
+    Alternatively, you can also install your own copy of Solr or point Blacklight at an existing Solr server ( referred to in your `config/solr.yml`). The Blacklight
+configuration must match your Solr configuration. In addition, Blacklight has minor expectations about the Solr configuration and schemas. You can generate the Blacklight demonstration solrconfig and schema files using:
 
     ```bash
     $ rails generate blacklight:solr_conf path/to/output/directory/
     ```
   
-    Start the Jetty/Solr server
-
-    ```bash
-    $ java -jar ./jetty/start.jar &
-    ```
-
-    or
+    After you have configured Solr, start the Jetty/Solr server:
 
     ```bash
     $ cd jetty && java -jar start.jar &
