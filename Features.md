@@ -119,8 +119,24 @@ For compatible records, an [[OpenURL/Z39.88 COinS|http://www.zotero.org/support/
 
 ### Document Extension Framework
 
-Underlying metadata formats, or other alternative document views, are linked to from the HTML page <head>. 
+The main use case for extensions is for transforming a Document to another
+format. Either to another type of Ruby object, or to an exportable string in
+a certain format. 
 
+An Blacklight::Solr::Document extension is simply a ruby module which is mixed
+in to individual Document instances.  The intended use case is for documents
+containing some particular format of source material, such as Marc. An
+extension can be registered with your document class, along with a block
+containing custom logic for which documents to apply the extension to.
+
+```ruby
+    SolrDocument.use_extension(MyExtension) {|document| my_logic_on_document(document}
+```
+
+MyExtension will be mixed-in (using ruby 'extend') only to those documents
+where the block results in true.
+
+Underlying metadata formats, or other alternative document views, are linked to from the HTML page <head>. 
 
 ### Data Formats
 MaRC
