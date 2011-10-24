@@ -9,7 +9,7 @@ Who is interested in staying another day to actually work on some of these thing
 == People:
 * Chris Beer, WGBH. arriving Wed 11/2 5:40pm, leaving Fri 11/4 7:55pm
 * Jessie Keck, Stanford.  Arriving Sunday evening, Leaving Thursday 4pm.
-
+* Sean Hannan, Johns Hopkins. Arriving ∞, Leaving ∞. I live here.
 == Topics
 
 * Documentation & getting organized about it (Hudson & test suite as well)
