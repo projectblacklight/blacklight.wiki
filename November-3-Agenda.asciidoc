@@ -22,7 +22,7 @@ Who is interested in staying another day to actually work on some of these thing
 * Documentation & getting organized about it (Hudson & test suite as well)
    ** heads down folks:  ndushay
 * Different views/skinning/CSS/local customizations
-   ** heads down folks:   
+   ** heads down folks:   Joe G (interested in theming architecture)
 * Book Cover fetching
    ** heads down folks: jkeck
 * Solr 3.1 upgrade (cbeer)
