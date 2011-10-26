@@ -19,6 +19,8 @@ Who is interested in staying another day to actually work on some of these thing
 * Erik Hatcher, Lucid Imagination.  Thursday for sure.  Possibly Wednesday also.
 * Christopher Ball, meta Heuristica.  Thursday only.
 * Chris Awre, University of Hull.  Thursday only, but also around for DLF beforehand
+* Naomi Dushay, Stanford.  Thursday only (leaving 4pm)
+* Tom Cramer, Stanford.  Thursday only (leaving 4pm)
 
 == Developer Topics
 === Discussion Topics
