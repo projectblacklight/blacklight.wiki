@@ -20,44 +20,53 @@ Who is interested in staying another day to actually work on some of these thing
 * Christopher Ball, meta Heuristica.  Thursday only.
 * Chris Awre, University of Hull.  Thursday only, but also around for DLF beforehand
 
-== Topics
-
+== Developer Topics
+=== Discussion Topics
 * Documentation & getting organized about it (Hudson & test suite as well)
    ** heads down folks:  ndushay
-* Different views/skinning/CSS/local customizations
-   ** heads down folks:   Joe G (interested in theming architecture)
-* Book Cover fetching
-   ** heads down folks: jkeck
-* Solr 3.1 upgrade (cbeer)
+* profile blacklight & optimization (jkeck) / probably will lead into a discussion of rails3 slowdowns
+   ** heads down folks:  jkeck 
+* Version releases, scheduling, and impact on wider usage (e.g., Hydra)
+
+=== Development planning
+* clean(er) URLs
+   ** heads down folks:  
+* statistics, gathering, & reporting
+   ** heads down folks:  cbeer 
+* Folders vs Bookmarks
+* Bug fix/refactor: The "search context" stuff, and how buggy and complicated it is (a top priority for jrochkind)
+
+=== Heads-down work on bugs and features
+* Solr 3.x upgrade (cbeer)
    ** heads down folks:  cbeer, ndushay, ... 
-* "more like this"
-   ** heads down folks:   
+* Blacklight config refactor
+* OpenSearch & autocomplete (jkeck wants to knock this one out at the meeting and has volunteered to organize this discussion)
+   ** heads down folks:  jkeck
+* Bug fix: exporting entire Folder, not just current page
+* HTML validity tests (HTML5 vs. HTML4.1)
 * spelling suggestions
    ** heads down folks:
 * right to left languages, CJK support
    ** heads down folks:  ndushay
-* clean(er) URLs
-   ** heads down folks:  
-* OpenSearch & autocomplete (jkeck wants to knock this one out at the meeting and has volunteered to organize this discussion)
-   ** heads down folks:  jkeck
-* statistics, gathering, & reporting
-   ** heads down folks:  cbeer 
-* profile blacklight & optimization (jkeck) / probably will lead into a discussion of rails3 slowdowns
-   ** heads down folks:  jkeck 
+
+=== UI/UX planning, design, and implementation
+* Different views/skinning/CSS/local customizations
+   ** heads down folks:   Joe G (interested in theming architecture)
+* "more like this"
+   ** heads down folks:   
+* Range searching in core?
+* Branding Blacklight as a more general purpose solr interface.
+
+=== New features/extensions planning and development
+* Book Cover fetching
+   ** heads down folks: jkeck
 * some kind of browse/headings search or browse search substitute (jrochkind has ideas for various approaches, a top priority for JHU. UW's work in progress is one model)
-
 * call number virtual shelf browse. Not quite the same thing as headings browse above. desired by JHU & UVa.
-
-* Bug fix: exporting entire Folder, not just current page
-* Bug fix/refactor: The "search context" stuff, and how buggy and complicated it is (a top priority for jrochkind)
-* HTML Validity (HTML5 vs. HTML4.1)
 * Exhibits in Blacklight 
    ** Rick J (Notre Dame)
    ** Notre Dame has done some work w/ in this space for Hydra.  They have called this functionality Atrium.  Rick would like to make this work w/ Blacklight alone and will try to attend the meetings to discuss how this Blacklight can be improved to facilitate this kind of extension.
-* Branding Blacklight as a more general purpose solr interface.
+
+=== Other
 * Installation - can this be more streamlined? (based on feedback from other UK users - see http://bruceatbrunel.wordpress.com/2011/08/10/switching-off-the-blacklight/)
-* Version releases, scheduling, and impact on wider usage (e.g., Hydra)
-* Documentation ;-)
-* Range searching in core?
 * Comment from Boon Low (Edinburgh) on how Blacklight could develop:
 ** First, extending Blacklight to provide domain specific services. Out of box, Blacklight is rudimentary. Work is often necessary to make it applicable in particular domains, e.g. as a library management system and RoR alternative to systems such as Koha and Evergreen. The extension could be subject based too, e.g. music, JISC subject portals especially these entail specific use case/integration.  Second, enhancing the usability/usefulness of Blacklight for users and developers alike, e.g. making it even easier for developer to adopt the product, providing abstract layers for AJAX UI library, modernising the UI with HTML5 and meta-markups. Training and tutorial will help too.
