@@ -29,8 +29,14 @@ Who is interested in staying another day to actually work on some of these thing
 * Version releases, scheduling, and impact on wider usage (e.g., Hydra)
 
 === Development planning
-* clean(er) URLs
+* cleaner search URLs 
+----
+(http://jira.projectblacklight.org/jira/browse/CODEBASE-59[CODEBASE-59])
+Can we get cleaner search urls?
+Is there a cleaner way to express a selected facet than f[format_facet][]=Book ?
+----
    ** heads down folks:  
+
 * statistics, gathering, & reporting
    ** heads down folks:  cbeer 
 * Folders vs Bookmarks
