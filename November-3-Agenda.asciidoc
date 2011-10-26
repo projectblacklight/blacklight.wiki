@@ -45,7 +45,16 @@ Maybe something basic like http://digital.library.unt.edu/ark:/67531/metadc5668/
    ** heads down folks:  cbeer 
 
 * Folders vs Bookmarks
+----
+What's the difference? What should the UX be? Can the codebase be unified?
+----
+
 * Bug fix/refactor: The "search context" stuff, and how buggy and complicated it is (a top priority for jrochkind)
+----
+Refactoring this feature (so it doesn't rely on session context?):
+Showing item 2 of 9,874 from your search.
+<< Previous      Next >>
+----
 
 === Heads-down work on bugs and features
 * Solr 3.x upgrade (cbeer)
