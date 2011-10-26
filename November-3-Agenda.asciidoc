@@ -29,16 +29,21 @@ Who is interested in staying another day to actually work on some of these thing
 * Version releases, scheduling, and impact on wider usage (e.g., Hydra)
 
 === Development planning
-* cleaner search URLs 
+* cleaner search URLs  (http://jira.projectblacklight.org/jira/browse/CODEBASE-59[CODEBASE-59])
 ----
-(http://jira.projectblacklight.org/jira/browse/CODEBASE-59[CODEBASE-59])
 Can we get cleaner search urls?
 Is there a cleaner way to express a selected facet than f[format_facet][]=Book ?
 ----
    ** heads down folks:  
 
-* statistics, gathering, & reporting
+* statistics, gathering, & reporting (http://jira.projectblacklight.org/jira/browse/CODEBASE-164[CODEBASE-164])
+----
+Would be great to have usage data for searches, etc.
+
+Maybe something basic like http://digital.library.unt.edu/ark:/67531/metadc5668/stats/ ?
+----
    ** heads down folks:  cbeer 
+
 * Folders vs Bookmarks
 * Bug fix/refactor: The "search context" stuff, and how buggy and complicated it is (a top priority for jrochkind)
 
