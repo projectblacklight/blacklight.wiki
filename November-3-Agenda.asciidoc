@@ -57,9 +57,19 @@ Showing item 2 of 9,874 from your search.
 ----
 
 === Heads-down work on bugs and features
-* Solr 3.x upgrade (cbeer)
+* Solr 3.x upgrade (http://jira.projectblacklight.org/jira/browse/CODEBASE-345[CODEBASE-345])
+----
+This work is mostly complete in https://github.com/projectblacklight/blacklight-jetty/tree/solr-3.4 but could use a review before being pushed to master
+----
    ** heads down folks:  cbeer, ndushay, ... 
+
 * Blacklight config refactor
+----
+This work is tracked in https://github.com/projectblacklight/blacklight/tree/feature-config-refactor
+
+cbeer would like to get more eyes on the code, trying it out, before it is merged into master
+----
+
 * OpenSearch & autocomplete (jkeck wants to knock this one out at the meeting and has volunteered to organize this discussion)
    ** heads down folks:  jkeck
 * Bug fix: exporting entire Folder, not just current page
