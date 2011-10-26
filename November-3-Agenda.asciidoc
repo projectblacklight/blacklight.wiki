@@ -17,6 +17,7 @@ Who is interested in staying another day to actually work on some of these thing
 * Xiaoming Wang, University of Virginia.  Thursday only.
 * Erik Hatcher, Lucid Imagination.  Thursday for sure.  Possibly Wednesday also.
 * Christopher Ball, meta Heuristica.  Thursday only.
+* Chris Awre, University of Hull.  Thursday only, but also around for DLF beforehand
 
 == Topics
 
@@ -53,3 +54,4 @@ Who is interested in staying another day to actually work on some of these thing
    ** Rick J (Notre Dame)
    ** Notre Dame has done some work w/ in this space for Hydra.  They have called this functionality Atrium.  Rick would like to make this work w/ Blacklight alone and will try to attend the meetings to discuss how this Blacklight can be improved to facilitate this kind of extension.
 * Branding Blacklight as a more general purpose solr interface.
+* Installation - can this be more streamlined? (based on feedback from other UK users)
