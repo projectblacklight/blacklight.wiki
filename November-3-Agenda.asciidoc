@@ -98,14 +98,21 @@ Are CJK being indexed appropriately out of the box? See http://groups.google.com
 === UI/UX planning, design, and implementation
 * Different views/skinning/CSS/local customizations
    ** heads down folks:   Joe G (interested in theming architecture)
-* "more like this"
+* "more like this" (http://jira.projectblacklight.org/jira/browse/CODEBASE-39[CODEBASE-39])
+----
+It would probably be useful to have a "more like this" feature in blacklight, once a document is selected.
+
+Existing plugin at  http://github.com/cbeer/blacklight_mlt
+----
    ** heads down folks:   
+
 * Range searching in core?
 * Branding Blacklight as a more general purpose solr interface.
 
 === New features/extensions planning and development
-* Book Cover fetching
+* Book Cover fetching (http://jira.projectblacklight.org/jira/browse/CODEBASE-11[CODEBASE-11])
    ** heads down folks: jkeck
+
 * some kind of browse/headings search or browse search substitute (jrochkind has ideas for various approaches, a top priority for JHU. UW's work in progress is one model)
 * call number virtual shelf browse. Not quite the same thing as headings browse above. desired by JHU & UVa.
 * Exhibits in Blacklight 
