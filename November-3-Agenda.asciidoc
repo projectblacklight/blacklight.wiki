@@ -70,13 +70,29 @@ This work is tracked in https://github.com/projectblacklight/blacklight/tree/fea
 cbeer would like to get more eyes on the code, trying it out, before it is merged into master
 ----
 
-* OpenSearch & autocomplete (jkeck wants to knock this one out at the meeting and has volunteered to organize this discussion)
+* OpenSearch & autocomplete (http://jira.projectblacklight.org/jira/browse/CODEBASE-99[CODEBASE-99]) and (http://jira.projectblacklight.org/jira/browse/CODEBASE-99[CODEBASE-100])
+----
+Add the opensearch style autocomplete to the input field on the search form. 
+
+jkeck wants to knock this one out at the meeting and has volunteered to organize this discussion
+----
    ** heads down folks:  jkeck
-* Bug fix: exporting entire Folder, not just current page
-* HTML validity tests (HTML5 vs. HTML4.1)
-* spelling suggestions
-   ** heads down folks:
-* right to left languages, CJK support
+
+* Bug fix: exporting entire Folder, not just current page (http://jira.projectblacklight.org/jira/browse/CODEBASE-300[CODEBASE-300])
+----
+Possibly related to the Folder vs Bookmarks discussion
+----
+
+* HTML validity tests (HTML5 vs. HTML4.1) (http://jira.projectblacklight.org/jira/browse/CODEBASE-110[CODEBASE-110])
+----
+What standards are we using? Can we pull in Hydra's validation tests?
+----
+
+* right to left languages, CJK support (http://jira.projectblacklight.org/jira/browse/CODEBASE-45[CODEBASE-45])
+----
+Do right-to-left scripts display properly in search results and detailed record pages?
+Are CJK being indexed appropriately out of the box? See http://groups.google.com/group/blacklight-development/msg/fe82c695492e654c
+----
    ** heads down folks:  ndushay
 
 === UI/UX planning, design, and implementation
