@@ -72,6 +72,11 @@ This work is tracked in https://github.com/projectblacklight/blacklight/tree/fea
 cbeer would like to get more eyes on the code, trying it out, before it is merged into master
 ----
 
+* SASS/Asset Pipeline work
+----
+James at Columbia has been working on converting our existing CSS to work (exclusively) with the Rails 3.1 Asset Pipeline. Beyond an upgrade guide, the work is ready to be merged into master.
+----
+
 * OpenSearch & autocomplete (http://jira.projectblacklight.org/jira/browse/CODEBASE-99[CODEBASE-99]) and (http://jira.projectblacklight.org/jira/browse/CODEBASE-99[CODEBASE-100])
 ----
 Add the opensearch style autocomplete to the input field on the search form. 
