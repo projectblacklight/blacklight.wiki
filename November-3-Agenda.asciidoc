@@ -116,10 +116,13 @@ Existing plugin at  http://github.com/cbeer/blacklight_mlt
 * some kind of browse/headings search or browse search substitute (jrochkind has ideas for various approaches, a top priority for JHU. UW's work in progress is one model)
 * call number virtual shelf browse. Not quite the same thing as headings browse above. desired by JHU & UVa.
 * Exhibits in Blacklight 
-   ** Rick J (Notre Dame)
-   ** Notre Dame has done some work w/ in this space for Hydra.  They have called this functionality Atrium.  Rick would like to make this work w/ Blacklight alone and will try to attend the meetings to discuss how this Blacklight can be improved to facilitate this kind of extension.
+----
+Rick J: Notre Dame has done some work w/ in this space for Hydra.  They have called this functionality Atrium.  Rick would like to make this work w/ Blacklight alone and will try to attend the meetings to discuss how this Blacklight can be improved to facilitate this kind of extension.
+----
 
 === Other
 * Installation - can this be more streamlined? (based on feedback from other UK users - see http://bruceatbrunel.wordpress.com/2011/08/10/switching-off-the-blacklight/)
 * Comment from Boon Low (Edinburgh) on how Blacklight could develop:
-** First, extending Blacklight to provide domain specific services. Out of box, Blacklight is rudimentary. Work is often necessary to make it applicable in particular domains, e.g. as a library management system and RoR alternative to systems such as Koha and Evergreen. The extension could be subject based too, e.g. music, JISC subject portals especially these entail specific use case/integration.  Second, enhancing the usability/usefulness of Blacklight for users and developers alike, e.g. making it even easier for developer to adopt the product, providing abstract layers for AJAX UI library, modernising the UI with HTML5 and meta-markups. Training and tutorial will help too.
+----
+First, extending Blacklight to provide domain specific services. Out of box, Blacklight is rudimentary. Work is often necessary to make it applicable in particular domains, e.g. as a library management system and RoR alternative to systems such as Koha and Evergreen. The extension could be subject based too, e.g. music, JISC subject portals especially these entail specific use case/integration.  Second, enhancing the usability/usefulness of Blacklight for users and developers alike, e.g. making it even easier for developer to adopt the product, providing abstract layers for AJAX UI library, modernising the UI with HTML5 and meta-markups. Training and tutorial will help too.
+----
