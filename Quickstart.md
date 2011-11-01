@@ -1,11 +1,11 @@
+Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small application that runs inside an existing Ruby on Rails project.  
+
 ## Pre-requisites
  * ruby v 1.8.7 or higher
- * git
- * java 1.5 or higher
- * access to a command prompt on the machine to install
-    (preferably unix based)
+ * java 1.5 or higher (in order to run solr under a java servlet container)
+ * [[RVM|https://rvm.beginrescueend.com/rvm/install/]] (recommended)
 
-In addition, you must have the Bundler and Rails ruby gems installed:
+In addition, you should have the Bundler and Rails ruby gems installed:
 
 ```bash
 $ gem install bundler
@@ -29,7 +29,7 @@ $ gem install rails
     $ cd my_app
     ```
 
-    Rails automatically created an `index.html` file; Blacklight will provide a default `root` route, so you probably want to remove it:
+    Rails automatically created an `public/index.html` file. However, Blacklight will provide a default `root` route for your application, so you probably want to remove it:
 
     ```bash
     $ rm public/index.html
@@ -54,7 +54,7 @@ $ gem install rails
     ```
     If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
 
-4. Run your database migrations
+4. Run your database migrations to create Blacklight's database tables:
 
     ```bash
     $ rake db:migrate
@@ -62,7 +62,7 @@ $ gem install rails
 
 5. You will need to install and configure Solr. You can install
 Blacklight's example Solr configuration (using the jetty servlet container) that is configured to work with
-Blacklight's defaults, like:
+the Blacklight defaults:
 
     ```bash
     $ rails generate blacklight:jetty
