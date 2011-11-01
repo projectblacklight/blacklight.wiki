@@ -2,16 +2,16 @@
 
 Blacklight is a free and open source ruby-on-rails based discovery interface (a.k.a. “next-generation catalog”) especially optimized for heterogeneous collections. You can use it as a library catalog, as a front end for a digital repository, or as a single-search interface to aggregate digital content that would otherwise be siloed.
 
-This wiki provides developer documentation for the Blacklight 3.x release, which is a Rails 3-based gem. For documentation on the Rails 2.x engines release, see [[Blacklight 2.x]]. Documents marked with an asterisk may still contain information only relevant to the Blacklight 2.x releases.
+This wiki provides developer documentation for the latest Blacklight release. For documentation on older releases, see the end of this page.
 
 ## Getting Started
 * [[Quickstart|Quickstart]]
 * [[FAQs]]
 * [[Download|https://rubygems.org/gems/blacklight]]
 * [[Project News|http://projectblacklight.org/blog.html]]
-* [[Upgrading from Blacklight 2.x|Upgrading Guide]]
 * [[Demo|http://demo.projectblacklight.org]]
 * [[Example installations|Examples]]
+* [[Notes on upgrading from Blacklight 2.x|Upgrading Guide]]
 
 ## Support
 >
@@ -26,10 +26,19 @@ Some Blacklight developers hang out on our IRC channel, usually during North Ame
 * [[Hudson Continuous Integration|http://hudson.projectblacklight.org]]
 
 ## Features
-* [[Features Overview|Features]]
-* [[Blacklight Add-ons]]
-* [[Atom Responses]]
-* [[Integration with Rails Footnotes]]
+Blacklight provides a flexible Ruby on Rails based discovery interface on top of the (open source) Apache Solr enterprise search server. More information about Solr is available at the [[Solr web site|http://lucene.apache.org/solr/]]. Out of the box, Blacklight is configured to work with library MARC records, but can be used with nearly any existing Solr index as well. A demo application is available at [[http://demo.projectblacklight.org|http://demo.projectblacklight.org]].
+
+- Stable URLs for search and record pages allow users to bookmark, share, and save search queries for later access
+- Every Blacklight search provides RSS and [[Atom Responses]] of search results 
+- For compatible records, an [[OpenURL/Z39.88 COinS|http://www.zotero.org/support/dev/making_coins]] object is embedded in each document, which allows plugins like Zotero to easily extract data from the page.
+- Blacklight supports [[OpenSearch|http://www.opensearch.org/Home]], a collection of simple formats for the sharing of search results. 
+- Faceted searching 
+- Search queries can be targeted at specific sets of fields
+- Results sorting
+- Tools for exporting records to Refworks or Endnote, sending records via Email or SMS, or as a formatted citation. 
+
+[[Blacklight Add-ons]] are packages maintained outside of the Blacklight core for providing additional features, behaviors, etc.
+
 
 ## Customizing Blacklight
 
@@ -55,6 +64,7 @@ For a list of features and bugfixes in Blacklight releases, see the [[Changelog|
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
 * [[Home]]
+* [[Blacklight 3.0 or 3.1|https://github.com/projectblacklight/blacklight/tree/release-3.1/doc]]
 * [[Blacklight 2.x]] for all Blacklight 2.x releases; version-specific documentation is also available:
     * [[Blacklight 2.7|https://github.com/projectblacklight/blacklight/tree/v2.7.0/doc]]
     * [[Blacklight 2.6|https://github.com/projectblacklight/blacklight/tree/v2.6.0/doc]]
