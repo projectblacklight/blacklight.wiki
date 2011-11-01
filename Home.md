@@ -43,7 +43,6 @@ Blacklight provides a flexible Ruby on Rails based discovery interface on top of
 ## Customizing Blacklight
 
 * [[Introduction|CUSTOMIZING]]
-* [[Extending Blacklight with the Document Extension Framework]]*
 * [[Extending or Modifying Blacklight Search Behavior]]
 * [[User authentication|User Authentication]]
 * [[Using a custom solr uniqueKey field]]
