@@ -42,17 +42,18 @@ Blacklight provides a flexible Ruby on Rails based discovery interface on top of
 
 ## Customizing Blacklight
 
-* [[Introduction|CUSTOMIZING]]
-* [[Extending or Modifying Blacklight Search Behavior]]
-* [[User authentication|User Authentication]]
-* [[Using a custom solr uniqueKey field]]
+* [[Introduction|CUSTOMIZING]] An introduction to customizing the Blacklight application through configuration, custom code, and skinning.
+* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
+* [[User authentication|User Authentication]] Using Blacklight with an alternative user authentication provider (SSI/LDAP/etc)
+* [[Changing the pagination display|Pagination]]
+* [[Using a custom solr index|Using a custom solr uniquekey field]]
 
 ## Contributing to Blacklight
 
 * [[Contributing to Blacklight]]
 * [[Community Principles]]
-* [[How to release a version|How to release a version]]
-* [[Testing|Testing]]
+* [[How to release a version]]
+* [[Testing]]
 
 ## Releases
 Blacklight releases are published on the [[Rubygems.org blacklight project|https://rubygems.org/gems/blacklight]].
