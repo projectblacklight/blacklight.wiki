@@ -4,6 +4,148 @@ There are lots of way to override specific behaviors and views in Blacklight. Bl
 
 If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed. If you are interested in contributing code to Blacklight, see the [[Contributing to Blacklight]] page.
 
+## Configuration
+Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the [[Solr web site|http://lucene.apache.org/solr/]]. The Solr index and default behavior can be configured with the Solr configuration files [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] [[schema.xml|http://wiki.apache.org/solr/SchemaXml]]. Although the out-of-the-box Blacklight application is configured to work with library MARC-based data, the configuration is easy to extend and modify to meet other needs.
+
+* Displayed fields and labels can be customized on both the search results and document views
+
+```ruby
+
+  # solr fields to be displayed in the index (search results) view
+  #   The ordering of the field names is the order of the display 
+ config[:index_fields] = {
+    :field_names => [
+      "title_display",
+      "title_vern_display",
+      "author_display",
+     ....
+    }
+  :labels => {
+      "title_display"           => "Title:",
+      "title_vern_display"      => "Title:",
+      "author_display"          => "Author:",
+...
+  }
+}
+```
+
+>  Source: [[./config/initializers/blacklight_config.rb|https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/config/blacklight_config.rb#92]]
+
+* Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
+
+```ruby
+  # Now we see how to over-ride Solr request handler defaults, in this
+  # case for a BL "search field", which is really a dismax aggregate
+  # of Solr search fields. 
+  config[:search_fields] << {
+    :key => 'title',     
+    # solr_parameters hash are sent to Solr as ordinary url query params. 
+    :solr_parameters => {
+      :"spellcheck.dictionary" => "title"
+    },
+    # :solr_local_parameters will be sent using Solr LocalParams
+    # syntax, as eg {! qf=$title_qf }. This is neccesary to use
+    # Solr parameter de-referencing like $title_qf.
+    # See: http://wiki.apache.org/solr/LocalParams
+    :solr_local_parameters => {
+      :qf => "$title_qf",
+      :pf => "$title_pf"
+    }
+  }
+```
+
+>  Source: [[./config/initializers/blacklight_config.rb|https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/config/blacklight_config.rb#L155]]
+
+
+- Faceted search allows users to constrain searches by controlled vocabulary items
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
+
+```ruby
+  # solr fields that will be treated as facets by the blacklight application
+  #   The ordering of the field names is the order of the display
+  # TODO: Reorganize facet data structures supplied in config to make simpler
+  # for human reading/writing, kind of like search_fields. Eg,
+  # config[:facet] << {:field_name => "format", :label => "Format", :limit => 10}
+  config[:facet] = {
+    :field_names => (facet_fields = [
+      "format",
+      "pub_date",
+      "subject_topic_facet",
+      "language_facet",
+      "lc_1letter_facet",
+      "subject_geo_facet",
+      "subject_era_facet"
+    ]),
+    :labels => {
+      "format"              => "Format",
+      "pub_date"            => "Publication Year",
+      "subject_topic_facet" => "Topic",
+      "language_facet"      => "Language",
+      "lc_1letter_facet"    => "Call Number",
+      "subject_era_facet"   => "Era",
+      "subject_geo_facet"   => "Region"
+    },
+    # Setting a limit will trigger Blacklight's 'more' facet values link.
+    # * If left unset, then all facet values returned by solr will be displayed.
+    # * If set to an integer, then "f.somefield.facet.limit" will be added to
+    # solr request, with actual solr request being +1 your configured limit --
+    # you configure the number of items you actually want _displayed_ in a page.    
+    # * If set to 'true', then no additional parameters will be sent to solr,
+    # but any 'sniffed' request limit parameters will be used for paging, with
+    # paging at requested limit -1. Can sniff from facet.limit or 
+    # f.specific_field.facet.limit solr request params. This 'true' config
+    # can be used if you set limits in :default_solr_params, or as defaults
+    # on the solr side in the request handler itself. Request handler defaults
+    # sniffing requires solr requests to be made with "echoParams=all", for
+    # app code to actually have it echo'd back to see it.     
+    :limits => {
+      "subject_topic_facet" => 20,
+      "language_facet" => true
+    }
+  }
+```
+
+> Source: [[./config/initializers/blacklight_config.rb|https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/config/blacklight_config.rb#L39]]
+
+
+
+* Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridden in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
+
+```ruby
+    # Each symbol identifies a _method_ that must be in
+    # this class, taking two parameters (solr_parameters, user_parameters)
+    # Can be changed in local apps or by plugins, eg:
+    # CatalogController.include ModuleDefiningNewMethod
+    # CatalogController.solr_search_params_logic << :new_method
+    # CatalogController.solr_search_params_logic.delete(:we_dont_want)
+    self.solr_search_params_logic = [:default_solr_parameters , :add_query_to_solr, :add_facet_fq_to_solr, :add_facetting_to_solr, :add_sorting_paging_to_solr ]
+```
+
+> Source: [[./lib/blacklight/solr_helper.rb|https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr_helper.rb#L70]]
+
+### Document Extension Framework
+
+The main use case for extensions is for transforming a Document to another
+format. Either to another type of Ruby object, or to an exportable string in
+a certain format. 
+
+An Blacklight::Solr::Document extension is simply a ruby module which is mixed
+in to individual Document instances.  The intended use case is for documents
+containing some particular format of source material, such as Marc. An
+extension can be registered with your document class, along with a block
+containing custom logic for which documents to apply the extension to.
+
+```ruby
+    SolrDocument.use_extension(MyExtension) {|document| my_logic_on_document(document}
+```
+
+MyExtension will be mixed-in (using ruby 'extend') only to those documents
+where the block results in true.
+
+Underlying metadata formats, or other alternative document views, are linked to from the HTML page <head>. 
+
+# Customizing the User Interface
 ## Layouts 
 
 The built-in Blacklight controllers all by default use a Rails view layout called "blacklight", that lives in the Blacklight source. This ends up being a bit confusing, but is the best way we have at present to have out of the box default using a layout with full functionality, without stepping on a possibly existing local 'application' layout. 
