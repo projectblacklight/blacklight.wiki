@@ -41,3 +41,5 @@ University of Hull:
 
 * Institutional repository - http://hydra.hull.ac.uk
 * Library catalogue prototype - http://blacklight.hull.ac.uk/
+
+* ["Highly Relevant Search Result Ranking for Large Law Enforcement Information Sharing Systems"](http://www.lucidimagination.com/blog/2011/06/01/solr-and-law-enforcement-highly-relevant-results-can-be-a-crime/), presented by Ronald Mayer of Forensic Logic at Lucene Revolution 2011 - Blacklight was used to quickly provide a proof-of-concept on law enforcement data.
