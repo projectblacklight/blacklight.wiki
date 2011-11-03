@@ -32,3 +32,6 @@ http://forward.library.wisconsin.edu/
 
 WGBH Open Vault
 http://openvault.wgbh.org
+
+NCSU Libraries' Digital Collections: Rare and Unique Materials
+http://d.lib.ncsu.edu/collections/
