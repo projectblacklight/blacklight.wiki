@@ -4,7 +4,7 @@ Columbia University:
 
 * Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
 * New Arrivals (Subset of OPAC) - http://newarrivals.cul.columbia.edu
-* Staff Collection Viewer (Internal only, uses hydra)
+* Staff Collection Viewer (Internal only)
 * CLIO Beta (Full OPAC replacement, internal till February) 
 
 Agriculture Network Information Center
