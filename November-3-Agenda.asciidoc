@@ -21,6 +21,7 @@ Who is interested in staying another day to actually work on some of these thing
 * Chris Awre, University of Hull.  Thursday only, but also around for DLF beforehand
 * Naomi Dushay, Stanford.  Thursday only (leaving 4pm)
 * Tom Cramer, Stanford.  Thursday only (leaving 4pm)
+* Matt Zumwalt, MediaShelf.  Thursday only
 
 == Developer Topics
 === Discussion Topics
