@@ -4,7 +4,7 @@ Columbia University:
 
 * Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
 * New Arrivals (Subset of OPAC) - http://newarrivals.cul.columbia.edu
-* Staff Collection Viewer (Internal only) - http://scv.cul.columbia.edu
+* Staff Collection Viewer (Internal only, uses hydra) - http://scv.cul.columbia.edu
 * CLIO Beta (Full OPAC replacement) - http://cliobeta.columbia.edu
 
 
