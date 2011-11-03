@@ -256,6 +256,13 @@ Now create a css file called whatever you want in the application's `./public/st
         end
     end
 ```
+## Document id's that cause routing issues
+If you've got Solr unique key values that cause issues with Rails routing, you can fix this in routes.rb like this:
+```ruby
+  constraints :id => /.+/ do
+    Blacklight.add_routes(self)
+  end
+```
 
 ## See also
 
