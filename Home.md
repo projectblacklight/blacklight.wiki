@@ -10,6 +10,7 @@ This wiki provides developer documentation for the latest Blacklight release. Fo
 * [[Download|https://rubygems.org/gems/blacklight]]
 * [[Project News|http://projectblacklight.org/blog.html]]
 * [[Demo|http://demo.projectblacklight.org]]
+* [[Wishlist/Roadmap|Wishlist-Roadmap]]
 * [[Example installations|Examples]]
 * [[Notes on upgrading from Blacklight 2.x|Upgrading Guide]]
 
