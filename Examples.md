@@ -37,6 +37,7 @@ http://openvault.wgbh.org
 NCSU Libraries' Digital Collections: Rare and Unique Materials
 http://d.lib.ncsu.edu/collections/
 
-University of Hull
+University of Hull:
+
 * Institutional repository - http://hydra.hull.ac.uk
 * Library catalogue prototype - http://blacklight.hull.ac.uk/
