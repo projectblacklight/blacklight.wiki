@@ -17,9 +17,6 @@ http://historicalstate.lib.ncsu.edu
 Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
 
-New Arrivals at Columbia University
-http://newarrivals.cul.columbia.edu/
-
 Northwest Digital Archives
 http://nwda.projectblacklight.org
 
@@ -40,3 +37,6 @@ http://openvault.wgbh.org
 
 NCSU Libraries' Digital Collections: Rare and Unique Materials
 http://d.lib.ncsu.edu/collections/
+
+University of Hull prototype
+http://blacklight.hull.ac.uk/
