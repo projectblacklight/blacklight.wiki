@@ -1,7 +1,12 @@
 You can see a demonstration of the generic Blacklight plugin at http://demo.projectblacklight.org
 
-Academic Commons at Columbia University
-http://academiccommons.columbia.edu/
+Columbia University:
+
+* Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
+* New Arrivals (Subset of OPAC) - http://newarrivals.cul.columbia.edu
+* Staff Collection Viewer (Internal only) - http://scv.cul.columbia.edu
+* CLIO Beta (Full OPAC replacement) - http://cliobeta.columbia.edu
+
 
 Agriculture Network Information Center
 http://www.agnic.org/search
