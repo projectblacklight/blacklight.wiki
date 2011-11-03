@@ -264,6 +264,8 @@ If you've got Solr unique key values that cause issues with Rails routing, you c
   end
 ```
 
+This will likely have an impact on some of the out-of-the-box features of Rails, including format detection from URLs.
+
 ## See also
 
 * [[Extending or Modifying Blacklight Search Behavior]]
