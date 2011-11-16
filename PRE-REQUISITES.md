@@ -2,56 +2,16 @@
 
 ### Ruby
 
-Ruby version 1.8.7 (or 1.8.6 enterprise) is required. You can find out which version you are running by executing:
+You can find out which version you are running by executing:
 
 	ruby -v
+
+You must have at least MRI 1.8.7, although we also test under MRI 1.9.2
+and JRuby 1.6.5.
 
 Information on installing Ruby can be found here: [[http://www.ruby-lang.org/en/downloads]]
 
 For installing Ruby and related goodies on Ubuntu, this may be helpful: [[http://www.rubyinside.com/how-to-install-a-ruby-18-stack-on-ubuntu-810-from-scratch-1566.html]]
-
-### Ruby Gems
-
-You'll need Ruby Gems version 1.3.1 or later. You can check which version of “gem” you have by running:
-
-	gem -v
-
-Information on installing Ruby Gems can be found here: [[http://www.rubygems.org/read/chapter/3]]
-
-To update your Ruby Gems, run (YMMV for various operating systems):
-
-	sudo gem install rubygems-update
-	sudo update_rubygems
-
-You can also manually install Ruby Gems:
-
-	wget http://rubyforge.org/frs/download.php/45905/rubygems-1.3.1.tgz
-	tar xzf rubygems-1.3.1.tgz
-	cd rubygems-1.3.1
-	sudo ruby setup.rb
-	gem -v
-
-These commands should work for Linux and OSX, but we haven't yet written any instructions for Windows installation. If anyone is able to volunteer for this task, please let us know! 
-
-### Ruby Gems Sources
-
-Make sure you have the standard ruby gem sources available: 
-
-	gem sources -l
-
-should show
-
-	http://gems.rubyforge.org
-	http://gems.rubyonrails.org
-	http://gems.github.com
-	http://gemcutter.org 
-
-If you're missing those gem sources, add them like this:
-
-	gem sources -a http://gems.rubyforge.org
-	gem sources -a http://gems.rubyonrails.org
-	gem sources -a http://gems.github.com
-	gem sources -a http://gemcutter.org
 
 ### Git Client
 
@@ -83,8 +43,9 @@ If you want to use sqlite, you will need to install sqlite3 and its ruby binding
   On Red Hat Fedora the command is: 
 	  `sudo yum install sqlite sqlite-devel ruby-sqlite3`
 
-  On OSX macports the command is: 
-    `sudo port install sqlite3 rb-sqlite3`
+  On OSX macports (for older versions of OS X, 10.5+ include SQLite out
+of the box) the command is: 
+    `sudo brew install sqlite3 rb-sqlite3`
 
   On FreeBSD the commands are: 
 ```bash	  
@@ -92,14 +53,9 @@ If you want to use sqlite, you will need to install sqlite3 and its ruby binding
   make install clean
 ```
 
-
 * if you are using MySQL, make sure MySQL is installed, and run:
-	`sudo gem install mysql`
+	`sudo gem install mysql2`
 
 ### Dependencies included with Blacklight
 
-* ActsAsTaggableOnSteroids plugin docs: [[http://agilewebdevelopment.com/plugins/acts_as_taggable_on_steroids]]
-
-* Resource Controller: [[https://github.com/giraffesoft/resource_controller/tree/master]]
-
-* Additional gems are vendorized with blacklight and will be built locally by the `rake gems:build` command.  See the README in this same directory for more information (provided in the post installation instructions.
+* Additional gems are declared in the Blacklight gemspec and will be installed when you run `bundle install`.

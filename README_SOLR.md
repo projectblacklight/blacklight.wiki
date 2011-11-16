@@ -13,20 +13,26 @@ There are three sections to this document:
 * SolrMARC
 
 ### Getting Solr
-  Create a directory for a solr distribution and download the latest Solr nightly build:
-    cd <my-new-solr-dir>
-    wget http://people.apache.org/builds/lucene/solr/nightly/solr-2009-01-27.tgz
-  
-  Uncompress the file:
-    tar -xzvf solr-2009-01-27.tgz
+Blacklight distributes a pre-configured version of Solr (with the Jetty
+container) as [[blacklight-jetty|https://github.com/projectblacklight/blacklight-jetty/tags]].
 
-You now have a usable copy of Solr.
+You can also use an existing Solr index (with some minor modifications).
+If you want to start from a new version of Solr, follow the directions from the [[Solr tutorial|http://lucene.apache.org/solr/tutorial.html]]
+
+You should now have a usable copy of Solr.
 
 ### Configuring Solr
 ####Solr Schema.xml
 
-Solr uses a schema.xml file to define document fields (among other things). These fields store data for searching and for result display. 
-You can find the example/solr/conf/schema.xml file in the Solr distribution you just downloaded and uncompressed.
+Between the `schema.xml` and `solrconfig.xml` you can change and tune the search behavior following directions from the [[Solr wiki|http://wiki.apache.org/solr/]]. Solr comes with example schema and solrconfig files, which you can use as a starting point for configuring your local Solr application.
+
+Blacklight expects a uniqueKey field within your Solr index,
+traditionally called `id`. The name of the unique key field can be
+configured in your application's `SolrDocument`.
+
+##### Blacklight community "best practices"
+
+Solr uses a schema.xml file to define document fields (among other things). These fields store data for searching and for result display. You can find the example/solr/conf/schema.xml file in the Solr distribution you just downloaded and uncompressed.
 
 Documentation about the Solr schema.xml file is available at (http://wiki.apache.org/solr/SchemaXml).
 
@@ -53,8 +59,7 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
 	</fields>
 ```        
 	
-  Simply replace the "fields" section in the schema.xml with the block above.
-
+  
   Additionally, replace all of the tags after the "fields" section, and before 
   the `</schema>` tag with this:
 ```xml  
@@ -64,11 +69,7 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
 	<copyField source="*_facet" dest="text"/>
 ```
 
-  Now you have a basic schema.xml file ready. The required fields used by the 
-  built in Blacklight rails views are:
-    id
-
-  Other fields are used, but specified in a configuration file:  app/config/initializers/blacklight_config.rb
+  Now you have a basic schema.xml file ready. Other fields can be specified, including a primary document title (`title_display`) and format (`format`), but these are easily configured in your application's `CatalogController`.
 
   Fields that are "indexed" are searchable.
 
@@ -100,17 +101,17 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
     http://wiki.apache.org/solr/SchemaXml
 
 
-#####Solr Config.xml
+#####solrconfig.xml
 
 Solr uses the solrconfig.xml file to define searching configurations, set cache options, etc. 
 You can find the examples/solr/conf/solrconfig.xml in the distribution directory you just uncompressed.
 
 Documentation about the solrconfig.xml file is available at (http://wiki.apache.org/solr/SolrConfigXml).
 
-  Blacklight expects a few things to be setup in the solrconfig.xml file, 
-  namely two special request handler definitions. 
-    
-  You MUST set up these two request handlers.
+Blacklight expects two request handlers to be defined -- one to handle
+general search requests and one to handle single-document lookup. The
+names of these request handlers are configurable, but are called
+"search" and "document" respectively, out of the box.
 
 
 #####Solr Search Request Handlers
