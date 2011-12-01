@@ -1,5 +1,5 @@
 ## Overview
-BL 3.3, uses the asset pipeline for all assets. The CSS has been refactored, and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI as well.
+BL 3.2, uses the asset pipeline for all assets. The CSS has been refactored, and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI as well.
 
 What does this mean for you?
 * Small (hopefully) upgrade costs.
@@ -8,7 +8,7 @@ What does this mean for you?
 
 ### Upgrading path
 
-After having upgraded to BL 3.3 (and Rails 3.1), the first thing you should do is upgrade to use the asset pipeline.
+After having upgraded to BL 3.2 (and Rails 3.1), the first thing you should do is upgrade to use the asset pipeline.
 
 More information about the asset pipeline can be found: http://guides.rubyonrails.org/asset_pipeline.html (section 9 deals specifically with upgrading.)
 
