@@ -86,6 +86,7 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably don't wa
     If you would like to integrate with an existing user authentication provider, see [[User Authentication]].
 
 4. Run your database migrations
+
         $ rake db:migrate
 
 
