@@ -2,8 +2,11 @@
 BL 3.2, uses the asset pipeline for all assets. The CSS has been refactored, and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI as well.
 
 What does this mean for you?
+
 * Small (hopefully) upgrade costs.
+
 * Use of the asset pipeline to compress and streamline all css files into one.
+
 * Easier theming of blacklight.
 
 ### Upgrading path
