@@ -23,6 +23,6 @@ Note that you do not need anymore: any image files from blacklight, jquery-ui, a
 
 * Now, you will need to change your layout to use the new ids, look at: https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight.html.erb for reference on the new tags (#page, #bd, #hd, #footer, #main, #main_container, #sidebar). The old yui tags have no meaning in the new css.
 
-* This also means that any custom local CSS you had over-riding BL CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. 
+* This also means that any custom local CSS you had over-riding BL CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. (#doc, #doc2, etc,, as well as any .yui-*)
 
 Please add or suggest on the IRC channel/email list any feedback or missing steps.
