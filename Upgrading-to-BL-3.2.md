@@ -17,6 +17,7 @@ After you have created your application.cs and application.js, do not include an
 Note that you do not need anymore: any image files from blacklight, jquery-ui, any javascripts from blacklight, any stylesheets from blacklight. You will still need all your local customizations. 
 
 **Note**
+
 * Now, you will need to change your layout to use the new ids, look at: https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight.html.erb for reference on the new tags (#page, #bd, #hd, #footer, #main, #main_container, #sidebar). The old yui tags have no meaning in the new css.
 
 * This also means that any custom local CSS you had over-riding BL CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. 
