@@ -66,6 +66,13 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably don't wa
           gem "aruba"
         end
 
+3. And some gems for using sass in the asset pipeline, inside group :assets that's already there in a rails 3.1 app, add:
+
+         gem 'compass', '>= 0.12.alpha.2' 
+         gem 'therubyracer'  # not needed if you are on Windows or OSX where a JS runtime can already be found
+
+
+       
 
 3. Run the cucumber generator:
         rails g cucumber:install
