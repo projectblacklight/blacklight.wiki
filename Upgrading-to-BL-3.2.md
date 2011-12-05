@@ -11,7 +11,7 @@ What does this mean for you?
 
 ### Upgrading path
 
-After having upgraded to BL 3.2 (and Rails 3.1), the first thing you should do is upgrade to use the asset pipeline.
+After having upgraded to BL 3.2 (and Rails 3.1), the first thing you should do is upgrade to use the asset pipeline. The Blacklight gem's standard behavior for including CSS and Javascript in your app **requires the asset pipeline**. (If you don't want to use BL CSS or JS at all, or want to roll your own custom way to include it, you could get away without the asset pipeline, but in general you probably want it for easiest BL use). 
 
 More information about the asset pipeline can be found: http://guides.rubyonrails.org/asset_pipeline.html (section 9 deals specifically with upgrading.)
 
