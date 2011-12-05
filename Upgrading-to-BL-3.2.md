@@ -1,5 +1,5 @@
 ## Overview
-BL 3.2, uses the asset pipeline for all assets. The CSS has been refactored, and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI as well.
+BL 3.2, uses the asset pipeline for all assets. The CSS has been refactored, and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI-grids CSS framework. (Instead it uses Susie grid css framework (sp?))
 
 What does this mean for you?
 
