@@ -63,6 +63,7 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably don't wa
           gem "database_cleaner"  
           gem "capybara"
           gem "webrat"
+          gem "jettywrapper"
         end
 
 3. And some gems for using sass in the asset pipeline, inside group :assets that's already there in a rails 3.1 app, add:
