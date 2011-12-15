@@ -32,5 +32,38 @@ This should update the `application.css` and `application.js` files with referen
 
 * This also means that any local CSS that overrides Blacklight's CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. (#doc, #doc2, etc,, as well as any .yui-*)
 
+### Per-controller configuration
 
+Blacklight 3.2 deprecates the global Blacklight.config configuration in `config/initializers/blacklight_config.rb` and replaces it with a DSL-style configuration on your controller. The new style should maintain most of the old semantics, but with additional clarity. The new configuration is based on OpenStruct, which allows you to have arbitrary configuration keys. 
+
+The configuration is accessible in a number of ways:
+
+Outside the controller context:
+```
+CatalogController.blacklight_config
+```
+
+A helper method is also provided for accessing the configuration from a helper, view, or within the controller:
+```
+blacklight_config
+```
+
+There are also helper methods for common configuration operations.
+blacklight_config.add_index_field
+blacklight_config.default_search_field
+blacklight_config.default_sort_field
+
+
+An example of the new style configuration is available at 
+[[https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb]]
+
+### Facet refactor
+
+### Solr 3.5
+
+### SolrMarc
+
+### Jettywrapper
+
+### RSolr-ext
 
