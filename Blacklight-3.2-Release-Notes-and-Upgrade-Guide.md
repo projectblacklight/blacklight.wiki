@@ -115,13 +115,14 @@ Older versions of SolrMarc were incompatible with Solr 3.x. Blacklight is now di
 
 ### Other changes
 
-[CODEBASE-325] - Allow Blacklight to function correctly when no user authentication system is provided
-[CODEBASE-362] - Blacklight facets do not work with integer-type fields
-[CODEBASE-367] - Pull in Hydra's jettywrapper to manage jetty
-[CODEBASE-369] - Advanced Search has an incompatible character encoding issue under ruby 1.9
-[CODEBASE-371] - SolrHelper#get_solr_response_for_field_values does not adequately escape value lists
-[CODEBASE-377] - Convert opensearch.xml.erb to true XML builder style
-[CODEBASE-379] - Factor out use of RSolr's pagination feature and use Solr's start/rows parameters instead
-[CODEBASE-380] - ActionMailer deprecations
-[CODEBASE-375] - fix rake solr:marc:index task and generator to use distro SolrMarc.jar
-[CODEBASE-376] - Look at the did_you_mean.feature scenarios, review for accuracy.
+* [CODEBASE-325](http://jira.projectblacklight.org/jira/browse/CODEBASE-325) - Allow Blacklight to function correctly when no user authentication system is provided
+* [CODEBASE-362](http://jira.projectblacklight.org/jira/browse/CODEBASE-362) - Blacklight facets do not work with integer-type fields
+* [CODEBASE-367](http://jira.projectblacklight.org/jira/browse/CODEBASE-367) - Pull in Hydra's jettywrapper to manage jetty
+* [CODEBASE-369](http://jira.projectblacklight.org/jira/browse/CODEBASE-369) - Advanced Search has an incompatible character encoding issue under ruby 1.9
+* [CODEBASE-371](http://jira.projectblacklight.org/jira/browse/CODEBASE-371) - SolrHelper#get_solr_response_for_field_values does not adequately escape value lists
+* [CODEBASE-375](http://jira.projectblacklight.org/jira/browse/CODEBASE-375) - fix rake solr:marc:index task and generator to use distro SolrMarc.jar
+* [CODEBASE-376](http://jira.projectblacklight.org/jira/browse/CODEBASE-376) - Look at the did_you_mean.feature scenarios, review for accuracy.
+* [CODEBASE-377](http://jira.projectblacklight.org/jira/browse/CODEBASE-377) - Convert opensearch.xml.erb to true XML builder style
+* [CODEBASE-379](http://jira.projectblacklight.org/jira/browse/CODEBASE-379) - Factor out use of RSolr's pagination feature and use Solr's start/rows parameters instead
+* [CODEBASE-380](http://jira.projectblacklight.org/jira/browse/CODEBASE-380) - ActionMailer deprecations
+
