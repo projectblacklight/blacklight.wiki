@@ -82,11 +82,13 @@ config.add_facet_field 'format', :label => 'Format'
 ``` 
 
 Configuration hash
+
 ```ruby
 config.add_sort_field :sort => 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
 ```
 
 Field + block
+
 ```ruby
     config.add_search_field('title') do |field|
       # solr_parameters hash are sent to Solr as ordinary url query params. 
