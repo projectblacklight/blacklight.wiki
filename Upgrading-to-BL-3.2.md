@@ -1,5 +1,13 @@
 ## Overview
-BL 3.2, uses the asset pipeline for all assets. The CSS has been refactored, and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI-grids CSS framework. (Instead it uses Susie grid css framework (sp?))
+
+Blacklight 3.2 introduces a number of new features to Blacklight, including the Rails asset pipeline, a configuration refactor, and support for Solr 3.x by default.
+
+### Upgrading to Rails 3.1
+
+If you are still using Rails 3.0, first you should update your project to Rails 3.1. Start by fixing any Rails 3.0 deprecation warnings (as those features may no longer exist or fail silently in Rails 3.1). There are some good resources to help you with the upgrade (e.g. [[http://railscasts.com/episodes/282-upgrading-to-rails-3-1?view=asciicast]]). 
+
+### Assets
+Blacklight 3.2 uses the Rails 3.1 asset pipeline for all assets, stylesheets and javascript. The CSS has been refactored and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI-grids CSS framework. (Instead it uses Susy grid css framework).
 
 What does this mean for you?
 
@@ -9,20 +17,20 @@ What does this mean for you?
 
 * Easier theming of blacklight.
 
-### Upgrading path
+After having upgraded to BL 3.2 (and Rails 3.1), the first thing you should do is upgrade to use the asset pipeline. The Blacklight gem's standard behavior for including CSS and Javascript in your app **requires the asset pipeline**. (Of course, if you don't  use the CSS or Javascript distributed with Blacklight, or want to roll your own custom way to include it, you could choose to continue without using the asset pipeline) 
 
-After having upgraded to BL 3.2 (and Rails 3.1), the first thing you should do is upgrade to use the asset pipeline. The Blacklight gem's standard behavior for including CSS and Javascript in your app **requires the asset pipeline**. (If you don't want to use BL CSS or JS at all, or want to roll your own custom way to include it, you could get away without the asset pipeline, but in general you probably want it for easiest BL use). 
+Run the Blacklight generator to upgrade from Blacklight 3.1 to 3.2:
+```
+$ rails g blacklight
+```
 
-More information about the asset pipeline can be found: http://guides.rubyonrails.org/asset_pipeline.html (section 9 deals specifically with upgrading.)
-
-After you have created your application.cs and application.js, do not include any references to Blacklight in the files (as the word 'blacklight') will cause the generator to assume that you are already setup. Run rails g blacklight, and it will update the application.cs and application.js files with the relevant files.
-
-Note that you do not need anymore: any image files from blacklight, jquery-ui, any javascripts from blacklight, any stylesheets from blacklight. You will still need all your local customizations. 
+This should update the `application.css` and `application.js` files with references to the new Blacklight assets. You will still need to move or update your local assets and customizations. 
 
 **Note**
 
-* Now, you will need to change your layout to use the new ids, look at: https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight.html.erb for reference on the new tags (#page, #bd, #hd, #footer, #main, #main_container, #sidebar). The old yui tags have no meaning in the new css.
+* Now, if you have  you will need to change your layout to use the new ids, look at: https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight.html.erb for reference on the new tags (#page, #bd, #hd, #footer, #main, #main_container, #sidebar). The old yui tags have no meaning in the new css.
 
-* This also means that any custom local CSS you had over-riding BL CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. (#doc, #doc2, etc,, as well as any .yui-*)
+* This also means that any local CSS that overrides Blacklight's CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. (#doc, #doc2, etc,, as well as any .yui-*)
 
-Please add or suggest on the IRC channel/email list any feedback or missing steps.
+
+
