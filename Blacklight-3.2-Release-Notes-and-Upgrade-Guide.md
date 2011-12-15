@@ -98,6 +98,7 @@ blacklight_config.max_per_page
 Facet helpers and views have been refactored to take advantage of the new configuration style and new features in Rails. 
 
 The old `_facet_limit` view has been split in two,
+
 * `_facet_limit` : the partial to display the facet values
 * `_facet_layout` : a 'partial layout' that displays the facet structure and headers
 
