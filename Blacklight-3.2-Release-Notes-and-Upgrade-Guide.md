@@ -38,7 +38,7 @@ In previous versions of Blacklight, configuring Blacklight was done using a glob
 
 The two major changes are moving from the global configuration (`Blacklight.config`) to a Controller-specific method (`blacklight_config`) and replacing the hash-based access with an OpenStruct-based domain-specific language. The new style maintains many of the old semantics, but should be better structured and more clear.
 
-On your CatalogController, you can configure the Blacklight Catalog
+On your CatalogController, you can configure the Blacklight Catalog:
 
 ```ruby
 class CatalogController < ApplicationController  
@@ -69,15 +69,7 @@ end
 ```
 
 
-Within a controller, the configuration can be accessed using the method `blacklight_config`, which is also exposed to helpers or views as a helper method.
-
-Outside of a controller context (which should be rare, and likely undesirable), the configuration is exposed at the class level as well, e.g.:
-
-```ruby
-CatalogController.blacklight_config
-```
-
-#### Using the new configuration
+#### Creating a new configuration
 
 An example of the new style configuration is available at 
 [[https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb]] and shows most of the ways one can use the new configuration.
@@ -111,12 +103,39 @@ Field + block
     end
 ```
 
+#### Using the new configuration
+
+Within a controller, the configuration can be accessed using the method `blacklight_config`, which is also exposed to helpers or views as a helper method.
+
+Outside of a controller context (which should be rare, and likely undesirable), the configuration is exposed at the class level as well, e.g.:
+
+```ruby
+CatalogController.blacklight_config
+```
+
 Some configuration-driven helper methods have also been moved to the configuration object:
 
 ```ruby
 blacklight_config.default_search_field
 blacklight_config.default_sort_field
 blacklight_config.max_per_page 
+```
+
+The Blacklight field configuration are stored as ordered hashes, with a key corresponding to the field name:
+
+```
+CatalogController.blacklight_config.facet_fields
+
+# {
+#     "format" => #<Blacklight::Configuration::FacetField:0x1025a0c78
+#        :label => "Format",
+#        :field => "format"
+#     >,
+#     "pub_date" => #<Blacklight::Configuration::FacetField:0x1025a7aa0
+#        :label => "Publication Year",
+#        :field => "pub_date"
+#    >,
+# ...
 ```
 
 ### Facet refactor
