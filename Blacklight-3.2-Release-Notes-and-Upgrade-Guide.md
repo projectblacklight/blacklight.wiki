@@ -6,7 +6,7 @@ Blacklight 3.2 introduces a number of new features to Blacklight, including the 
 
 If you are still using Rails 3.0, you should first update your project to work with Rails 3.1. Start by fixing any Rails 3.0 deprecation warnings (as those features may no longer exist or fail silently in Rails 3.1). There are some good resources to help you with the upgrade (e.g. [[http://railscasts.com/episodes/282-upgrading-to-rails-3-1?view=asciicast]]). 
 
-### Assets
+### Assets (CODEBASE-363)
 Blacklight 3.2 uses the Rails 3.1 asset pipeline for all assets, stylesheets and javascript. The CSS has been refactored and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI-grids CSS framework. (Instead it uses Susy grid css framework).
 
 What does this mean for you?
@@ -32,39 +32,96 @@ This should update the `application.css` and `application.js` files with referen
 
 * This also means that any local CSS that overrides Blacklight's CSS, if your uses the old yui-grids id's in your CSS selectors, you probably want to change them to use the new id's. (#doc, #doc2, etc,, as well as any .yui-*)
 
-### Per-controller configuration
+### Per-controller configuration (CODEBASE-365)
 
-In previous versions of Blacklight, configuring Blacklight was done using a global configuration hash (created in `config/initializers/blacklight_config.rb`).   Blacklight 3.2 
-Blacklight 3.2 deprecates the global Blacklight.config configuration in  and replaces it with a DSL-style configuration on your controller. The new style should maintain most of the old semantics, but with additional clarity. The new configuration is based on OpenStruct, which allows you to have arbitrary configuration keys. 
+In previous versions of Blacklight, configuring Blacklight was done using a global configuration hash called `Blacklight.config` (created in `config/initializers/blacklight_config.rb`). Blacklight 3.2 deprecates this global configuration in favor of a per-controller, DSL-style configuration. Support for the old-style configuration is  still available (meaning, if you do absolutely nothing, Blacklight will convert Blacklight.config into the new-style configuration, and your application will probably continue to work), but we strongly recommend applications switch to the new-style configuration.
 
-The configuration is accessible in a number of ways:
+The two major changes are moving from the global configuration (`Blacklight.config`) to a controller method (`blacklight_config`) and replacing the hash-based access with an OpenStruct-based domain-specific language. The new style maintains many of the old semantics, but should be better structured and more clear.
 
-Outside the controller context:
-```
-CatalogController.blacklight_config
-```
+Within a controller, the configuration can be accessed using the method:
 
-A helper method is also provided for accessing the configuration from a helper, view, or within the controller:
-```
+```ruby
 blacklight_config
 ```
 
-There are also helper methods for common configuration operations.
-blacklight_config.add_index_field
-blacklight_config.default_search_field
-blacklight_config.default_sort_field
+Within a helper or view, `blacklight_config` is also exposed as a helper method.
 
+Outside of a controller context (which should be rare, and likely undesirable), the configuration is exposed at the class level as well, e.g.:
+
+```ruby
+CatalogController.blacklight_config
+```
+
+#### Using the new configuration
 
 An example of the new style configuration is available at 
-[[https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb]]
+[[https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb]] and shows most of the ways one can use the new configuration.
+
+There are helper methods for adding field configuration (facets, index, and show fields) as well as search and sort fields. All of these methods accept a variety of inputs and should be used in local applications in whatever form is most clear.
+
+Field + configuration hash
+```ruby
+config.add_facet_field 'format', :label => 'Format' 
+``` 
+
+Configuration hash
+```ruby
+config.add_sort_field :sort => 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
+```
+
+Field + block
+```ruby
+    config.add_search_field('title') do |field|
+      # solr_parameters hash are sent to Solr as ordinary url query params. 
+      field.solr_parameters = { :'spellcheck.dictionary' => 'title' }
+
+      # :solr_local_parameters will be sent using Solr LocalParams
+      # syntax, as eg {! qf=$title_qf }. This is neccesary to use
+      # Solr parameter de-referencing like $title_qf.
+      # See: http://wiki.apache.org/solr/LocalParams
+      field.solr_local_parameters = { 
+        :qf => '$title_qf',
+        :pf => '$title_pf'
+      }
+    end
+```
+
+Some configuration-driven helper methods have also been moved to the configuration object:
+
+```ruby
+blacklight_config.default_search_field
+blacklight_config.default_sort_field
+blacklight_config.max_per_page 
+```
 
 ### Facet refactor
+Facet helpers and views have been refactored to take advantage of the new configuration style and new features in Rails. 
 
-### Solr 3.5
+The old `_facet_limit` view has been split in two,
+* `_facet_limit` : the partial to display the facet values
+* `_facet_layout` : a 'partial layout' that displays the facet structure and headers
 
-### SolrMarc
+In the facet configuration, you can specify the partial to use to render a facet:
+```ruby
+config.add_facet_field 'format', :label => 'Format', :partial => 'my_custom_format_facet_display_partial'
+``` 
 
-### Jettywrapper
+### Solr 3.5 (CODEBASE-345)
+Blacklight-jetty has been updated to Solr 3.5 (previously it was still Solr 1.4). Blacklight is still compatible with both Solr 1.x and 3.x, but the demo application is based on a Solr 3.x configuration.
 
-### RSolr-ext
+#### SolrMarc 2.3.1
+Older versions of SolrMarc were incompatible with Solr 3.x. Blacklight is now distributed with SolrMarc 2.3.1, but local applications may need to update any local copies as part of migrating to Solr 3.5.
 
+
+### Other changes
+
+[CODEBASE-325] - Allow Blacklight to function correctly when no user authentication system is provided
+[CODEBASE-362] - Blacklight facets do not work with integer-type fields
+[CODEBASE-367] - Pull in Hydra's jettywrapper to manage jetty
+[CODEBASE-369] - Advanced Search has an incompatible character encoding issue under ruby 1.9
+[CODEBASE-371] - SolrHelper#get_solr_response_for_field_values does not adequately escape value lists
+[CODEBASE-377] - Convert opensearch.xml.erb to true XML builder style
+[CODEBASE-379] - Factor out use of RSolr's pagination feature and use Solr's start/rows parameters instead
+[CODEBASE-380] - ActionMailer deprecations
+[CODEBASE-375] - fix rake solr:marc:index task and generator to use distro SolrMarc.jar
+[CODEBASE-376] - Look at the did_you_mean.feature scenarios, review for accuracy.
