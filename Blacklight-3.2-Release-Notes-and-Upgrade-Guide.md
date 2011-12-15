@@ -80,7 +80,7 @@ Field + configuration hash
 
 ```ruby
 config.add_facet_field 'format', :label => 'Format' 
-``` 
+```
 
 Configuration hash
 
