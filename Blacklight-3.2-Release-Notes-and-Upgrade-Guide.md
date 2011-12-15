@@ -4,7 +4,7 @@ Blacklight 3.2 introduces a number of new features to Blacklight, including the 
 
 ### Upgrading to Rails 3.1
 
-If you are still using Rails 3.0, first you should update your project to Rails 3.1. Start by fixing any Rails 3.0 deprecation warnings (as those features may no longer exist or fail silently in Rails 3.1). There are some good resources to help you with the upgrade (e.g. [[http://railscasts.com/episodes/282-upgrading-to-rails-3-1?view=asciicast]]). 
+If you are still using Rails 3.0, you should first update your project to work with Rails 3.1. Start by fixing any Rails 3.0 deprecation warnings (as those features may no longer exist or fail silently in Rails 3.1). There are some good resources to help you with the upgrade (e.g. [[http://railscasts.com/episodes/282-upgrading-to-rails-3-1?view=asciicast]]). 
 
 ### Assets
 Blacklight 3.2 uses the Rails 3.1 asset pipeline for all assets, stylesheets and javascript. The CSS has been refactored and now uses SCSS to enable easy changing of some common parameters/colors. In addition, it no longer uses YUI-grids CSS framework. (Instead it uses Susy grid css framework).
@@ -34,7 +34,8 @@ This should update the `application.css` and `application.js` files with referen
 
 ### Per-controller configuration
 
-Blacklight 3.2 deprecates the global Blacklight.config configuration in `config/initializers/blacklight_config.rb` and replaces it with a DSL-style configuration on your controller. The new style should maintain most of the old semantics, but with additional clarity. The new configuration is based on OpenStruct, which allows you to have arbitrary configuration keys. 
+In previous versions of Blacklight, configuring Blacklight was done using a global configuration hash (created in `config/initializers/blacklight_config.rb`).   Blacklight 3.2 
+Blacklight 3.2 deprecates the global Blacklight.config configuration in  and replaces it with a DSL-style configuration on your controller. The new style should maintain most of the old semantics, but with additional clarity. The new configuration is based on OpenStruct, which allows you to have arbitrary configuration keys. 
 
 The configuration is accessible in a number of ways:
 
