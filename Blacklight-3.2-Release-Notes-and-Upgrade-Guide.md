@@ -77,6 +77,7 @@ An example of the new style configuration is available at
 There are helper methods for adding field configuration (facets, index, and show fields) as well as search and sort fields. All of these methods accept a variety of inputs and should be used in local applications in whatever form is most clear.
 
 Field + configuration hash
+
 ```ruby
 config.add_facet_field 'format', :label => 'Format' 
 ``` 
