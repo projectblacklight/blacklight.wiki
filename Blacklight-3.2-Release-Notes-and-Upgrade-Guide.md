@@ -123,7 +123,7 @@ blacklight_config.max_per_page
 
 The Blacklight field configuration are stored as ordered hashes, with a key corresponding to the field name:
 
-```
+```ruby
 CatalogController.blacklight_config.facet_fields
 
 # {
@@ -136,6 +136,13 @@ CatalogController.blacklight_config.facet_fields
 #        :field => "pub_date"
 #    >,
 # ...
+```
+
+Values can be accessed using OpenStruct methods or as a Hash:
+ 
+```ruby
+CatalogController.blacklight_config.facet_fields["format"].label # == "Format"
+CatalogController.blacklight_config.facet_fields["format"][:label] # == "Format"
 ```
 
 ### Facet refactor
