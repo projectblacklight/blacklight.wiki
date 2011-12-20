@@ -148,6 +148,9 @@ CatalogController.blacklight_config.facet_fields["format"].label # == "Format"
 CatalogController.blacklight_config.facet_fields["format"][:label] # == "Format"
 ```
 
+### Using the new-style config in local overrides
+If you have overriden views or helpers in your local application and access `Blacklight.config` directly, you will need to update your overrides. In general, you should be able to search for references to `Blacklight.config` in your local application, replace it with the controller-level method `blacklight_config` and possibly fix up some naming differences.
+
 ### Facet refactor
 Facet helpers and views have been refactored to take advantage of the new configuration style and new features in Rails. 
 
