@@ -12,7 +12,7 @@ There sure is! You can see the Blacklight plugin as it looks out of the box at h
 You can download the latest release from our download page or you can check out the very latest code from github at http://github.com/projectblacklight/blacklight. The prefered method is to run the template based installer details of which can be found http://rubydoc.info/github/projectblacklight/blacklight/master/frames
 
 ### What are the software dependencies?
-The best place to find all the dependencies is on the pre-requisites_and_architecture page.
+The best place to find all the dependencies is on the pre-requisites_and_architecture page at https://github.com/projectblacklight/blacklight/wiki/PRE-REQUISITES
 
 ### How do I install Blacklight?
 Blacklight is a rails engines plugin. That means you need to install it inside a ruby on rails application. Once you install the plugin into a blank rails application, you’ll have all of the default plugin behavior. You can see what this will look like at http://demo.blacklightopac.org. Then you can overload behaviors, look and feel as you like in the container application. You can see an example of a very overloaded plugin at UVA.
