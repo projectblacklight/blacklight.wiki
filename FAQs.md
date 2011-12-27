@@ -9,15 +9,15 @@ The mechanisms for doing this are different for every ILS, and Blacklight doesn�
 There sure is! You can see the Blacklight plugin as it looks out of the box at http://demo.projectblacklight.org/. You can also see a list of working instances on the sample installations page.
 
 ### How do I get the software?
-You can download the latest release from our download page or you can check out the very latest code from github at http://github.com/projectblacklight/blacklight. The prefered method is to run the template based installer details of which can be found http://rubydoc.info/github/projectblacklight/blacklight/master/frames
+You can download the latest release from our download page or you can check out the very latest code from github at http://github.com/projectblacklight/blacklight. The preferred method is to run the template based installer details of which can be found http://rubydoc.info/github/projectblacklight/blacklight/master/frames
 
 ### What are the software dependencies?
-The best place to find all the dependencies is on the pre-requisites_and_architecture page at https://github.com/projectblacklight/blacklight/wiki/PRE-REQUISITES
+The best place to find all the dependencies is on the prerequisites_and_architecture page at http://github.com/projectblacklight/blacklight/wiki/PRE-REQUISITES
 
 ### How do I install Blacklight?
 Blacklight is a rails engines plugin. That means you need to install it inside a ruby on rails application. Once you install the plugin into a blank rails application, you’ll have all of the default plugin behavior. You can see what this will look like at http://demo.blacklightopac.org. Then you can overload behaviors, look and feel as you like in the container application. You can see an example of a very overloaded plugin at UVA.
 
-The easiest way to get started is to install blacklight. Follow the Installation Instructions for the 2.4 or if you already have the prerequistes installed and want to install the latest version from git, follow the instructions at http://github.com/projectblacklight/blacklight/blob/master/README.rdoc.
+The easiest way to get started is to install Blacklight. Follow the Installation Instructions for the 2.4 or if you already have the prerequisites installed and want to install the latest version from git, follow the instructions at http://github.com/projectblacklight/blacklight/blob/master/README.rdoc.
 
 ### Can I run Blacklight on Windows?
 There used to be a known dependency incompatibility that prevented Blacklight from installing on windows (specifically, the bcrypt library). This dependency has been removed, so we currently know of no reason why it could not be installed on windows. However, most of the project’s developers work on linux or OSX, and we don’t know of any successful windows installations. If you do one, please let us know!
