@@ -127,3 +127,15 @@ In addition to providing this behavior locally, some Blacklight plugins also ext
 * A walk through on adding a checkbox limit at: http://bibwild.wordpress.com/2011/06/13/customing-blacklight-a-limit-checkbox/
 
 * A much more complicated walk-through on adding an 'unstemmed search' checkbox limit: http://bibwild.wordpress.com/2011/06/20/customizing-blacklight-disable-automatic-stemming/
+
+## Suppressing search results
+
+You can configure your `solrconfig.xml` to not show results based on fields in your solr document.  For example, if you have a solr boolean field such as `show_b`, you can suppress any records that have this field present.  To do so, add:
+```
+<lst name="appends"><str name="fq">-show_b:["" TO *]</str></lst>
+```
+to the request handler in your `solrconfig.xml` file.  If you would like this to be for standard solr searches, add the above line to this request handler:
+```
+<requestHandler name="search" class="solr.SearchHandler" default="true">
+```
+By doing so, solr queries that use the "document" request handler will still give you any records with the show_b field, but solr queries with the "search" handler will not.
