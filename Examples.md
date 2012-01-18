@@ -22,6 +22,9 @@ http://nwda.projectblacklight.org
 Northwestern University Library Archival and Manuscript Collections
 http://findingaids.library.northwestern.edu
 
+Rock & Roll Hall of Fame
+http://catalog.rockhall.com/
+
 Stanford University
 http://searchworks.stanford.edu
 
