@@ -34,6 +34,9 @@ http://search.lib.virginia.edu
 University of Wisconsin-Madison
 http://forward.library.wisconsin.edu/
 
+United States Holocaust Memorial Museum
+(Currently internal only; public instance soon)
+
 WGBH Open Vault
 http://openvault.wgbh.org
 
