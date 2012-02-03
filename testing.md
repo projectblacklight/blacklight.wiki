@@ -18,7 +18,7 @@ Blacklight comes with a bash script you can use to create a complete test applic
 
 Requirements:
 
-  * rvm  - (https://rvm.beginrescueend.com/) You will need a least one of the following ruby versions installed: 1.8.7 or 1.9.2 or jruby
+  * rvm  - (https://rvm.beginrescueend.com/)
   * Java (1.5 or above)
 
 From the root directory of your git checkout:
