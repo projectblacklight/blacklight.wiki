@@ -67,7 +67,7 @@ the Blacklight defaults:
     ```bash
     $ rails generate blacklight:jetty
     ```
-
+ 
     Alternatively, you can also install your own copy of Solr or point Blacklight at an existing Solr server ( referred to in your `config/solr.yml`). The Blacklight
 configuration must match your Solr configuration. In addition, Blacklight has minor expectations about the Solr configuration and schemas. You can generate the Blacklight demonstration solrconfig and schema files using:
 
@@ -75,6 +75,15 @@ configuration must match your Solr configuration. In addition, Blacklight has mi
     $ rails generate blacklight:solr_conf path/to/output/directory/
     ```
   
+    **For Windows Users: ** This step will only work on *nix platforms. You can manually download and extract a tagged version of [blacklight-jetty](https://github.com/projectblacklight/blacklight-jetty/tags). After extracting the file, you need to update the `config/solr.yml` file to add a `jetty_path` key to your test environment, e.g.:
+
+    ```yaml
+    test: &test
+       url: http://localhost:8983/solr
+       jetty_path: C:\path\to\jetty 
+    ```
+
+
 6.  Make sure your Solr server is running. If you installed the Blacklight demo Solr/Jetty package, you can start the Jetty/Solr server using:
 
     ```bash
