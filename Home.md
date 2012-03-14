@@ -7,7 +7,7 @@ This wiki provides developer documentation for the latest Blacklight release. Fo
 ## Getting Started
 * [[Quickstart|Quickstart]]
 * [[FAQs]]
-* [[Upgrade Guides]]
+* [[Release Notes And Upgrade Guides]]
 * [[Download|https://rubygems.org/gems/blacklight]]
 * [[Project News|http://projectblacklight.org/blog.html]]
 * [[Search|http://projectblacklight.org/search.html]]
