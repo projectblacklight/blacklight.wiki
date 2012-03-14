@@ -10,17 +10,19 @@ New installations should just use the generator as normal.
 
 Existing installations should do the following:
 
-In your gemfile, in `group :assets`, remove any reference to the compass gem, and add:
+**1.** In your gemfile, in `group :assets`, remove any reference to the compass gem, and add:
+
     gem 'sass-rails', '~> 3.2.0'
     gem 'compass-rails', '~> 1.0.0'
     gem 'compass-susy-plugin', '~> 0.9.0'
 
-You can remove 'config/initializers/sass.rb'
+**2.** You can remove 'config/initializers/sass.rb'
 
-You should add, if you have not already: 'config/compass.rb'
-    require 'susy'
+**3.** You should add, if you have not already: 'config/compass.rb'
+ 
+   require 'susy'
     project_type = :rails
 
-If you have made any references to `@import "blacklight/grids/susy_framework"` in your css (to get access to the grid mixins), you should change those to `@import "susy"` 
+**4.** If you have made any references to `@import "blacklight/grids/susy_framework"` in your css (to get access to the grid mixins), you should change those to `@import "susy"` 
 
 
