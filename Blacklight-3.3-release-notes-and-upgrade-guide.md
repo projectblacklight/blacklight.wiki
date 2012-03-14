@@ -20,7 +20,7 @@ Existing installations should do the following:
 
 **3.** You should add, if you have not already: 'config/compass.rb'
  
-   require 'susy'
+    require 'susy'
     project_type = :rails
 
 **4.** If you have made any references to `@import "blacklight/grids/susy_framework"` in your css (to get access to the grid mixins), you should change those to `@import "susy"` 
