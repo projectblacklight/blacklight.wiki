@@ -24,7 +24,7 @@ $ git checkout -b release-{major}.{minor}
 
 1. Prepare announcement
 
-  * Include URL to JIRA closed issues for version (Browse Project / Versions / click on version / click on eyeball icon in top right, -- copy URL. Maybe you want to tinyurl this ugly guy.)
+  * Include URL to GitHub closed issues for version 
   * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
 
 1. Release the gem 
