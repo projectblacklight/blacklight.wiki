@@ -35,7 +35,7 @@ the structure of the source code management (soon GIT) will facilitate incorpora
 * All contributed code must have full test coverage before it is committed. The current testing infrastructure is RSpec for everything but Rails views, and Cucumber for for Rails views.
 * Tests must be committed at the same time code is.
 * All javascript features (where feasible) should be added using “progressive enhancement” or “unobtrusive javascript” styles. Meaning the basic feature should work without Javascript, and the JS should be added as a progressive enhancement, and added via externally linked js files, not in-line in html source as script tags, onclick attributes, etc.
-* All bugs and development tasks will be tracked in JIRA
+* All bugs and development tasks will be tracked in GitHub Issues
 * All code must be documented before it’s committed
 
 ## Roadmap & Transparency
