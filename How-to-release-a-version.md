@@ -16,17 +16,11 @@ $ git checkout -b release-{major}.{minor}
 
 1. Update the links in the readme files to point at the correct version so we're not linking to the documents in master which may not be correct for the specific tagged release (change "master" to version number)
 
-1. Fix JIRA to know about the release
+1. Fix GitHub issue tracker to know about the release
 
-  * Create a milestone in JIRA for the NEXT version: Browse Project / Versions / use form to add new version
-  * Move any open tickets for released version to the next version:   "Blacklight Plugin" >> Issues >> Unresolved by version: (current version you are releasing) >> Tools / Bulk Change >> select all issues >> Edit Issues >> Change/Fix Versions (to next version) 
-
-    Mark milestone for release as released:
-```
-    Browse the project and select the 'Versions' link/tab
-    Click "Manage Versions" in the upper right hand corner of the list of released and unreleased versions
-    In the 'Operations' column, click 'Release' next to the version to be released.
-```
+  * Create a milestone in GitHub for the NEXT version.
+  * Move any open tickets for released version to the next version.
+  * Mark the milestone as released.
 
 1. Prepare announcement
 
