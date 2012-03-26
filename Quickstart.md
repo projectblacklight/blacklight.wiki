@@ -41,7 +41,10 @@ $ gem install rails
     ```ruby
     gem 'blacklight'
     ```
-    and update the bundle
+
+    Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
+
+    then, update the bundle
 
     ```bash
     $ bundle install
