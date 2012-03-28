@@ -23,7 +23,7 @@ In order to reduce spam, the first time you post your email will be held in a mo
 >
 Some Blacklight developers hang out on our IRC channel, usually during North American office hours. On `chat.freenode.net`, channel `#blacklight`. Stop in and say hi, we're happy to help with questions when we have time. [[http://freenode.net/faq.shtml]].
 
-* [[Bug Tracker|http://jira.projectblacklight.org]]
+* [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
 * [[Hudson Continuous Integration|http://hudson.projectblacklight.org]]
 
