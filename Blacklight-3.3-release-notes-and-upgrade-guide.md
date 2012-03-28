@@ -2,7 +2,7 @@ Issues: https://github.com/projectblacklight/blacklight/issues?milestone=2&state
 
 ## Upgrade notes:
 
-Note: Please make sure to use 3.3.1, 3.3.0 had some issues. 
+Note: Please make sure to upgrade to at least Blacklight **3.3.1** to avoid problems with compiled assets in 3.3.0. 
 
 If you previously ran the blacklight 3.3.0 generator, after upgrading to 3.3.1: Edit your local `./app/assets/stylesheets/blacklight_themes/standard.css.scss` file, change the line (wrong) `@import 'blacklight/grids/susy';` to instead be (right) `@import 'blacklight/grids/susy_grid';`
 
