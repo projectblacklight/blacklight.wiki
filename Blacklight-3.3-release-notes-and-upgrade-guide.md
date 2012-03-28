@@ -2,6 +2,12 @@ Issues: https://github.com/projectblacklight/blacklight/issues?milestone=2&state
 
 ## Upgrade notes:
 
+Note: Please make sure to use 3.3.1, 3.3.0 had some issues. 
+
+If you previously ran the blacklight 3.3.0 generator, after upgrading to 3.3.1: Edit your local `./app/assets/stylesheets/blacklight_themes/standard.css.scss` file, change the line (wrong) `@import 'blacklight/grids/susy';` to instead be (right) `@import 'blacklight/grids/susy_grid';`
+
+If you previously ran the blacklight 3.2.x or 3.2.0 generator, look in your local `./config/application.rb`, *remove* the line `config.sass.line_comments = Rails.env.development?` if present. 
+
 ### Compass/susy upgrade
 
 [Compass](https://github.com/chriseppstein/compass) (our CSS framework) and [Susy](http://susy.oddbird.net/) have been updated to a new major release. This will necessitate some changes in installations already running BL 3.2.
@@ -24,5 +30,4 @@ Existing installations should do the following:
     project_type = :rails
 
 **4.** If you have made any references to `@import "blacklight/grids/susy_framework"` in your css (to get access to the grid mixins), you should change those to `@import "susy"` 
-
 
