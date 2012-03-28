@@ -33,7 +33,7 @@ If you need to install rails 2.3.11:
  `sudo gem install -v=2.3.11 rails`
 	
 ### Database dependencies
-You can choose to use any database that has ruby on rails bindings, but sqlite and MySQL are used most commonly and are documented here. 
+You can choose to use any database that has ruby on rails bindings, but sqlite and MySQL are used most commonly and are documented here. sqlite is not neccesarily recommended for production, but works great for quickly testing or proof of concept. 
  
 * if you are using sqlite3:
 	`sudo gem install sqlite3-ruby`
