@@ -90,15 +90,16 @@ $ bundle install
 
    ```bash
 $ rails generate blacklight
-```
+   ```
 
 ## Configure Solr for your application
+
 * While untested, you may want to look at [Websolr](http://websolr.com/), which provides Solr as a Service.
 * Add a line `config/solr.yml` to point to your production instance of Solr:
 
    ```yaml
 production: http://my.solr.host:8983/path/to/solr
-```
+   ```
 
 ## Index some test records
 
@@ -115,7 +116,7 @@ http://vivid-winter-2427.herokuapp.com/ | git@heroku.com:vivid-winter-2427.git
 Git remote heroku added
 $ git add .
 $ git commit -m"Initial import"
-```
+   ```
 
 ## Deploy to Heroku
 
@@ -124,6 +125,6 @@ $ git push heroku master
 [...]
 $ heroku run rake db:migrate
 [...]
-```
+   ```
 
 ## Try opening up your app
