@@ -20,17 +20,17 @@ Blacklight is a rails engines plugin. That means you need to install it inside a
 The easiest way to get started is to install Blacklight. Follow the Installation Instructions for the 2.4 or if you already have the prerequisites installed and want to install the latest version from git, follow the instructions at http://github.com/projectblacklight/blacklight/blob/master/README.rdoc.
 
 ### Can I run Blacklight on Windows?
-There used to be a known dependency incompatibility that prevented Blacklight from installing on windows (specifically, the bcrypt library). This dependency has been removed, so we currently know of no reason why it could not be installed on windows. However, most of the project’s developers work on linux or OSX, and we don’t know of any successful windows installations. If you do one, please let us know!
+There used to be a known dependency incompatibility that prevented Blacklight from installing on Windows (specifically, the bcrypt library). This dependency has been removed, so we currently know of no reason why it could not be installed on windows. However, most of the project’s developers work on Linux or OSX, and we don’t know of any successful windows installations. If you do one, please let us know!
 
-### Where can I get some sample MaRC files?
-Open Library has a great collection of real marc records donated from libraries around the world. If you don’t have MaRC records from your own library to play around with, or if you just want a larger sample set, you can download some here: http://www.archive.org/search.php?query=mediatype%3A%22data%22%20MARC
+### Where can I get some sample MARC files?
+Open Library has a great collection of real marc records donated from libraries around the world. If you don’t have MARC records from your own library to play around with, or if you just want a larger sample set, you can download some here: http://www.archive.org/search.php?query=mediatype%3A%22data%22%20MARC
 
 ### What’s the relationship between Blacklight and Z39.50?
 Z39.50 is a standard that “specifies a client/server-based protocol for searching and retrieving information from remote databases.” Blacklight is not a standard for data exchange, it is a front-end application designed to let a library index and search data from a variety of sources. You could conceivably use Z39.50 data sources in Blacklight, and some institutions are doing this particularly to query Integrated Library Systems for availability data.
 
 ## Questions about the project
 ###What’s the relationship between Blacklight and SolrMarc?
-Blacklight uses solr as its data index. Blacklight is agnostic as to how that solr index gets populated. However, one excellent way to index lots of marc records into solr quickly is to use SolrMarc. Some of the same people are active in both projects, e.g, Bob Haschart from UVA and Naomi Dushay from Stanford University. SolrMarc is not a Blacklight-specific project, it is also used by VuFind and other projects, and is a separate project that exists in its own right.
+Blacklight uses solr as its data index. Blacklight is agnostic as to how that Solr index gets populated. However, one excellent way to index lots of MARC records into solr quickly is to use SolrMarc. Some of the same people are active in both projects, e.g, Bob Haschart from UVA and Naomi Dushay from Stanford University. SolrMarc is not a Blacklight-specific project, it is also used by VuFind and other projects, and is a separate project that exists in its own right.
 
 ### How do I get involved with the project?
 Install the software, join the mailing list, augment the wiki. Many of the developers hang out at #blacklight on irc.freenode.net. IRC logs can be found here.We are trying to create an open, welcoming community, and newcomers are welcome. If you’re new to ruby on rails or some of these other technologies, that’s okay, just jump in and we’ll do our best to help you get started. Everyone here is united by a desire to provide a better search and browse experience for library users.
