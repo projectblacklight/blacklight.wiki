@@ -31,6 +31,7 @@ Existing installations should do the following:
 
 **4.** Replace any references in your css:
 
-`@import "blacklight/grids/susy_framework"` with `@import "susy"` 
+`@import "blacklight/grids/susy_framework"` with `@import "susy"`
+ 
 `@import "blacklight/grids/susy"` with `@import "blacklight/grids/susy_grid"` 
 
