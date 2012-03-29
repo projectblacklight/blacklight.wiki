@@ -23,6 +23,18 @@ Blacklight can be deployed on [Heroku](http://heroku.com/), a Platform-as-a-Serv
     gem 'blacklight'
     ```
 
+* Install the gems using Bundler:
+
+   ```bash
+$ bundle install
+   ```
+
+* Call the Blacklight generator (in this case, without Devise for authentication):
+
+   ```bash
+$ rails generate blacklight
+   ```
+
 ## Change Gem dependencies for Heroku deployment
 
 * Change the database-related gems in your `Gemfile` from:
@@ -78,19 +90,6 @@ gem 'pg', :group => :production
     gem "compass-susy-plugin", "~> 0.9.0"
     ```
 
-## Continue the Blacklight quickstart
-
-* Install the gems using Bundler:
-
-   ```bash
-$ bundle install
-   ```
-
-* Call the Blacklight generator (in this case, without Devise for authentication):
-
-   ```bash
-$ rails generate blacklight
-   ```
 
 ## Configure Solr for your application
 
@@ -98,7 +97,8 @@ $ rails generate blacklight
 * Add a line `config/solr.yml` to point to your production instance of Solr:
 
    ```yaml
-production: http://my.solr.host:8983/path/to/solr
+production:
+  url: http://my.solr.host:8983/path/to/solr
    ```
 
 ## Index some test records
