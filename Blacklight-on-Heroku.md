@@ -118,6 +118,8 @@ $ git add .
 $ git commit -m"Initial import"
    ```
 
+* Take note of the URL reported back by Heroku (in this case, http://vivid-winter-2427.herokuapp.com/)
+
 ## Deploy to Heroku
 
    ```bash
@@ -128,3 +130,5 @@ $ heroku run rake db:migrate
    ```
 
 ## Try opening up your app
+
+* Go to URL reported by Heroku above (in this example, http://vivid-winter-2427.herokuapp.com/). Does it work? If it doesn't, try running `heroku logs`.
