@@ -131,4 +131,5 @@ $ heroku run rake db:migrate
 
 ## Try opening up your app
 
-* Go to URL reported by Heroku above (in this example, http://vivid-winter-2427.herokuapp.com/). Does it work? If it doesn't, try running `heroku logs`.
+* Go to URL reported by Heroku above (in this example, http://vivid-winter-2427.herokuapp.com/).
+* Does it work? If it doesn't, try running `heroku logs` to see where problems are cropping up.
