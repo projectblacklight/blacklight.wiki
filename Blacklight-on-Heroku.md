@@ -90,7 +90,7 @@ $ bundle install
 
    ```bash
 $ rails generate blacklight
-   ```
+```
 
 ## Configure Solr for your application
 * While untested, you may want to look at [Websolr](http://websolr.com/), which provides Solr as a Service.
