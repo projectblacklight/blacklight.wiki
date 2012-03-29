@@ -29,5 +29,8 @@ Existing installations should do the following:
     require 'susy'
     project_type = :rails
 
-**4.** If you have made any references to `@import "blacklight/grids/susy_framework"` in your css (to get access to the grid mixins), you should change those to `@import "susy"` 
+**4.** Replace any references in your css:
+
+`@import "blacklight/grids/susy_framework"` with `@import "susy"` 
+`@import "blacklight/grids/susy"` with `@import "blacklight/grids/susy_grid"` 
 
