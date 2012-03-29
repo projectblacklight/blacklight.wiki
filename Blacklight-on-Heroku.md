@@ -50,7 +50,7 @@ gem 'sqlite3', :groups => [:development, :test]
 gem 'pg', :group => :production
     ```
 
-* Move all gems in the asset block of `Gemfile` to the main block, changing from:
+* Move all gems in the asset block of `Gemfile` to the main block [see here for more info](http://stackoverflow.com/questions/9629620), changing from:
 
     ```ruby
     # Gems used only for assets and not required
