@@ -22,8 +22,11 @@ The easiest way to get started is to install Blacklight. Follow the Installation
 ### Can I run Blacklight on Windows?
 There used to be a known dependency incompatibility that prevented Blacklight from installing on Windows (specifically, the bcrypt library). This dependency has been removed, so we currently know of no reason why it could not be installed on windows. However, most of the project’s developers work on Linux or OSX, and we don’t know of any successful windows installations. If you do one, please let us know!
 
+### Can I run Blacklight on Heroku?
+Yes! See the [[Blacklight on Heroku]] page.
+
 ### Where can I get some sample MARC files?
-Open Library has a great collection of real marc records donated from libraries around the world. If you don’t have MARC records from your own library to play around with, or if you just want a larger sample set, you can download some here: http://www.archive.org/search.php?query=mediatype%3A%22data%22%20MARC
+Open Library has a great collection of real MARC records donated from libraries around the world. If you don’t have MARC records from your own library to play around with, or if you just want a larger sample set, you can download some here: http://www.archive.org/search.php?query=mediatype%3A%22data%22%20MARC
 
 ### What’s the relationship between Blacklight and Z39.50?
 Z39.50 is a standard that “specifies a client/server-based protocol for searching and retrieving information from remote databases.” Blacklight is not a standard for data exchange, it is a front-end application designed to let a library index and search data from a variety of sources. You could conceivably use Z39.50 data sources in Blacklight, and some institutions are doing this particularly to query Integrated Library Systems for availability data.
