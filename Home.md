@@ -1,6 +1,6 @@
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/logo.png]]
 
-Blacklight is a free and open source ruby-on-rails based discovery interface (a.k.a. “next-generation catalog”) especially optimized for heterogeneous collections. You can use it as a library catalog, as a front end for a digital repository, or as a single-search interface to aggregate digital content that would otherwise be siloed.
+Blacklight is an open source Ruby on Rails gem that provides a discovery interface for any Solr (http://lucene.apache.org/solr) index. Blacklight provides a default user interface which is customizable via the standard Rails (templating)  mechanisms. Blacklight accommodates heterogeneous data, allowing different information displays for different types of objects.
 
 This wiki provides developer documentation for the latest Blacklight release. For documentation on older releases, see the end of this page.
 
