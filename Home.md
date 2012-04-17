@@ -48,7 +48,8 @@ Blacklight provides a flexible Ruby on Rails based discovery interface on top of
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 * [[User authentication|User Authentication]] Using Blacklight with an alternative user authentication provider (SSI/LDAP/etc)
 * [[Changing the pagination display|Pagination]]
-* [[Using a custom solr index|Using a custom solr uniquekey field]]
+* [[How to configure Blacklight to talk to your (pre-existing) Solr index]]
+* [[Using a custom solr index|Using a custom solr uniquekey field]] (obsolete??)
 
 ## Contributing to Blacklight
 
