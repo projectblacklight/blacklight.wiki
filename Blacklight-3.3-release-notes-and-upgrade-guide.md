@@ -24,7 +24,7 @@ Existing installations should do the following:
 
 **2.** You can remove 'config/initializers/sass.rb'
 
-**3.** You should add, if you have not already: 'config/compass.rb'
+**3.** You must add, if you have not already: 'config/compass.rb'
  
     require 'susy'
     project_type = :rails
