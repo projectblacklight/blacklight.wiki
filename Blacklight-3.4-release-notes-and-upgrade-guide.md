@@ -1,4 +1,4 @@
-= Release notes
+# Release notes
 Blacklight 3.4.0 is now available. It fixes a number of bugs and
 tests, but also adds a handful of new features.
 
@@ -22,6 +22,6 @@ Also, the GitHub compare view of this release vs. our last release is
 located at:
 https://github.com/projectblacklight/blacklight/compare/v3.3.0...v3.4.0
 
-= Upgrade notes
+# Upgrade notes
 
 No known issues updating from 3.3 to 3.4.
