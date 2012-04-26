@@ -22,11 +22,13 @@ $ git checkout -b release-{major}.{minor}
   * Move any open tickets for released version to the next version.
   * Mark the milestone as released.
 
+1. Write an upgrade guide for [[Release Notes And Upgrade Guides]].
+
 1. Prepare announcement
 
   * Include URL to GitHub closed issues for version 
   * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
-
+  * Include URL to the Github wiki [[Release Notes And Upgrade Guides]].
 1. Release the gem 
 ```bash
 $ rake release
