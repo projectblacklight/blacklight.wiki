@@ -1,4 +1,4 @@
-# Release notes
+# Blacklight 3.4 Release notes
 Blacklight 3.4.0 is now available. It fixes a number of bugs and
 tests, but also adds a handful of new features.
 
