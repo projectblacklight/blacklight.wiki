@@ -7,7 +7,10 @@ If you find that there is no other way to make your customization, please descri
 ## Configuration
 Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the [[Solr web site|http://lucene.apache.org/solr/]]. The Solr index and default behavior can be configured with the Solr configuration files [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] [[schema.xml|http://wiki.apache.org/solr/SchemaXml]]. Although the out-of-the-box Blacklight application is configured to work with library MARC-based data, the configuration is easy to extend and modify to meet other needs.
 
-* Displayed fields and labels can be customized on both the search results and document views
+Once you have your Solr fields, you can then configure your Blacklight application to display arbitrary fields in different contexts
+
+* Displayed fields and labels can be customized on both the search results and document views.
+Note that these must be STORED fields in the Solr index.
 
 ```ruby
 # solr fields to be displayed in the index (search results) view
@@ -44,6 +47,7 @@ Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterpri
 
 - Faceted search allows users to constrain searches by controlled vocabulary items
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
+Note that these must be INDEXED fields in the Solr index, and are generally a single token (e.g. a string).
 
 ```ruby
     # solr fields that will be treated as facets by the blacklight application
