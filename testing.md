@@ -69,8 +69,6 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably don't wa
 3. And some gems for using sass in the asset pipeline, inside group :assets that's already there in a rails 3.1 app, add:
 
          group :assets do
-            gem 'compass-rails', '~> 1.0.0'
-            gem 'compass-susy-plugin', '~> 0.9.0' 
             gem 'therubyracer'  # not needed if you are on Windows or OSX where a JS runtime can already be found
          end
 
