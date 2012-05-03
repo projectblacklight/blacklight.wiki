@@ -75,6 +75,7 @@ git commit, like some of us did in Rails2 Blacklight. (But you probably don't wa
        
 
 3. Run the cucumber generator:
+
         rails g cucumber:install
 
 
