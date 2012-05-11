@@ -8,7 +8,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 
 
 
-**RSolr Footnotes** is useful for debugging, to see the request/response sent to Solr via RSolr: [[Integration with Rails Footnotes]]
+[RSolr Footnotes](https://github.com/cbeer/rsolr-footnotes) is useful for debugging, to see the request/response sent to Solr via RSolr: [[Integration with Rails Footnotes]]
 
 (Not all 'stable' add-ons neccesarily need to be in Blacklight github areas; if others come to exist that the community deems stable, feel free to add them here.)
 
