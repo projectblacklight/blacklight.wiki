@@ -1,10 +1,10 @@
 ## Stable Add-ons
 
-A number of add-ons are housed in the ProjectBlacklight github area, and all Blacklight developers have commit rights on them, so they are more or less 'officially supported' (although some may not have received attention in a while if developers have been busy. Feel free to ask on the list for current status). 
+A few add-ons are are more or less 'officially supported', and all Blacklight developers have commit rights on them. (although some may not have received attention in a while if developers have been busy. Feel free to ask on the list for current status):
 
-This includes an **advanced search** plugin; a **CQL search** plugin; and a fancy GUI **date range limit** plugin.  
-
-Look around in the Blacklight github area for these: [[https://github.com/projectblacklight]]
+* [Advanced search](https://github.com/projectblacklight/blacklight_advanced_search) plugin
+* [CQL search](https://github.com/projectblacklight/blacklight_cql) plugin
+* a fancy GUI [date range limit](https://github.com/projectblacklight/blacklight_range_limit) plugin.  
 
 
 
