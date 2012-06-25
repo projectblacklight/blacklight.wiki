@@ -27,11 +27,11 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
   * Include URL to GitHub closed issues for version 
   * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
   * Include URL to the Github wiki [[Release Notes And Upgrade Guides]].
+
 1. Release the gem 
 ```bash
 $ rake release
 ```
 
 1. Announce
-  * Write a blog post with release notes at projectblacklight.org by adding a new post into [[github pages project|https://github.com/projectblacklight/projectblacklight.github.com/tree/master/_posts]]
-  * Write emails announcing the release and linking the blog post to Blacklight Development 
+  * Write emails announcing the release to Blacklight Development 
