@@ -12,7 +12,7 @@ This wiki provides developer documentation for the latest Blacklight release. Fo
 * [[Project News|http://projectblacklight.org/blog.html]]
 * [[Search|http://projectblacklight.org/search.html]]
 * [[Demo|http://demo.projectblacklight.org]]
-* [[Bootstrap Scratch]]
+* [[Bootstrap Revamp Discussion]]
 * [[Wishlist/Roadmap|Wishlist-Roadmap]]
 * [[Example installations|Examples]]
 
