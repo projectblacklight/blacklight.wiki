@@ -2,11 +2,17 @@
 
 The bookmarks (database persisted, user-based) and folders (session stored, session-based) features have been merged into a single bookmarks feature (database persisted, user-based). These bookmarks are database-persisted and assume an ActiveRecord-based user model. 
 
-A new gem, 'devise-guests', provides (session-based) guest user functionality to Devise (and, to Blacklight for applications that are using Devise). When a guest user logs in, the bookmarks associated with the guest user are transfered to the logged in user.
+The [devise-guests](http://rubygems.org/gems/devise-guests), generated into the application by default, provides (session-based) guest user functionality to Devise (and, to Blacklight for applications that are using Devise). When a guest user logs in, the bookmarks associated with the guest user are transfered to the logged in user.
+
+When upgrading to Blacklight 3.7, if you want session-based bookmark functionality, you need to add the gem to your Gemfile:
+
+```
+gem 'devise-guests'
+```
 
 ### Implementation details for those not using devise.
 
-We've added a new method ```#current_or_guest_user``` (returning ```#current_user``` by default). Applications that want to provide this functionality should implement ```#current_or_guest_user```, which should return the current user (when logged in) or a session-based guest user record.
+We've added a new method ```#current_or_guest_user```. By default, this is just the value of ```#current_user``` (provided by Devise, or whatever authentication layer you are using). Applications that want to provide session-based bookmarks should implement ```#current_or_guest_user``` in the application and return the current user (when logged in) or a session-based guest user record.
 
 When a user logs in, your application should call ```#transfer_guest_user_actions_to_current_user``` to move the bookmarks and saved searches to the logged in user.
 
@@ -70,4 +76,3 @@ The Blacklight-side config would look something like:
        :a => { :label => 'starting with A', :fq => "lc_alpha_facet:A" },
     }
 ```
-
