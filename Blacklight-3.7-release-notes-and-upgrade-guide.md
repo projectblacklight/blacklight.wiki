@@ -1,3 +1,3 @@
-# Bookmarks and Folders merged
+## Bookmarks and Folders merged
 
-# Query Facets
+## Query Facets
