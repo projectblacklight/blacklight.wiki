@@ -45,7 +45,7 @@ Blacklight provides a flexible Ruby on Rails based discovery interface on top of
 
 ## Customizing Blacklight
 
-* [[Introduction|CUSTOMIZING]] An introduction to customizing the Blacklight application through configuration, custom code, and skinning.
+* [[Configuring and Customizing Blacklight]] An introduction to customizing the Blacklight application through configuration, custom code, and skinning.
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 * [[User authentication|User Authentication]] Using Blacklight with an alternative user authentication provider (SSI/LDAP/etc)
 * [[Changing the pagination display|Pagination]]
