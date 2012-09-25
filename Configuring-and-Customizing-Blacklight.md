@@ -67,11 +67,32 @@ Blacklight also supports Solr facet queries:
     } 
 ```
 
+You can also tell Solr how to sort facets (either by count or index):
+
+```ruby
+   config.add_facet_field :my_count_sorted_field, :sort => 'count'
+   config.add_facet_field :my_index_sorted_field, :sort => 'index'
+```
+
+
 If you want Solr to add the configured facets and facet queries to the Solr query it sends, you should also add:
 
 ```ruby
     config.add_facet_fields_to_solr_request!
 ```
+
+If you have date facets in Solr, you should add a hint to the Blacklight configuration:
+
+```ruby
+   config.add_facet_field :my_date_field, :date => true
+```
+
+This will trigger special date querying logic, and also use a localized date format when displaying the facet value. If you want to use a particular localization format, you can provide that as well:
+
+```ruby
+   config.add_facet_field :my_date_field, :date => { :format => :short }
+```
+
 
 * Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridden in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
 
