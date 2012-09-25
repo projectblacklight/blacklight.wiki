@@ -1,4 +1,4 @@
-# Customizing Blacklight
+# Configuring and Customizing Blacklight
 
 There are lots of way to override specific behaviors and views in Blacklight. Blacklight is distributed as a Ruby gem with a Rails Engine framework built in. All customization of Blacklight behavior should be done within your application (partly as good practice, but also to not lose your changes with every new Blacklight release).
 
@@ -6,6 +6,8 @@ If you find that there is no other way to make your customization, please descri
 
 ## Configuration
 Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the [[Solr web site|http://lucene.apache.org/solr/]]. The Solr index and default behavior can be configured with the Solr configuration files [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] [[schema.xml|http://wiki.apache.org/solr/SchemaXml]]. Although the out-of-the-box Blacklight application is configured to work with library MARC-based data, the configuration is easy to extend and modify to meet other needs.
+
+You should be familiar with Solr, ways to index data into Solr, and how to configure request handlers.
 
 Once you have your Solr fields, you can then configure your Blacklight application to display arbitrary fields in different contexts
 
@@ -18,8 +20,7 @@ Note that these must be STORED fields in the Solr index.
     config.add_index_field 'title_display', :label => 'Title:' 
     config.add_index_field 'title_vern_display', :label => 'Title:' 
     config.add_index_field 'author_display', :label => 'Author:' 
-    config.add_index_field 'author_vern_display', :label => 'Author:' 
-   
+    config.add_index_field 'author_vern_display', :label => 'Author:'    
 ```
 
 * Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
@@ -52,14 +53,25 @@ Note that these must be INDEXED fields in the Solr index, and are generally a si
 ```ruby
     # solr fields that will be treated as facets by the blacklight application
     #   The ordering of the field names is the order of the display
-  config.add_facet_field 'format', :label => 'Format' 
+    config.add_facet_field 'format', :label => 'Format' 
     config.add_facet_field 'pub_date', :label => 'Publication Year' 
     config.add_facet_field 'subject_topic_facet', :label => 'Topic', :limit => 20 
     config.add_facet_field 'language_facet', :label => 'Language', :limit => true 
- 
-  
 ```
 
+Blacklight also supports Solr facet queries:
+
+```ruby
+    config.add_facet_field 'pub_date_query', :label => 'Publication Year', :query => {
+      :last_5_years => { :label => 'Last 5 Years', :fq => "[#{Time.now.year-5} TO *]"}
+    } 
+```
+
+If you want Solr to add the configured facets and facet queries to the Solr query it sends, you should also add:
+
+```ruby
+    config.add_facet_fields_to_solr_request!
+```
 
 * Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridden in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
 
