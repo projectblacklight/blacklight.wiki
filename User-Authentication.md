@@ -36,8 +36,14 @@ One blacklight view partial uses `#to_s` on your user model to get a user-displa
 
 Finally, you will need to make sure the following methods are available both on controllers and as helpers:
 
-* `current_user`   - Which should return a user object that include Blacklight::User
+* `current_user`   - Which should return an ActiveRecord-based user object that include Blacklight::User
 * `user_session`   - Which are included in your /config/routes.rb file:
+
+Optionally,
+* `guest_user` -  Which should return an ActiveRecord-based temporary guest user object available across the current user session.
+* `current_or_guest_user`   - Which should return the `current_user`, if available, or `guest_user`.
+
+If you are supporting guest users, if a guest user logs in, you should call `#transfer_guest_user_actions_to_current_user` to move any persisted data to the permanent user.
 
 Once these are in place, you can run the Blacklight Installation Generator:
 
@@ -50,5 +56,3 @@ Execute your migrations, and you should be good to go.
 ```bash
 $ rake db:migrate
 ```
-
-If you need to install Solr or the sample data, follow the directions from the see the [[Quickstart]].
