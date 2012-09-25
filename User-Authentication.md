@@ -41,7 +41,7 @@ Finally, you will need to make sure the following methods are available both on 
 
 Optionally,
 * `guest_user` -  Which should return an ActiveRecord-based temporary guest user object available across the current user session.
-* `current_or_guest_user`   - Which should return the `current_user`, if available, or `guest_user`.
+* `current_or_guest_user` - Which should return the `current_user`, if available, or `guest_user`. If you don't provide this method, a stub method (that just returns `current_user`) will be provided for you.
 
 If you are supporting guest users, if a guest user logs in, you should call `#transfer_guest_user_actions_to_current_user` to move any persisted data to the permanent user.
 
