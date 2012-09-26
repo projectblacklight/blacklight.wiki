@@ -17,7 +17,7 @@ edit ./my_app/Gemfile
 ```
 ```ruby.
 # Append this line to the end of the file:
-gem 'blackight'
+gem 'blacklight'
 ```
 
 ```bash
