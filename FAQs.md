@@ -31,6 +31,16 @@ Open Library has a great collection of real MARC records donated from libraries 
 ### What’s the relationship between Blacklight and Z39.50?
 Z39.50 is a standard that “specifies a client/server-based protocol for searching and retrieving information from remote databases.” Blacklight is not a standard for data exchange, it is a front-end application designed to let a library index and search data from a variety of sources. You could conceivably use Z39.50 data sources in Blacklight, and some institutions are doing this particularly to query Integrated Library Systems for availability data.
 
+### How can I customize blacklight?
+The Blacklight search is based on a filter stack architecture. The filters manipulate a hash of solr parameters, which are passed to the filter methods. There is a method called solr_search_params_logic, that holds the list of the filters to run.  If we want to create a custom filter, we do something like this:
+
+```
+self.solr_search_params_logic << :add_custom_fq_to_solr
+
+def add_custom_fq_to_solr(solr_parameters, user_parameters)
+  solr_params[:fq] << 'type:Subset'
+end
+```
 ## Questions about the project
 ###What’s the relationship between Blacklight and SolrMarc?
 Blacklight uses solr as its data index. Blacklight is agnostic as to how that Solr index gets populated. However, one excellent way to index lots of MARC records into solr quickly is to use SolrMarc. Some of the same people are active in both projects, e.g, Bob Haschart from UVA and Naomi Dushay from Stanford University. SolrMarc is not a Blacklight-specific project, it is also used by VuFind and other projects, and is a separate project that exists in its own right.
