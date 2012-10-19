@@ -68,7 +68,7 @@ Blacklight also supports Solr facet queries:
 ```
 
 You can also tell Solr how to sort facets (either by count or index):
-
+Note: setting 'index' causes Blacklight to sort by count and then by index. If your data is strings, you can use this to perform an alphabetical sort of the facets.
 ```ruby
    config.add_facet_field :my_count_sorted_field, :sort => 'count'
    config.add_facet_field :my_index_sorted_field, :sort => 'index'
