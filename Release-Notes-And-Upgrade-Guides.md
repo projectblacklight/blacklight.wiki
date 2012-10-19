@@ -7,3 +7,7 @@ This is for upgrade guides for each version.
 * [[Blacklight 3.2 Release Notes And Upgrade Guide]] (Dec 15, 2011)
 * [[Blacklight 3.1 Release Notes And Upgrade Guide]] (Sep 28, 2011)
 * [[Blacklight 3.0 Release Notes And Upgrade Guide]] (July 11, 2011)
+
+Unreleased
+
+* [[Blacklight 4.x Release Notes And Upgrade Guide]] (Oct X, 2012)
