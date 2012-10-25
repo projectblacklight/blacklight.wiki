@@ -15,6 +15,8 @@ Although the out-of-the-box Blacklight application is configured to work with li
 
 Once you have your Solr fields, you can then configure your Blacklight application to display arbitrary fields in different contexts
 
+### Choose which Fields to Display in Search Results
+
 * Displayed fields and labels can be customized on both the search results and document views.
 Note that these must be STORED fields in the Solr index.
 
@@ -26,6 +28,8 @@ Note that these must be STORED fields in the Solr index.
     config.add_index_field 'author_display', :label => 'Author:' 
     config.add_index_field 'author_vern_display', :label => 'Author:'    
 ```
+
+### Targeting Search Queries at Configurable Fields
 
 * Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
@@ -49,6 +53,8 @@ Note that these must be STORED fields in the Solr index.
       }
     end
 ```
+
+### Choosing & Configuring Facets
 
 - Faceted search allows users to constrain searches by controlled vocabulary items
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
@@ -97,6 +103,7 @@ This will trigger special date querying logic, and also use a localized date for
    config.add_facet_field :my_date_field, :date => { :format => :short }
 ```
 
+### Map from User Queries to Solr Parameters
 
 * Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridden in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
 
