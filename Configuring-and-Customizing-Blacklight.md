@@ -181,7 +181,7 @@ See the [[Extending or Modifying Blacklight Search Behavior]] for tips and appro
 
 ## Overriding Other Controllers
 
-1. Find the controller you're interested in in blacklight's app/controllers/  . 
+1. Find the controller you're interested in blacklight's app/controllers/  . 
 2. Create a file with the same name in your local app/controllers. 
 3. This file requires the original class, and then re-opens it to add more methods.
  
