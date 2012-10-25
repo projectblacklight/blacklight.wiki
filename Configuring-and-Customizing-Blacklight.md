@@ -21,7 +21,8 @@ Once you have your Solr fields, you can then configure your Blacklight applicati
 Note that these must be STORED fields in the Solr index.
 
 ```ruby
-# solr fields to be displayed in the index (search results) view
+    # [from app/controllers/catalog_controller.rb]
+    # solr fields to be displayed in the index (search results) view
     #   The ordering of the field names is the order of the display 
     config.add_index_field 'title_display', :label => 'Title:' 
     config.add_index_field 'title_vern_display', :label => 'Title:' 
@@ -35,6 +36,7 @@ Note that these must be STORED fields in the Solr index.
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
 
 ```ruby
+    # [from app/controllers/catalog_controller.rb]
     # Now we see how to over-ride Solr request handler defaults, in this
     # case for a BL "search field", which is really a dismax aggregate
     # of Solr search fields. 
@@ -61,6 +63,7 @@ Note that these must be STORED fields in the Solr index.
 Note that these must be INDEXED fields in the Solr index, and are generally a single token (e.g. a string).
 
 ```ruby
+    # [from app/controllers/catalog_controller.rb]
     # solr fields that will be treated as facets by the blacklight application
     #   The ordering of the field names is the order of the display
     config.add_facet_field 'format', :label => 'Format' 
@@ -108,6 +111,7 @@ This will trigger special date querying logic, and also use a localized date for
 * Blacklight provides flexible mapping from user queries to solr parameters, which are easily overridden in local applications (see [[Extending or Modifying Blacklight Search Behavior]]).
 
 ```ruby
+    # [from app/controllers/catalog_controller.rb]
     # Each symbol identifies a _method_ that must be in
     # this class, taking two parameters (solr_parameters, user_parameters)
     # Can be changed in local apps or by plugins, eg:
@@ -148,6 +152,7 @@ The built-in Blacklight controllers all by default use a Rails view layout calle
 To change what layout the Blacklight controllers use, simply implement a method #layout_name in your local application_controller.rb that returns the name of the layout you'd like them to use. 
 
 ```ruby
+# [from app/controllers/application_controller.rb]
 class ApplicationController < ActionController::Base
   ...
     def layout_name
