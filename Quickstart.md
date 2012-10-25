@@ -113,4 +113,4 @@ Visit the catalog at [[http://localhost:3000/catalog]]. You should see the Black
 $ rake solr:marc:index MARC_FILE=(path to file)
 ```
 
-See [[CUSTOMIZING]] for information about how to customize the Blacklight user interface, search experience, and more.
+See [[Configuring and Customizing Blacklight]] for information about how to customize the Blacklight user interface, search experience, and more.
