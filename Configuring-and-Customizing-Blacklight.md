@@ -5,9 +5,13 @@ There are lots of ways to override specific behaviors and views in Blacklight. B
 If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed. If you are interested in contributing code to Blacklight, see the [[Contributing to Blacklight]] page.
 
 ## Configuration
-Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the [[Solr web site|http://lucene.apache.org/solr/]]. The Solr index and default behavior can be configured with the Solr configuration files [[solrconfig.xml|http://wiki.apache.org/solr/SolrConfigXml]] [[schema.xml|http://wiki.apache.org/solr/SchemaXml]]. Although the out-of-the-box Blacklight application is configured to work with library MARC-based data, the configuration is easy to extend and modify to meet other needs.
 
-You should be familiar with Solr, ways to index data into Solr, and how to configure request handlers.
+
+Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the [[Solr web site|http://lucene.apache.org/solr/]]. In order to fully understand this section, you should be familiar with Solr, ways to index data into Solr, how to configure request handlers, and how to change a Solr schema.  Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
+
+Although the out-of-the-box Blacklight application is configured to work with library MARC-based data, the configuration is easy to extend and modify to meet other needs.  **All of these configurations for facet fields, index fields, solr search params logic, etc. go in your CatalogController**.  By default, this will be located at *app/controllers/catalog_controller.rb*  
+
+**Note:** While it is sufficient to have just one CatalogController, You can actually create multiple variations of the catalog controller (ie. MusicCatalog, DvdCatalog), each with its own configuration settings and URL routing.
 
 Once you have your Solr fields, you can then configure your Blacklight application to display arbitrary fields in different contexts
 
