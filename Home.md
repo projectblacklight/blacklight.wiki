@@ -28,12 +28,11 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Release Notes And Upgrade Guides]]
 
 ## Support
->
 Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
->
+
 In order to reduce spam, the first time you post your email will be held in a moderation queue, but as soon as your first message is approved your posts won’t be held for moderation any longer. 
->
-Some Blacklight developers hang out on our IRC channel, usually during North American office hours. On `chat.freenode.net`, channel `#blacklight`. Stop in and say hi, we're happy to help with questions when we have time. [[http://freenode.net/faq.shtml]].
+
+Some Blacklight developers aso hang out on our IRC channel, usually during North American office hours. On `chat.freenode.net`, channel `#blacklight`. Stop in and say hi, we're happy to help with questions when we have time. [[http://freenode.net/faq.shtml]].
 
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
