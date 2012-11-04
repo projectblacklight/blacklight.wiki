@@ -36,6 +36,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 * [[Common Blacklight Patterns]]
 * [[Indexing your data into Solr]]
+* [[Blacklight on Heroku]]
 
 
 ## Support
