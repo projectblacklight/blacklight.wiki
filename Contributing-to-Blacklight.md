@@ -19,7 +19,7 @@ Let us know you're interested in working on a feature by filing a ticket in our 
 * Commit and push until you are happy with your contribution
 * Make sure to add tests for it. This is important so we don't break it in a future version unintentionally.
 * After making your changes, be sure to run the [[Blacklight rspec and cucumber tests|Testing]] to make sure everything works. 
-* Submit your change as a [[Pull Request|http://help.github.com/pull-requests/]] and update your JIRA ticket to let us know it is ready for review.
+* Submit your change as a [[Pull Request|http://help.github.com/pull-requests/]].
 
 ## Support
 If you are interested in working on the Blacklight plugin, but want guidance or support, please send an email to our [[Blacklight-development mailing list|http://groups.google.com/group/blacklight-development]] and we'll be glad to help.
