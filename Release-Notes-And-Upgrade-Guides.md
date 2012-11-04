@@ -10,4 +10,4 @@ This is for upgrade guides for each version.
 
 Unreleased
 
-* [[Blacklight 4.x Release Notes And Upgrade Guide]] (Oct X, 2012)
+* [[Blacklight 4.x Release Notes And Upgrade Guide]] (Nov X, 2012)
