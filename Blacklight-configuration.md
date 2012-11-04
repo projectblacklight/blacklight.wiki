@@ -265,3 +265,18 @@ end
 ```
 
 This will instruct Blacklight to use your ```uuid_s``` field any time it needs an identifier for the document, e.g. when constructing document URLs. 
+
+lso in SolrDocument is a set of "field semantics", which may be used in some basic metadata mapping:
+
+```ruby
+class SolrDocument
+  ...
+
+ field_semantics.merge!(    
+                         :title => "title_display",
+                         :author => "author_display",
+                         :language => "language_facet",
+                         :format => "format"
+                         )
+end
+```
