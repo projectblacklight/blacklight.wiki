@@ -1,10 +1,11 @@
 Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small application that runs inside an existing Ruby on Rails project.  For notes on upgrading Blacklight, check out our [[Release Notes And Upgrade Guides]] index.
 
 ## Pre-requisites
- * ruby v 1.8.7 or higher
- * java 1.5 or higher (in order to run solr under a java servlet container)
- * [[RVM|https://rvm.beginrescueend.com/rvm/install/]] (recommended)
+ * Ruby 1.9 or higher (consider using [[RVM|https://rvm.beginrescueend.com/rvm/install/]] or [[RBEnv|http://rbenv.org/]] to manage your Ruby version). 
+ * Java 1.5 or higher (in order to run solr under a java servlet container)
  * **For Windows users**: You may want to use [RailsInstaller](http://railsinstaller.org/) to get a Ruby on Rails environment.
+
+> NOTE: We run our continuous integration tests against Ruby 1.9.3, Ruby 1.8.7, JRuby and REE using the latest release of Rails, although we highly recommend using Ruby 1.9 and Rails 3.2.
 
 In addition, you should have the Bundler and Rails ruby gems installed:
 
