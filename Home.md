@@ -34,6 +34,8 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
+* [[Common Blacklight Patterns]]
+* [[Indexing your data into Solr]]
 
 
 ## Support
