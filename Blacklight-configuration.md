@@ -65,7 +65,20 @@ http://localhost:8983/solr/select?qt=search&rows=10
 
 While the default_solr_params are useful for rapid development, they are often moved into the Solr request handler for production deployments.
 
-A counter-part to default_solr_params is default_document_solr_params, which is sent when requesting only a single document from solr.
+A counter-part to default_solr_params is default_document_solr_params, which is sent when requesting only a single document from solr. In the Blacklight example solrconfig.xml, there is a `document` requestHandler to retrieve a single document at a time. We encourage you to adopt pattern as well, but with an existing Solr installation adding a single document requestHandler may not be an option. Instead, you can modify the `default_document_solr_params` to configure the appropriate defaults:
+
+```ruby
+    # See SolrHelper#solr_doc_params
+    config.default_document_solr_params = {
+      :qt => 'document',
+      ## These are hard-coded in the blacklight 'document' requestHandler
+      # :fl => '*',
+      # :rows => 1
+      # :q => '{!raw f=id v=$id}' 
+    }
+```
+
+Blacklight will add a query parameter called `id` containing the unique key for your document. It can be referenced as a Solr local parameter (as above) in your queries.
 
 
 ### results views (index and show)
