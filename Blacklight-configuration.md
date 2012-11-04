@@ -1,0 +1,172 @@
+# Configuring Blacklight to work with your Solr index
+
+> In order to fully understand this section, you should be familiar with Solr, ways to index data into Solr, how to configure request handlers, and how to change a Solr schema.  Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
+
+The Blacklight example configuration is a (simplified) way to work with library data (in the MARC format), it is (hopefully) easy to reconfigure to work with your Solr index. In this section, we will describe most of the Blacklight configuration settings that determine how the Blacklight interface works with your data. Later sections demonstrate how to modify the Blacklight user experience and templates, etc.
+
+> Note: In most of this section, we will show how to configure Blacklight to request data from Solr. While this works, and makes it easy to rapidly develop an application, we recommend eventually configuring your Apache Solr request handlers to do this instead.
+
+
+## Connecting to Solr: config/solr.xml
+
+Your Blacklight-based application will interact with your Solr index. Although Blacklight does distribute a sample jetty-based Solr instance, you will likely want to connect Blacklight to your own Solr index. The Solr index to use is specified in a configuration file, ```config/solr.yml```. If you open this file in a recently generated Blacklight application, you’ll see a default solr configured to use a single-core Solr running under jetty:
+
+```yaml
+development:
+  url: http://127.0.0.1:8983/solr
+
+test:
+  url: http://127.0.0.1:8888/solr
+```
+
+When you run your Rails application in the ```development``` environment, it will try to connect to Solr at ```http://127.0.0.1:8983/solr```, and, likewise, in ```test```, it will try to connect to Solr at ```http://127.0.0.1:8888/solr```. 
+
+This URL should point to the base path of your Solr application, and includes e.g. Solr core names (see below), but not request handler paths, etc.
+
+Blacklight uses the RSolr gem to talk to Solr. The parameters are passed to [RSolr.connect](http://rubydoc.info/gems/rsolr/1.0.6/RSolr.connect).
+
+### Using Blacklight with a Multicore Solr
+
+Here's an example of using a Multi-core Solr install with Blacklight:
+
+```yaml
+development:
+  url: http://127.0.0.1:8983/solr/development-core
+test:
+  url: http://127.0.0.1:8983/solr/test-core
+```
+
+> TODO: Wouldn't it be nice if Blacklight provided a Rake task to check if Solr was up and working?
+
+## Blacklight Configuration
+
+Now that you've connected to Solr, you probably want to configure Blacklight to display your Solr fields in the search results and facets, and also use your fields for search fields, sort options. This configuration goes in your CatalogController.  By convention, this is in your Rails application, and is located at [```app/controllers/catalog_controller.rb```](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb).
+
+> NOTE: While most applications use only a single controller for search, it is possible to have multiple controllers with different configurations. This documentation will only discuss the simple case.
+
+### default_solr_params
+
+> TODO
+
+### results views (index and show)
+Displayed fields and labels can be customized on both the search results and document views.
+Note that these must be STORED fields in the Solr index.
+
+```ruby
+    # [from app/controllers/catalog_controller.rb]
+    # solr fields to be displayed in the index (search results) view
+    #   The ordering of the field names is the order of the display 
+    config.add_index_field 'title_display', :label => 'Title:' 
+    config.add_index_field 'title_vern_display', :label => 'Title:' 
+    config.add_index_field 'author_display', :label => 'Author:' 
+    config.add_index_field 'author_vern_display', :label => 'Author:'    
+```
+
+> TODO show
+
+### facet fields
+
+Faceted search allows users to constrain searches by controlled vocabulary items
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
+Note that these must be INDEXED fields in the Solr index, and are generally a single token (e.g. a string).
+
+```ruby
+    # [from app/controllers/catalog_controller.rb]
+    # solr fields that will be treated as facets by the blacklight application
+    #   The ordering of the field names is the order of the display
+    config.add_facet_field 'format', :label => 'Format' 
+    config.add_facet_field 'pub_date', :label => 'Publication Year' 
+    config.add_facet_field 'subject_topic_facet', :label => 'Topic', :limit => 20 
+    config.add_facet_field 'language_facet', :label => 'Language', :limit => true 
+```
+
+Blacklight also supports Solr facet queries:
+
+```ruby
+    config.add_facet_field 'pub_date_query', :label => 'Publication Year', :query => {
+      :last_5_years => { :label => 'Last 5 Years', :fq => "[#{Time.now.year-5} TO *]"}
+    } 
+```
+
+You can also tell Solr how to sort facets (either by count or index):
+Note: setting 'index' causes Blacklight to sort by count and then by index. If your data is strings, you can use this to perform an alphabetical sort of the facets.
+```ruby
+   config.add_facet_field :my_count_sorted_field, :sort => 'count'
+   config.add_facet_field :my_index_sorted_field, :sort => 'index'
+```
+
+
+If you want Solr to add the configured facets and facet queries to the Solr query it sends, you should also add:
+
+```ruby
+    config.add_facet_fields_to_solr_request!
+```
+
+If you have date facets in Solr, you should add a hint to the Blacklight configuration:
+
+```ruby
+   config.add_facet_field :my_date_field, :date => true
+```
+
+This will trigger special date querying logic, and also use a localized date format when displaying the facet value. If you want to use a particular localization format, you can provide that as well:
+
+```ruby
+   config.add_facet_field :my_date_field, :date => { :format => :short }
+```
+
+### search fields
+
+Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
+
+```ruby
+    # [from app/controllers/catalog_controller.rb]
+    # Now we see how to over-ride Solr request handler defaults, in this
+    # case for a BL "search field", which is really a dismax aggregate
+    # of Solr search fields. 
+    
+    config.add_search_field('title') do |field|
+      # solr_parameters hash are sent to Solr as ordinary url query params. 
+      field.solr_parameters = { :'spellcheck.dictionary' => 'title' }
+
+      # :solr_local_parameters will be sent using Solr LocalParams
+      # syntax, as eg {! qf=$title_qf }. This is neccesary to use
+      # Solr parameter de-referencing like $title_qf.
+      # See: http://wiki.apache.org/solr/LocalParams
+      field.solr_local_parameters = { 
+        :qf => '$title_qf',
+        :pf => '$title_pf'
+      }
+    end
+```
+
+### sort fields
+
+> TODO
+
+## Solr Document
+
+
+By default, Blacklight assumes the unique key field in your solr index is called `id`. You can change this by editing `app/models/solr_document.rb`:
+
+```ruby
+class SolrDocument
+  include Blacklight::Solr::Document
+
+  # self.unique_key = 'id'
+  ...
+end
+```
+
+If, for instance, your unique key field was 'uuid_s', this would read:
+
+```ruby
+class SolrDocument
+  include Blacklight::Solr::Document
+
+  self.unique_key = 'uuid_s'
+  ...
+end
+```
+
+This will instruct Blacklight to use your ```uuid_s``` field any time it needs an identifier for the document, e.g. when constructing document URLs. 
