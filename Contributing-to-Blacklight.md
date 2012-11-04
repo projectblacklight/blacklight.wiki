@@ -9,8 +9,8 @@ If you follow this short guide, it will make it much easier for the community to
 
 We also encourage a lot of peripheral functionality -- especially for features that may not be used by most implementations, as the Blacklight install base has a wide range of users -- to consider developing stand-alone, optional [[Blacklight add-ons]].
 
-## Adding a JIRA ticket
-Let us know you're interested in working on a feature by filing a ticket in our [[JIRA tracker|http://jira.projectblacklight.org/]].  
+## Adding a ticket
+Let us know you're interested in working on a feature by filing a ticket in our [[issue tracker|https://github.com/projectblacklight/blacklight/issues]].  
 
 ## Making Your Changes
 
