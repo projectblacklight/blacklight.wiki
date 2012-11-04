@@ -42,15 +42,55 @@ test:
 
 Now that you've connected to Solr, you probably want to configure Blacklight to display your Solr fields in the search results and facets, and also use your fields for search fields, sort options. This configuration goes in your CatalogController.  By convention, this is in your Rails application, and is located at [```app/controllers/catalog_controller.rb```](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb).
 
+The CatalogController includes functionality and templates for searching and displaying documents. The CatalogController needs to be configured so it knows about your Solr fields.
+
 > NOTE: While most applications use only a single controller for search, it is possible to have multiple controllers with different configurations. This documentation will only discuss the simple case.
 
 ### default_solr_params
 
-> TODO
+The default_solr_params are parameters that will be sent to the Solr API on all search-like requests:
+
+```ruby
+    config.default_solr_params = { 
+      :qt => 'search',
+      :rows => 10 
+    }
+```
+
+This configuration would send the following for any request to solr:
+
+```
+http://localhost:8983/solr/select?qt=search&rows=10
+```
+
+While the default_solr_params are useful for rapid development, they are often moved into the Solr request handler for production deployments.
+
+A counter-part to default_solr_params is default_document_solr_params, which is sent when requesting only a single document from solr.
+
 
 ### results views (index and show)
-Displayed fields and labels can be customized on both the search results and document views.
-Note that these must be STORED fields in the Solr index.
+
+
+You can configure the fields and labels that are display for search results on the search and document views.
+
+> Note: these must be STORED fields in the Solr index, and must be returned in the solr response or they will not be displayed.
+
+There's a set of configuration parameters for the title and Blacklight template handling (discussed elsewhere):
+
+```ruby
+    # solr field configuration for search results/index views
+    config.index.show_link = 'title_display'
+    config.index.record_display_type = 'format'
+
+    # solr field configuration for document/show views
+    config.show.html_title = 'title_display'
+    config.show.heading = 'title_display'
+    config.show.display_type = 'format'
+```
+
+This configuration will use the ```title_display``` Solr field as the link text for each document.
+
+There's a separate section for the additional fields to display:
 
 ```ruby
     # [from app/controllers/catalog_controller.rb]
@@ -60,9 +100,56 @@ Note that these must be STORED fields in the Solr index.
     config.add_index_field 'title_vern_display', :label => 'Title:' 
     config.add_index_field 'author_display', :label => 'Author:' 
     config.add_index_field 'author_vern_display', :label => 'Author:'    
+
+    # ...
+    # And likewise for the show (single-document) view:
+
+    config.add_show_field 'title_display', :label => 'Title:' 
+    config.add_show_field 'title_vern_display', :label => 'Title:' 
+    config.add_show_field 'subtitle_display', :label => 'Subtitle:'
 ```
 
-> TODO show
+#### Using a helper method to render the value
+
+You can use view helpers to render the Solr values, e.g.:
+
+```ruby
+    config.add_index_field 'title_vern_display', :label => 'Title:', :helper_method => :my_helper_method
+```
+
+When Blacklight goes to display the 'title_vern_display' field, it will call ```my_helper_method``` to get the value to display. You can implement any logic you want to manipulate the solr document to return the value to display.
+
+```
+module ApplicationHelper
+  def my_helper_method args
+    args[:document][args[:field]].upcase
+  end
+end
+```
+
+Your helper method receives hash with (at least) two parameters:
+
+ - :document => the SolrDocument object
+ - :field => the solr field to display
+
+
+#### Solr hit highlighting 
+
+You can trigger automatic Solr hit highlighting of results:
+
+```ruby
+    config.add_index_field 'title_vern_display', :label => 'Title:', :highlight => true
+```
+
+This will cause Blacklight to look at the Solr highlight component response for the value of this field. This assumes you've configured the highlighting component elsewhere. The [Solr Highlighting Parameters](http://wiki.apache.org/solr/HighlightingParameters) documentation discusses the Solr parameters available to you. You could add these to your default_solr_params, request handler configuration, or elsewhere.
+
+You can have Blacklight send the most basic highlighting parameters for you, if you set:
+
+```ruby
+  config.add_field_configuration_to_solr_request!
+```
+
+This will enable the highlighting component and send 'hl.fl' parameters for the fields you wanted highlighted, but you will likely want to tweak this behavior further.
 
 ### facet fields
 
