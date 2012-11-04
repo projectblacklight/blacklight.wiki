@@ -27,6 +27,15 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Example installations|Examples]]
 * [[Release Notes And Upgrade Guides]]
 
+
+## Developing your application
+* [[Blacklight Configuration]]: Search results, facets, query fields
+* [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
+* [[User Authentication]]: Connecting Blacklight with an existing Authentication system
+* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
+* [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
+
+
 ## Support
 Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
 
@@ -37,13 +46,6 @@ Some Blacklight developers aso hang out on our IRC channel, usually during North
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
 * [[Jenkins Continuous Integration|http://hudson.projectblacklight.org]]
-
-## Customizing Blacklight
-* [[Blacklight Configuration]]: Search results, facets, query fields
-* [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
-* [[User Authentication]]: Connecting Blacklight with an existing Authentication system
-* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
-* [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 
 ## Contributing to Blacklight
 
