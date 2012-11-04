@@ -38,6 +38,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Indexing your data into Solr]]
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
 * [[Blacklight on Heroku]]
+* [[Pagination]]: Advise on how to customize pagination with Kaminari
 
 
 ## Support
