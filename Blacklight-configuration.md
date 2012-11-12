@@ -1,6 +1,6 @@
 # Configuring Blacklight to work with your Solr index
 
-> In order to fully understand this section, you should be familiar with Solr, ways to index data into Solr, how to configure request handlers, and how to change a Solr schema.  Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
+In order to fully understand this section, you should be familiar with Solr, ways to index data into Solr, how to configure request handlers, and how to change a Solr schema.  Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
 
 The Blacklight example configuration is a (simplified) way to work with library data (in the MARC format), it is (hopefully) easy to reconfigure to work with your Solr index. In this section, we will describe most of the Blacklight configuration settings that determine how the Blacklight interface works with your data. Later sections demonstrate how to modify the Blacklight user experience and templates, etc.
 
@@ -180,6 +180,7 @@ Note that these must be INDEXED fields in the Solr index, and are generally a si
     config.add_facet_field 'language_facet', :label => 'Language', :limit => true 
 ```
 
+### Facet Queries
 Blacklight also supports Solr facet queries:
 
 ```ruby
@@ -187,6 +188,10 @@ Blacklight also supports Solr facet queries:
       :last_5_years => { :label => 'Last 5 Years', :fq => "[#{Time.now.year-5} TO *]"}
     } 
 ```
+
+The first argument (which maps to the facet field for plain facets) is used in the Blacklight URL when the facet is selected.
+
+The :query hash maps the a key to use in Blacklight URLs to a facet :label (used in the facet display) and an :fq to send to Solr as the `facet.query` and (if selected) the Solr `fq` parameter.
 
 You can also tell Solr how to sort facets (either by count or index):
 Note: setting 'index' causes Blacklight to sort by count and then by index. If your data is strings, you can use this to perform an alphabetical sort of the facets.
@@ -201,6 +206,8 @@ If you want Solr to add the configured facets and facet queries to the Solr quer
 ```ruby
     config.add_facet_fields_to_solr_request!
 ```
+
+### Date-based facets
 
 If you have date facets in Solr, you should add a hint to the Blacklight configuration:
 
@@ -243,7 +250,6 @@ Search queries can be targeted at configurable fields (or sets of fields) to ret
 ### sort fields
 
 ```ruby
-
     config.add_sort_field 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
     config.add_sort_field 'pub_date_sort desc, title_sort asc', :label => 'year'
     config.add_sort_field 'author_sort asc, title_sort asc', :label => 'author'
