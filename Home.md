@@ -31,6 +31,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 ## Developing your application
 * [[Blacklight Configuration]]: Search results, facets, query fields
 * [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
+* [[Theming]]: Overriding the Blacklight CSS
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
