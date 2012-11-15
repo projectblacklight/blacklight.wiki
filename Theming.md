@@ -36,4 +36,9 @@ To add the cerulean bootswatch:
 @import 'blacklight/blacklight'
 ```
 
+![Blacklight with the Cerulean theme applied](http://projectblacklight.org/images/blacklight-cerulean.png)
+
 The [[bootswatch-rails|https://github.com/maxim/bootswatch-rails]] documentation provides similar directions, a list of available out-of-the-box themes, and more.
+
+> As of this writing, not all bootswatch-rails themes seem to be bootstrap 2.1.x compatible, or do weird things to the Blacklight navbar, etc. Your milage may vary.
+
