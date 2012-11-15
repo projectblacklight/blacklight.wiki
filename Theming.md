@@ -6,7 +6,7 @@ The Blacklight 4.x styling is [[Twitter Bootstrap|http://twitter.github.com/boot
 
 There are many sources for Bootstrap themes. We'll look at bootswatches because they are fairly painless to integrate into a Rails application.
 
-First, add the [[bootswatch-rails gem|https://github.com/maxim/bootswatch-rails]]  to your Gemfile:
+First, add the [[bootswatch-rails gem|https://github.com/maxim/bootswatch-rails]]  to your Gemfile (and run ```bundle install```):
 
 ```ruby
 gem 'bootswatch-rails'
