@@ -1,0 +1,72 @@
+# Blacklight 3.6 Release Notes And Upgrade Guide
+
+## Release Notes
+
+- Remove dependency on RSolr::Ext. In this first stage, some RSolr::Ext code is now maintained in Blacklight, e.g.:
+     - RSolr::Ext::Response::Facets => Blacklight::SolrResponse::Facets
+     - RSolr::Ext::Doc => Blacklight::Solr::Document
+     - etc
+
+- Bootstrap-based view templates and default stylesheet; removed compass/susy 
+- Drop support for Ruby 1.8; add support for Ruby 2.0 
+
+And the usual bug-fixes (some of which are backported into 3.8.x):
+
+- fix #64, show MoreLikeThis titles on record show page if available
+- fix #422; show prev/next options even when not linked
+- fix #450; support Solr 4.x and use it by default.
+- fix #484, use top-level constant BLACKLIGHT_VERBOSE_LOGGING (uninitialized by default) to log the full solr response with each solr query
+- fix #495 Remove blacklight_config.rb template
+- fix #496, removing hard-coded 'id' field reference in BookmarksController
+- remove unicode as an explicit Blacklight dependency, but use it if it is available
+
+## Upgrade Guide
+
+When approaching the Blacklight 3.x => 4.0 upgrade, we'd strongly recommend adopting the bootstrap templates, update local overrides to use bootstrap, and do your own bootstrap stylesheet customization. To upgrade your application to Blacklight 4.x:
+
+- Update your application's gem dependency to use Blacklight 4.0:
+
+```ruby
+gem 'blacklight', "~>4.0"
+```
+
+- Add the unicode gem to your application's Gemfile (if you want to use it to normalize character encoding for refworks integration):
+
+```ruby
+gem 'unicode'
+```
+
+- Remove compass/susy references; replace with bootstrap-sass:
+
+```ruby
+# REMOVE:
+gem 'compass-rails', '~> 1.0.0', :group => :assets
+gem 'compass-susy-plugin', '~> 0.9.0', :group => :assets
+
+# ADD:
+gem 'bootstrap-sass'
+```
+
+- Add the following into your stylesheets directory (possibly as ```app/assets/stylesheets/blacklight.css.scss```):
+
+```scss
+@import 'bootstrap';
+@import 'bootstrap-responsive';
+
+@import 'blacklight/blacklight';
+```
+
+You no longer need the ```blacklight_themes directory``` and can remove ```require 'blacklight_themes/standard'``` (and the jquery UI css) from your application.css
+
+
+
+
+That said, it should be possible to do a fairly straightforward in-place upgrade if you so choose. Most of the Blacklight 4.x work was limited to views, javascript and stylesheets. If you need those, you should grab them from Blacklight 3.x and put them into your application directly.
+
+Here are some minor differences elsewhere:
+
+ - Updated i18n strings (grab a copy of the Blacklight 3.x ```en.yml``` file and pluck relevant keys into your application
+
+ - helper ```#render_document_heading``` returns an h4 instead of an h1.
+ - helper ```#document_show_fields``` returns a hash instead of a list of keys
+
