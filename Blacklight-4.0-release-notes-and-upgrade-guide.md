@@ -22,7 +22,11 @@ And the usual bug-fixes (some of which are backported into 3.8.x):
 
 ## Upgrade Guide
 
-When approaching the Blacklight 3.x => 4.0 upgrade, we'd strongly recommend adopting the bootstrap templates, update local overrides to use bootstrap, and do your own bootstrap stylesheet customization. To upgrade your application to Blacklight 4.x:
+When approaching the Blacklight 3.x => 4.0 upgrade, we'd strongly recommend adopting the bootstrap templates, update local overrides to use bootstrap, and do your own bootstrap stylesheet customization. 
+
+That said, it should be possible to do a fairly straightforward in-place upgrade if you so choose. Most of the Blacklight 4.x work was limited to views, javascript and stylesheets. If you want to keep the old Blacklight theme, you should be able to grab them from Blacklight and drop them into your application directly. We wouldn't recommend it though.
+
+To upgrade your application to Blacklight 4.x:
 
 - Update your application's gem dependency to use Blacklight 4.0:
 
@@ -66,11 +70,10 @@ In ```app/assets/javascripts/application.js```, you can also remove
 //= require jquery-ui
 ```
 
-That said, it should be possible to do a fairly straightforward in-place upgrade if you so choose. Most of the Blacklight 4.x work was limited to views, javascript and stylesheets. If you need those, you should grab them from Blacklight 3.x and put them into your application directly.
+- If you have local overrides of stylesheets, javascript or view templates, you should update them appropriately. Be warned that some of the bootstrapped Blacklight HTML element classes and IDs may have shifted slightly, and the previous susy-grid and YUI class names have been removed.
 
 Here are some minor differences elsewhere:
 
- - Updated i18n strings (grab a copy of the Blacklight 3.x ```en.yml``` file and pluck relevant keys into your application
-
- - helper ```#render_document_heading``` returns an h4 instead of an h1.
- - helper ```#document_show_fields``` returns a hash instead of a list of keys
+ - Some i18n strings have been updated to read better in the new UI
+ - the helper ```#render_document_heading``` returns an h4 instead of an h1.
+ - the helper ```#document_show_fields``` returns a hash instead of a list of keys
