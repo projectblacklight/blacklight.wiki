@@ -122,6 +122,8 @@ There's a separate section for the additional fields to display:
     config.add_show_field 'subtitle_display', :label => 'Subtitle:'
 ```
 
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/index_fields.png|frame|alt=Index Fields]]
+
 #### Using a helper method to render the value
 
 You can use view helpers to render the Solr values, e.g.:
@@ -182,6 +184,8 @@ Note that these must be INDEXED fields in the Solr index, and are generally a si
 
 ### Facet Queries
 Blacklight also supports Solr facet queries:
+
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/query_facets.png|frame|alt=Query facets in action]]
 
 ```ruby
     config.add_facet_field 'pub_date_query', :label => 'Publication Year', :query => {
@@ -255,6 +259,8 @@ Search queries can be targeted at configurable fields (or sets of fields) to ret
     config.add_sort_field 'author_sort asc, title_sort asc', :label => 'author'
     config.add_sort_field 'title_sort asc, pub_date_sort desc', :label => 'title'
 ```
+
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/sort_fields.png|frame|alt=Sort fields in action]]
 
 > TODO
 
