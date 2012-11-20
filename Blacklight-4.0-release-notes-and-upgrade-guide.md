@@ -47,6 +47,8 @@ gem 'compass-susy-plugin', '~> 0.9.0', :group => :assets
 gem 'bootstrap-sass'
 ```
 
+- (Remember to ```bundle install```)
+
 - Add the following into your stylesheets directory (possibly as ```app/assets/stylesheets/blacklight.css.scss```):
 
 ```scss
@@ -58,8 +60,11 @@ gem 'bootstrap-sass'
 
 You no longer need the ```blacklight_themes directory``` and can remove ```require 'blacklight_themes/standard'``` (and the jquery UI css) from your application.css
 
+In ```app/assets/javascripts/application.js```, you can also remove
 
-
+```javascript
+//= require jquery-ui
+```
 
 That said, it should be possible to do a fairly straightforward in-place upgrade if you so choose. Most of the Blacklight 4.x work was limited to views, javascript and stylesheets. If you need those, you should grab them from Blacklight 3.x and put them into your application directly.
 
@@ -69,4 +74,3 @@ Here are some minor differences elsewhere:
 
  - helper ```#render_document_heading``` returns an h4 instead of an h1.
  - helper ```#document_show_fields``` returns a hash instead of a list of keys
-
