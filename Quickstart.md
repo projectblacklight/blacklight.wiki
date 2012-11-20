@@ -107,7 +107,11 @@ configuration must match your Solr configuration. In addition, Blacklight has mi
     $ rails server
     ```
 
-Visit the catalog at [[http://localhost:3000/catalog]]. You should see the Blacklight interface with 30 MARC records for testing. Additional MARC records are available from the [[blacklight-data|https://github.com/projectblacklight/blacklight-data]] repository. These can be ingested into Solr using SolrMarc, 
+Visit the catalog at [[http://localhost:3000/catalog]]. 
+
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/home.png|frame|alt=Blacklight home page]]
+
+You should see the Blacklight interface with 30 MARC records for testing. Additional MARC records are available from the [[blacklight-data|https://github.com/projectblacklight/blacklight-data]] repository. These can be ingested into Solr using SolrMarc, 
 
 ```bash
 $ rake solr:marc:index MARC_FILE=(path to file)
