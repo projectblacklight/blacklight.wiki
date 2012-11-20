@@ -27,7 +27,6 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Example installations|Examples]]
 * [[Release Notes And Upgrade Guides]]
 
-
 ## Developing your application
 * [[Blacklight Configuration]]: Search results, facets, query fields
 * [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
@@ -40,6 +39,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
 * [[Blacklight on Heroku]]
 * [[Pagination]]: Advise on how to customize pagination with Kaminari
+* [[Blacklight Plugins/Addons|Blacklight-Add-ons]]
 
 
 ## Support
