@@ -26,10 +26,11 @@ As of 11/26:
 
 ### Compatible
 
-### Incompatible
-
 * blacklight_advanced_search
 * blacklight_cql
+
+### Incompatible
+
 * blacklight_browse_nearby
 * blacklight_range_limit
 
