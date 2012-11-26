@@ -20,6 +20,20 @@ And the usual bug-fixes (some of which are backported into 3.8.x):
 - fix #496, removing hard-coded 'id' field reference in BookmarksController
 - remove unicode as an explicit Blacklight dependency, but use it if it is available
 
+## Plugins Compatibility
+
+As of 11/26:
+
+### Compatible
+
+### Incompatible
+blacklight_advanced_search
+blacklight_cql
+blacklight_browse_nearby
+blacklight_range_limit
+
+
+
 ## Upgrade Guide
 
 When approaching the Blacklight 3.x => 4.0 upgrade, we'd strongly recommend adopting the bootstrap templates, update local overrides to use bootstrap, and do your own bootstrap stylesheet customization. 
