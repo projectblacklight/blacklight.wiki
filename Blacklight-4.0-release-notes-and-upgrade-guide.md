@@ -101,6 +101,14 @@ layout :choose_layout
 layout 'blacklight'
 ```
 
+- If you are using devise-guests, you probably want to update to devise-guests ~> 0.3. After doing so,
+
+```bash
+$ rails g devise_guests
+$ rake db:migrate
+``` 
+
+
 If you've already chosen a different layout for your application, you don't need to do anything at all.
 
 Here are some minor differences elsewhere:
