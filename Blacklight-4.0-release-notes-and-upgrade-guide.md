@@ -19,20 +19,23 @@ And the usual bug-fixes (some of which are backported into 3.8.x):
 - fix #495 Remove blacklight_config.rb template
 - fix #496, removing hard-coded 'id' field reference in BookmarksController
 - remove unicode as an explicit Blacklight dependency, but use it if it is available
+- fix #499 When document_heading is an array, don't draw the array bracket…
+- fix #502, Endnote action tries to render partials and gives error
+- update per_page widget to use i18n strings; don't require echoParams
+- use 1.9-style string interpolation for template path lookups
+- consolidate solr pagination information lookup.
 
 ## Plugins Compatibility
 
 As of 11/26:
 
-### Compatible
+### Tested/Compatible
 
 * blacklight_advanced_search
 * blacklight_cql
 * blacklight_range_limit
-
-### Incompatible
-
 * blacklight_browse_nearby
+
 
 
 
@@ -87,6 +90,18 @@ In ```app/assets/javascripts/application.js```, you can also remove
 ```
 
 - If you have local overrides of stylesheets, javascript or view templates, you should update them appropriately. Be warned that some of the bootstrapped Blacklight HTML element classes and IDs may have shifted slightly, and the previous susy-grid and YUI class names have been removed.
+
+In your ```ApplicationController```, you need to tell your application which layout to use:
+
+```ruby
+# completely Blacklight 3.x-backwards compatible
+layout :choose_layout
+
+# if you don't need dynamic layout switching, just do the Rails-standard:
+layout 'blacklight'
+```
+
+If you've already chosen a different layout for your application, you don't need to do anything at all.
 
 Here are some minor differences elsewhere:
 
