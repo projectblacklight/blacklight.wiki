@@ -56,6 +56,7 @@ The UI component of the Hydra Framework - http://projecthydra.org
 The New York Public Library
 
 * Andre Studios 1930-1941 - http://andrestudios.nypl.org 
+* Prints & Photographs Online Catalog - http://wallachprintsandphotos.nypl.org/
 
 ## Media/Presentations
 
