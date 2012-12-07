@@ -38,7 +38,7 @@ University of Wisconsin-Madison
 http://forward.library.wisconsin.edu/
 
 United States Holocaust Memorial Museum
-(Currently internal only; public instance soon)
+http://collections.ushmm.org
 
 WGBH Open Vault
 http://openvault.wgbh.org
