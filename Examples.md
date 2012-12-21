@@ -13,6 +13,9 @@ Columbia University:
 * Staff Collection Viewer (Internal only)
 * CLIO Beta (opac replacement + metasearch) - http://cliobeta.columbia.edu
 
+Danmarks Tekniske Universitet (Technical University of Denmark)
+_requires login_
+
 Historical State (NCSU Libraries)
 http://historicalstate.lib.ncsu.edu
 
