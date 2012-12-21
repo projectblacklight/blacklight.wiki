@@ -1,5 +1,11 @@
 You can see a demonstration of the generic Blacklight plugin at http://demo.projectblacklight.org
 
+Agriculture Network Information Center
+http://www.agnic.org/search
+
+American Legislative and Issue Campaign Exchange (ALICE)
+http://alicelaw.org/
+
 Columbia University:
 
 * Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
@@ -7,14 +13,19 @@ Columbia University:
 * Staff Collection Viewer (Internal only)
 * CLIO Beta (opac replacement + metasearch) - http://cliobeta.columbia.edu
 
-Agriculture Network Information Center
-http://www.agnic.org/search
-
 Historical State (NCSU Libraries)
 http://historicalstate.lib.ncsu.edu
 
 Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
+
+NCSU Libraries' Digital Collections: Rare and Unique Materials
+http://d.lib.ncsu.edu/collections/
+
+The New York Public Library
+
+* Andre Studios 1930-1941 - http://andrestudios.nypl.org 
+* Prints & Photographs Online Catalog - http://wallachprintsandphotos.nypl.org/
 
 Northwest Digital Archives
 http://nwda.projectblacklight.org
@@ -43,20 +54,12 @@ http://collections.ushmm.org
 WGBH Open Vault
 http://openvault.wgbh.org
 
-NCSU Libraries' Digital Collections: Rare and Unique Materials
-http://d.lib.ncsu.edu/collections/
-
 University of Hull:
 
 * Institutional repository - http://hydra.hull.ac.uk
 * Library catalogue prototype - http://blacklight.hull.ac.uk/
 
 The UI component of the Hydra Framework - http://projecthydra.org
-
-The New York Public Library
-
-* Andre Studios 1930-1941 - http://andrestudios.nypl.org 
-* Prints & Photographs Online Catalog - http://wallachprintsandphotos.nypl.org/
 
 ## Media/Presentations
 
