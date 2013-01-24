@@ -36,7 +36,12 @@ test:
   url: http://127.0.0.1:8983/solr/test-core
 ```
 
-> TODO: Wouldn't it be nice if Blacklight provided a Rake task to check if Solr was up and working?
+### Running and Monitoring Solr with Foreman
+
+You can use [foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman.html) to start up and monitor the blacklight rails app and the solr server. Here is an example Procfile:
+
+    web: bundle exec rails s -p $PORT
+    solr: bash -c "cd ./jetty; java -jar -Djetty.port=$PORT start.jar"
 
 ## Blacklight Configuration
 
