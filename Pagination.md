@@ -10,7 +10,7 @@ The Blacklight #paginate_params helper method takes an RSolr::Response, and conv
 
 But there's a shortcut Blacklight helper method which compacts this, #paginate_rsolr_response:
 
-    paginate_solr_response @response, :theme => 'blacklight'
+    paginate_rsolr_response @response, :theme => 'blacklight'
 
 The `theme => 'blacklight'` part will be passed through kaminari, and tell kaminari to use the theme that the Blacklight plugin supplies at [app/views/kaminari/blacklight](https://github.com/projectblacklight/blacklight/tree/master/app/views/kaminari/blacklight)
 
