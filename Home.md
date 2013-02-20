@@ -51,7 +51,7 @@ Some Blacklight developers aso hang out on our IRC channel, usually during North
 
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
-* [[Jenkins Continuous Integration|http://hudson.projectblacklight.org]]
+* [![Build Status](https://travis-ci.org/projectblacklight/blacklight.png?branch=master)](https://travis-ci.org/projectblacklight/blacklight)
 
 ## Contributing to Blacklight
 
