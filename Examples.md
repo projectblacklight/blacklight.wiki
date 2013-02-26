@@ -6,6 +6,9 @@ http://www.agnic.org/search
 American Legislative and Issue Campaign Exchange (ALICE)
 http://alicelaw.org/
 
+Bibliothèque Clermont Université 
+http://195.221.120.231
+
 Columbia University:
 
 * Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
