@@ -51,6 +51,9 @@ http://catalog.rockhall.com/
 Stanford University
 http://searchworks.stanford.edu
 
+Tufts University
+http://dl.tufts.edu
+
 University of Virginia
 http://search.lib.virginia.edu
 
