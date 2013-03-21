@@ -187,6 +187,23 @@ Note that these must be INDEXED fields in the Solr index, and are generally a si
     config.add_facet_field 'language_facet', :label => 'Language', :limit => true 
 ```
 
+### Facet View Helpers
+
+You can supply a :helper_method argument to configure what you would like displayed for the facet's text, e.g:
+
+```ruby
+    config.add_facet_field 'format', :label => 'Format', :helper_method => :my_helper_method
+```
+
+With the above code Blacklight will pass the facet's value into the given helper method, with which you can do anything you'd like.
+
+```ruby
+module ApplicationHelper
+  def my_helper_method value
+    value.upcase
+  end
+end
+```
 ### Facet Queries
 Blacklight also supports Solr facet queries:
 
