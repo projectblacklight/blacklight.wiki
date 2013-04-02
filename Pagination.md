@@ -36,3 +36,16 @@ Your local app may show pagination of ActiveRecord objects, that you'd like to a
 
 That's it. There's currently no great way to display the #render_pagination_info for anything but RSolr::Response. 
 
+## Changing the default kaminari pagination options
+
+Sometimes you you just want to tweak a few things with pagination and it doesn't require crawling into the RSolr response or creating a kaminari theme. Here's how you do that.
+
+First, generate the kaminari config initializer:
+
+    rails g kaminari:config
+
+You will get a file in config/initializers/kaminari_config.rb that is mostly commented out.  The config options are mostly self-explanatory, but let's say that you don't like that Blacklight gives you 4 pages of links on either side of the current page.  Uncomment: 
+
+    # config.window = 4
+
+and change 4 to whatever number is preferable. More information on the kaminari general configuration options is available here: https://github.com/amatsuda/kaminari#general-configuration-options
