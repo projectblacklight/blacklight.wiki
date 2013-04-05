@@ -1,4 +1,5 @@
 This is for upgrade guides for each version.
+* [[Blacklight 4.2 Release Notes And Upgrade Guide]] (Mar 29, 2013)
 * [[Blacklight 4.1 Release Notes And Upgrade Guide]] (Mar 7, 2013)
 * [[Blacklight 4.0 Release Notes And Upgrade Guide]] (Nov 29, 2012)
 * [[Blacklight 3.8 Release Notes And Upgrade Guide]] (Nov 2, 2012)
