@@ -15,14 +15,14 @@
 </tr>
 
 <tr>
-  <td>(Thumbnails in search results)[https://groups.google.com/forum/?fromgroups=#!topic/blacklight-development/Brz3ePltc3w]</td>
+  <td><a href="https://groups.google.com/forum/?fromgroups=#!topic/blacklight-development/Brz3ePltc3w">Thumbnails in search results</a></td>
   <td>Many places</td>
   <td></td>
   <td>cbeer</td>
 </tr>
 
 <tr>
-  <td>(Blacklight curriculum for RailsBridge)[https://groups.google.com/forum/?fromgroups#!topic/blacklight-development/LGk2DtsA8rA]</td>
+  <td><a href="https://groups.google.com/forum/?fromgroups#!topic/blacklight-development/LGk2DtsA8rA">Blacklight curriculum for RailsBridge</a></td>
   <td></td>
   <td></td>
   <td>bess</td>
