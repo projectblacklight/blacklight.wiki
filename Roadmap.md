@@ -20,5 +20,12 @@
   <td></td>
   <td>cbeer</td>
 </tr>
+
+<tr>
+  <td>Blacklight curriculum for RailsBridge</td>
+  <td></td>
+  <td></td>
+  <td>bess</td>
+</tr>
 </tbody>
 </table>
