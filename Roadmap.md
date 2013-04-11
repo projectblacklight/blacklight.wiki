@@ -27,5 +27,11 @@
   <td></td>
   <td>bess</td>
 </tr>
+<tr>
+  <td>Tags and Comments</td>
+  <td></td>
+  <td>afred,awead</td>
+  <td></td>
+</tr>
 </tbody>
 </table>
