@@ -15,7 +15,7 @@
 </tr>
 
 <tr>
-  <td><a href="https://groups.google.com/forum/?fromgroups=#!topic/blacklight-development/Brz3ePltc3w">Thumbnails in search results</a></td>
+  <td><a href="https://groups.google.com/forum/?fromgroups=#!topic/blacklight-development/Brz3ePltc3w">Thumbnails in search results</a> A helper method that uses a URL in solr by default.</td>
   <td>Many places</td>
   <td></td>
   <td>cbeer</td>
