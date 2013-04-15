@@ -54,7 +54,7 @@
 
 </tr>
 <tr>
-  <td><a href="http://schema.org/">schema.org</a>/microdata (see: <a href="https://github.com/curationexperts/sufia/commit/60b46cc9cb6f7bd5c7740268f5bc94caae759bc7">sufia</a>)</td>
+  <td><a href="http://schema.org/">schema.org</a>/microdata (see: <a href="https://github.com/curationexperts/sufia/commit/60b46cc9cb6f7bd5c7740268f5bc94caae759bc7">sufia</a>) Easiest would be to say index is a SearchResultsPage and the document links are significant links.</td>
   <td></td>
   <td>jronallo, bess, Penn State?</td>
   <td></td>
