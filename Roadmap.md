@@ -43,6 +43,7 @@
   <td></td>
   <td>cbeer</td>
   <td></td>
+  <td>Yes</td>
 </tr>
 <tr>
   <td><a href="http://guides.rubyonrails.org/caching_with_rails.html">Caching</a></td>
