@@ -39,6 +39,12 @@
   <td>Plugin</td>
 </tr>
 <tr>
+  <td>Pluggable "tools", export formats(?), etc</td>
+  <td></td>
+  <td>cbeer</td>
+  <td></td>
+</tr>
+<tr>
   <td><a href="http://guides.rubyonrails.org/caching_with_rails.html">Caching</a></td>
   <td></td>
   <td>jronallo</td>
