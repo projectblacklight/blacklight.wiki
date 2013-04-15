@@ -33,7 +33,7 @@
 </tr>
 <tr>
   <td>Tags and Comments</td>
-  <td><a href="http://openvault.wgbh.org/catalog/tocn-mla000621-1988-presidential-campaign-compilation-tape">WGBH</a> [[https://github.com/dtulibrary/toshokan]]</td>
+  <td><a href="http://openvault.wgbh.org/catalog/tocn-mla000621-1988-presidential-campaign-compilation-tape">WGBH</a> [[https://github.com/dtulibrary/toshokan]] This should be a plugin, not part of core.</td>
   <td>afred,awead</td>
   <td></td>
   <td>Plugin</td>
