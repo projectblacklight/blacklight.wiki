@@ -29,20 +29,20 @@
 </tr>
 <tr>
   <td>Tags and Comments</td>
-  <td></td>
+  <td><a href="http://openvault.wgbh.org/catalog/tocn-mla000621-1988-presidential-campaign-compilation-tape">WGBH</a></td>
   <td>afred,awead</td>
   <td></td>
 </tr>
 <tr>
-  <td>Caching</td>
+  <td><a href="http://guides.rubyonrails.org/caching_with_rails.html">Caching</a></td>
   <td></td>
   <td>jronallo</td>
   <td></td>
 </tr>
 <tr>
-  <td>schema.org/microdata</td>
+  <td><a href="http://schema.org/">schema.org</a>/microdata</td>
   <td></td>
-  <td>jronallo, Penn State?</td>
+  <td>jronallo, bess, Penn State?</td>
   <td></td>
 </tr>
 </tbody>
