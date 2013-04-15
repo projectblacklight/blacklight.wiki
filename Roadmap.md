@@ -50,12 +50,16 @@
   <td></td>
   <td>jronallo</td>
   <td></td>
+  <td>N/A</td>
+
 </tr>
 <tr>
   <td><a href="http://schema.org/">schema.org</a>/microdata</td>
   <td></td>
   <td>jronallo, bess, Penn State?</td>
   <td></td>
+  <td>N/A</td>
+
 </tr>
 </tbody>
 </table>
