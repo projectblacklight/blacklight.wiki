@@ -26,8 +26,8 @@ Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
 
 Lowcountry Digital Library (College of Charleston)
-http://lcdl.library.cofc.edu/
-     Code4Lib Article - http://journal.code4lib.org/articles/8327
+* http://lcdl.library.cofc.edu/
+* Code4Lib Article - http://journal.code4lib.org/articles/8327
 
 NCSU Libraries' Digital Collections: Rare and Unique Materials
 http://d.lib.ncsu.edu/collections/
