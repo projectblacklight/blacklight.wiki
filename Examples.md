@@ -25,7 +25,7 @@ http://historicalstate.lib.ncsu.edu
 Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
 
-Lowcountry Digital Library (College of Charleston)
+Lowcountry Digital Library (College of Charleston):
 * http://lcdl.library.cofc.edu/
 * Code4Lib Article - http://journal.code4lib.org/articles/8327
 
