@@ -116,3 +116,17 @@ Here are some minor differences elsewhere:
  - Some i18n strings have been updated to read better in the new UI
  - the helper ```#render_document_heading``` returns an h4 instead of an h1.
  - the helper ```#document_show_fields``` returns a hash instead of a list of keys
+
+## Document partial paths
+
+The default naming convention for format-specific partials was changed. In Blacklight 3.1, the default format-specific path was changed to `catalog/_index_[format_name].html.erb`, but support for the Blacklight 2.x style was left in place. In Blacklight 4, the Blacklight 2.x style was removed from the list of defaults.
+
+So, if you have partials in a directory like:
+
+   `catalog/_index_partials/[format_name].html.erb`
+
+they should be moved to
+
+    `catalog/_index_[format_name].html.erb`
+
+Or, alternatively, you may override the helpers [document_index_path_templates](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L382) and (document_partial_path_templates)[https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L423] with a custom naming convention.
