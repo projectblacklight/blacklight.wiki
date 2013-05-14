@@ -123,10 +123,14 @@ The default naming convention for format-specific partials was changed. In Black
 
 So, if you have partials in a directory like:
 
-   `catalog/_index_partials/[format_name].html.erb`
+```
+   catalog/_index_partials/[format_name].html.erb
+```
 
 they should be moved to
 
-    `catalog/_index_[format_name].html.erb`
+```
+    catalog/_index_[format_name].html.erb
+```
 
-Or, alternatively, you may override the helpers [document_index_path_templates](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L382) and (document_partial_path_templates)[https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L423] with a custom naming convention.
+Or, alternatively, you may override the helpers [document_index_path_templates](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L382) and [document_partial_path_templates](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L423) with a custom naming convention.
