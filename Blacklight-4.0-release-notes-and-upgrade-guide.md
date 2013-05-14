@@ -91,7 +91,7 @@ In ```app/assets/javascripts/application.js```, you can also remove
 
 - If you have local overrides of stylesheets, javascript or view templates, you should update them appropriately. Be warned that some of the bootstrapped Blacklight HTML element classes and IDs may have shifted slightly, and the previous susy-grid and YUI class names have been removed.
 
-In your ```ApplicationController```, you need to tell your application which layout to use:
+In your `ApplicationController`, you need to tell your application which layout to use:
 
 ```ruby
 # completely Blacklight 3.x-backwards compatible
@@ -106,16 +106,15 @@ layout 'blacklight'
 ```bash
 $ rails g devise_guests
 $ rake db:migrate
-``` 
-
+```
 
 If you've already chosen a different layout for your application, you don't need to do anything at all.
 
 Here are some minor differences elsewhere:
 
  - Some i18n strings have been updated to read better in the new UI
- - the helper ```#render_document_heading``` returns an h4 instead of an h1.
- - the helper ```#document_show_fields``` returns a hash instead of a list of keys
+ - the helper `#render_document_heading` returns an h4 instead of an h1.
+ - the helper `#document_show_fields` returns a hash instead of a list of keys
 
 ## Document partial paths
 
@@ -123,14 +122,14 @@ The default naming convention for format-specific partials was changed. In Black
 
 So, if you have partials in a directory like:
 
-```
-   catalog/_index_partials/[format_name].html.erb
+```ruby
+catalog/_index_partials/[format_name].html.erb
 ```
 
 they should be moved to
 
-```
-    catalog/_index_[format_name].html.erb
+```ruby
+catalog/_index_[format_name].html.erb
 ```
 
 Or, alternatively, you may override the helpers [document_index_path_templates](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L382) and [document_partial_path_templates](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/blacklight_helper_behavior.rb#L423) with a custom naming convention.
