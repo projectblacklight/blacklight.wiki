@@ -35,6 +35,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 * [[Common Blacklight Patterns]]
+* [[Configuring Rails Routes]]
 * [[Indexing your data into Solr]]
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
 * [[Blacklight on Heroku]]
