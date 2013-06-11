@@ -11,10 +11,10 @@ http://195.221.120.231
 
 Columbia University:
 
-* Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
-* New Arrivals (Subset of OPAC) - http://newarrivals.cul.columbia.edu
-* Staff Collection Viewer (Internal only)
-* CLIO (Library OPAC and metasearch) - http://clio.columbia.edu
+* CLIO - Unified search and discovery - http://clio.columbia.edu
+* Academic Commons - Institutional Repository - http://academiccommons.columbia.edu
+* Human Rights Web Archive - http://hrwa.cul.columbia.edu
+* Special Collection Site - Lindquist - http://lindquist.cul.columbia.edu
 
 Danmarks Tekniske Universitet (Technical University of Denmark)
 _requires login_
