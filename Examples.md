@@ -14,7 +14,7 @@ Columbia University:
 * Academic Commons (Institutional Repository) - http://academiccommons.columbia.edu/
 * New Arrivals (Subset of OPAC) - http://newarrivals.cul.columbia.edu
 * Staff Collection Viewer (Internal only)
-* CLIO Beta (opac replacement + metasearch) - http://cliobeta.columbia.edu
+* CLIO (Library OPAC and metasearch) - http://clio.columbia.edu
 
 Danmarks Tekniske Universitet (Technical University of Denmark)
 _requires login_
