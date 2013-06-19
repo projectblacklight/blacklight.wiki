@@ -75,7 +75,14 @@ University of Hull:
 * Institutional repository - http://hydra.hull.ac.uk
 * Library catalogue prototype - http://blacklight.hull.ac.uk/
 
+The World Maritime University (using Koha ILS )
+http://beacon.wmu.se
+
+
 The UI component of the Hydra Framework - http://projecthydra.org
+
+
+
 
 ## Media/Presentations
 
