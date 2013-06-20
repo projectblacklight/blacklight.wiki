@@ -222,9 +222,9 @@ names of these request handlers are configurable, but are called
 
 Blacklight provides schema.xml and solrconfig.xml files as starting points:
 
-  https://github.com/projectblacklight/blacklight-jetty/blob/master/solr/conf/schema.xml
+  https://github.com/projectblacklight/blacklight-jetty/blob/master/solr/blacklight-core/conf/schema.xml
 
-  https://github.com/projectblacklight/blacklight-jetty/blob/master/solr/conf/solrconfig.xml
+  https://github.com/projectblacklight/blacklight-jetty/blob/master/solr/blacklight-core/conf/solrconfig.xml
 
 #SolrMARC:  from Marc data to Solr documents
 
