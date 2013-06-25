@@ -57,11 +57,11 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
 		<dynamicField name="*_facet" type="string" indexed="true" stored="true" multiValued="true" />
 		<dynamicField name="*_display" type="string" indexed="false" stored="true" />
 	</fields>
-```        
-	
-  
+```
+
   Additionally, replace all of the tags after the "fields" section, and before 
   the `</schema>` tag with this:
+
 ```xml  
 	<uniqueKey>id</uniqueKey>
 	<defaultSearchField>text</defaultSearchField>
