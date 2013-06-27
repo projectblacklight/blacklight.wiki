@@ -219,7 +219,7 @@ The first argument (which maps to the facet field for plain facets) is used in t
 
 The :query hash maps the a key to use in Blacklight URLs to a facet :label (used in the facet display) and an :fq to send to Solr as the `facet.query` and (if selected) the Solr `fq` parameter.
 
-You can also tell Solr how to sort facets (either by count or index):
+You can also tell Solr how to sort facets (either by [count or index](http://wiki.apache.org/solr/SimpleFacetParameters#facet.sort)):
 Note: setting 'index' causes Blacklight to sort by count and then by index. If your data is strings, you can use this to perform an alphabetical sort of the facets.
 ```ruby
    config.add_facet_field :my_count_sorted_field, :sort => 'count'
