@@ -19,8 +19,8 @@ Columbia University:
 Danmarks Tekniske Universitet (Technical University of Denmark)
 _requires login_
 
-Historical State (NCSU Libraries)
-http://historicalstate.lib.ncsu.edu
+~~Historical State (NCSU Libraries)
+http://historicalstate.lib.ncsu.edu~~ In 2013 this Rails 2.3, BL 2.2.0 application was decommissioned since it was superseded.
 
 Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
