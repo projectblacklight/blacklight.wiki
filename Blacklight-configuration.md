@@ -247,6 +247,30 @@ This will trigger special date querying logic, and also use a localized date for
    config.add_facet_field :my_date_field, :date => { :format => :short }
 ```
 
+### Tagging/Exclusion facts
+
+From the solr docs:
+
+> One can tag specific filters and exclude those filters when faceting. This is generally needed when doing multi-select faceting. [...]To implement a multi-select facet for doctype, a GUI may want to still display the other doctype values and their associated counts, as if the doctype:pdf constraint had not yet been applied. 
+>
+> Example:
+>
+> === Document Type ===
+>
+>  [ ] Word (42)
+>
+>  [x] PDF  (96)
+>
+>  [ ] Excel(11)
+>
+>  [ ] HTML (63)
+
+To configure this behavior in Blacklight, 
+
+```ruby
+   config.add_facet_field :document_type_facet, :tag => 'some-tag', :ex => 'some-tag'
+```
+
 ### search fields
 
 Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
