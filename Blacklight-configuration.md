@@ -247,7 +247,7 @@ This will trigger special date querying logic, and also use a localized date for
    config.add_facet_field :my_date_field, :date => { :format => :short }
 ```
 
-### Tagging/Exclusion facts
+### Tagging/Exclusion facets
 
 From the solr docs:
 
