@@ -27,6 +27,7 @@ Other Improvements
 - #591 Remove cucumber. All features have been ported to rspec feature tests.
 - #584 Move onload_text out of layouts/blacklight.html.erb
 - #515 Run bundle install after generating bootstrap-sass into the Gemfile
+- Update lightbox_dialog.js - Adding an event for DOM change when modal is already shown
 
 [[Changes|https://github.com/projectblacklight/blacklight/compare/v4.3.0...v4.4.0]]
 
