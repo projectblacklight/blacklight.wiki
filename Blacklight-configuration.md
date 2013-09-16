@@ -370,3 +370,27 @@ If you only define a single group.field, Blacklight will detect the grouped resp
 ```
     config.index.group = "pub_date_sort"
 ```
+
+### Thumbnails in results display
+
+Blacklight 4.4+ can render a representative thumbnail with a result on the search index page. 
+
+Blacklight can pull a URL to the thumbnail from a field in Solr:
+
+```ruby
+  configure_blacklight do |config|
+    config.index.thumbnail_field = :some_field_in_the_document
+  end
+```
+ 
+Or using custom logic in a helper method of your own creation:
+
+```ruby
+  configure_blacklight do |config|
+    config.index.thumbnail_method = :xyz
+  end
+```
+
+With this configuration, the helper method `xyz` will be called with the `SolrDocument` document and a hash of caller-supplied image options.
+
+Given that configuration, Blacklight will render a thumbnail (by default, right aligned, under the bookmark button) as a link to the document page. If no thumbnail is available (missing data in solr, the thumbnail method returned nil), the thumbnail block is not displayed at all.
