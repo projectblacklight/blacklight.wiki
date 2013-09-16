@@ -351,3 +351,22 @@ class SolrDocument
                          )
 end
 ```
+
+### Field Collapsing
+
+Blacklight 4.4 adds support for Solr Field Collapsing (aka results grouping). The initial implementation requires you to explicitly configure your solr request handler (or default solr parameters) to enable grouping. 
+
+Here are some solr request parameters to enable grouping on our demo index:
+
+```
+      :group => true,
+      :'group.field' => 'pub_date_sort',
+      :'group.ngroups' => true, # group.ngroups is REQUIRED.
+      :'group.limit' => 3
+```
+
+If you only define a single group.field, Blacklight will detect the grouped response and use it. If there are multiple fields defined, you have to configure Blacklight to detect the correct field, e.g.:
+
+```
+    config.index.group = "pub_date_sort"
+```
