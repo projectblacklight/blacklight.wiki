@@ -129,6 +129,21 @@ There's a separate section for the additional fields to display:
 
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/index_fields.png|frame|alt=Index Fields]]
 
+#### Linking a value to a facet search
+
+When rendering the format value in the search results, link the value to a facet search for that value:
+
+```ruby
+config.add_index_field 'format', :label => 'Format:', :link_to_search => true
+```
+
+Or specify the field to facet against, explicitly:
+```ruby
+config.add_index_field 'author_display', :label => 'Author:', :link_to_search => :author_facet
+```
+
+More advanced configuration should use a custom helper method (see below) to render an appropriate value.
+
 #### Using a helper method to render the value
 
 You can use view helpers to render the Solr values, e.g.:
