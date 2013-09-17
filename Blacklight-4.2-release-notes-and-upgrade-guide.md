@@ -16,6 +16,10 @@ Bug fixes include:
 - #559 Remove unnecessary require of 'mash' which was causing "uninitialized constant HashWithIndifferentAccess"
 - Fixed issue with refworks exports [156e76](https://github.com/projectblacklight/blacklight/commit/156e7680630fcbae2defa4d07f1e1c0aabc67944)
 
+### 4.2.2
+
+Minor fixes for Rails 4.0 final release.
+
 ## Upgrade Guide
 
 No known issues.
