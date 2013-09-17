@@ -13,7 +13,7 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
       * Move any open tickets for released version to the next version.
       * Mark the milestone as closed.
 
-1. Write an upgrade guide for [[Release Notes And Upgrade Guides]].
+1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag.
 
 1. Prepare announcement
   * Include URL to GitHub closed issues for version 
