@@ -29,8 +29,10 @@ Other Improvements
 - [#515](https://github.com/projectblacklight/blacklight/issues/515) Ensure we run bundle install after generating bootstrap-sass into the Gemfile
 - Update lightbox_dialog.js - Adding an event for DOM change when modal is already shown
 - [#607](https://github.com/projectblacklight/blacklight/issues/607) Refactor catalog#email and catalog#sms methods
-- [#609](https://github.com/projectblacklight/blacklight/issues/609)The solr facet :ex local parameter should work with pivot and facet
+- [#609](https://github.com/projectblacklight/blacklight/issues/609) The solr facet :ex local parameter should work with pivot and facet
 field configurations.
+- Convert some bare strings to i18n strings
+- [#608](https://github.com/projectblacklight/blacklight/issues/608) Use ActiveRecord query methods in Blacklight::User mixin
 
 [[Changes|https://github.com/projectblacklight/blacklight/compare/v4.3.0...v4.4.0]]
 
