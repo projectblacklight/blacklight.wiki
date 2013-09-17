@@ -56,7 +56,6 @@ $ gem install rails
 3. Install blacklight using Devise for user authentication: 
 
     ```bash
-    $ gem install devise
     $ rails generate blacklight --devise
     ```
     If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation. You can also install with no support for logged in users simply by omitting the devise install, and generating blacklight with `rails generate blacklight` (no --devise argument).
