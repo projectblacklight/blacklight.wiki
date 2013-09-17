@@ -28,7 +28,11 @@ Other Improvements
 - [#584](https://github.com/projectblacklight/blacklight/issues/584) Move onload_text out of layouts/blacklight.html.erb
 - [#515](https://github.com/projectblacklight/blacklight/issues/515) Ensure we run bundle install after generating bootstrap-sass into the Gemfile
 - Update lightbox_dialog.js - Adding an event for DOM change when modal is already shown
+- [#607](https://github.com/projectblacklight/blacklight/issues/607) Refactor catalog#email and catalog#sms methods
 
 [[Changes|https://github.com/projectblacklight/blacklight/compare/v4.3.0...v4.4.0]]
 
 ## Upgrade Guide
+
+If you've overridden the `catalog/sms.html.erb` template or `RecordMailer#sms` action (e.g. to add custom SMS provider mappings), you should look at the changes in [this patch](https://github.com/projectblacklight/blacklight/pull/607), which moved the mappings and validation into the controller.
+
