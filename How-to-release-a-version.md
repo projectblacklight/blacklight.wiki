@@ -1,12 +1,6 @@
-Before releasing, ensure that you're on the master branch.  Run all  tests and ensure that they pass. Also check the [[hudson site|http://hudson.projectblacklight.org/hudson/]] to make sure tests are passing.
+Before releasing, ensure that you're on the master branch.  Run all  tests and ensure that they pass. Also check the [[continuous integration server|https://travis-ci.org/projectblacklight/blacklight]] to make sure tests are passing.
     ```bash
-    $ ./test_support/bin/test.sh 
-    ```
-
-1.  Create a release branch, wit the format release-{major}.{minor}
-    ```bash
-    $ git checkout -b release-{major}.{minor}
-    # Switched to a new branch 'release-{major}.{minor}'
+    $ bundle exec rake
     ```
 
 1. Update the version number in ./VERSION
@@ -14,12 +8,10 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
     {major}.{minor}.{patch}
     ```
 
-1. Update the links in the readme files to point at the correct version so we're not linking to the documents in master which may not be correct for the specific tagged release (change "master" to version number)
-
 1. Fix GitHub issue tracker to know about the release
       * Create a milestone in GitHub for the NEXT version.
       * Move any open tickets for released version to the next version.
-      * Mark the milestone as released.
+      * Mark the milestone as closed.
 
 1. Write an upgrade guide for [[Release Notes And Upgrade Guides]].
 
