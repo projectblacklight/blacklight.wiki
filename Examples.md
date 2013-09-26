@@ -16,8 +16,7 @@ Columbia University:
 * Human Rights Web Archive - http://hrwa.cul.columbia.edu
 * Special Collection Site - Lindquist - http://lindquist.cul.columbia.edu
 
-Danmarks Tekniske Universitet (Technical University of Denmark)
-_requires login_
+Danmarks Tekniske Universitet (Technical University of Denmark) - DTU Findit - http://findit.dtu.dk
 
 ~~Historical State (NCSU Libraries)
 http://historicalstate.lib.ncsu.edu~~ In 2013 this Rails 2.3, BL 2.2.0 application was decommissioned since it was superseded.
