@@ -72,7 +72,7 @@ http://openvault.wgbh.org
 University of Hull:
 
 * Institutional repository - http://hydra.hull.ac.uk
-* Library catalogue prototype - http://blacklight.hull.ac.uk/
+* Library catalogue - http://libsearch.hull.ac.uk/
 
 The World Maritime University (using Koha ILS )
 http://beacon.wmu.se
