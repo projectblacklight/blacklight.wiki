@@ -232,7 +232,7 @@ Blacklight also supports Solr facet queries:
 
 The first argument (which maps to the facet field for plain facets) is used in the Blacklight URL when the facet is selected.
 
-The :query hash maps the a key to use in Blacklight URLs to a facet :label (used in the facet display) and an :fq to send to Solr as the `facet.query` and (if selected) the Solr `fq` parameter.
+The :query hash maps a key to use in Blacklight URLs to a facet :label (used in the facet display) and an :fq to send to Solr as the `facet.query` and (if selected) the Solr `fq` parameter.
 
 You can also tell Solr how to sort facets (either by [count or index](http://wiki.apache.org/solr/SimpleFacetParameters#facet.sort)):
 If your data is strings, you can use this to perform an alphabetical sort of the facets.
