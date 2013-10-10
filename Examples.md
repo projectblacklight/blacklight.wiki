@@ -18,9 +18,6 @@ Columbia University:
 
 Danmarks Tekniske Universitet (Technical University of Denmark) - DTU Findit - http://findit.dtu.dk
 
-~~Historical State (NCSU Libraries)
-http://historicalstate.lib.ncsu.edu~~ In 2013 this Rails 2.3, BL 2.2.0 application was decommissioned since it was superseded.
-
 Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
 
@@ -28,7 +25,7 @@ Lowcountry Digital Library (College of Charleston):
 * http://lcdl.library.cofc.edu/
 * Code4Lib Article - http://journal.code4lib.org/articles/8327
 
-NCSU Libraries' Digital Collections: Rare and Unique Materials
+NCSU Libraries' Digital Collections: Rare and Unique Materials (This application superseded the Historical State application which was also a Blacklight application.)
 http://d.lib.ncsu.edu/collections/
 
 The New York Public Library
