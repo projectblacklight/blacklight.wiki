@@ -1,3 +1,5 @@
+Feature added in v4.5
+
 By default the search page, the show page, and the facet list page can return JSON responses provided you set the format suffix:
 
 Search results
