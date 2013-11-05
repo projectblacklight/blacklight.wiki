@@ -10,6 +10,6 @@ Single record
 `/catalog/2009002600.json`
 
 
-If you wish to alter the format of the returned JSON, you can override render_search_results_as_json and render_facet_list_as_json methods in CatalogController.
+If you wish to alter the format of the returned JSON, you can override `render_search_results_as_json` and `render_facet_list_as_json` methods in CatalogController.
 
 See: https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/catalog.rb#L175-L191
