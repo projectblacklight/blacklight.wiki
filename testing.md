@@ -30,11 +30,9 @@ This loads the fixtures and then runs specs and cucumber tests.
 If you just want to run specs you can do:
 
 ```
+# Run all the specs
 rake spec
-rake spec SPEC=just/one_spec.rb
-```
 
-Simlarly to run just the cucumber features do:
-```
-rake blacklight:cucumber
+# Just run one spec
+rake spec SPEC=just/one_spec.rb
 ```
