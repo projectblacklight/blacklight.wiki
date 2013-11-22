@@ -1,4 +1,5 @@
 This is for upgrade guides for each version.
+* [Blacklight 4.5 Release Notes and Upgrade Guide(https://github.com/projectblacklight/blacklight/releases/tag/v4.5.0) (???)
 * [Blacklight 4.4 Release Notes And Upgrade Guide](https://github.com/projectblacklight/blacklight/releases/tag/v4.4.0) (September 17, 2013)
 * [Blacklight 4.3 Release Notes And Upgrade Guide](https://github.com/projectblacklight/blacklight/releases/tag/v4.3.0) (July 30, 2013)
 * [Blacklight 4.2.2 Release Notes And Upgrade Guide](https://github.com/projectblacklight/blacklight/releases/tag/v4.2.2) (2013)
