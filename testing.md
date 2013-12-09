@@ -26,8 +26,8 @@ Then from the root directory of your blacklight git checkout:
 ```
 rake ci  
 ```
+This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
 
-This loads the fixtures and then runs specs and cucumber tests.
 
 If you just want to run specs you can do:
 
@@ -38,3 +38,5 @@ rake spec
 # Just run one spec
 rake spec SPEC=just/one_spec.rb
 ```
+
+(note, this won't start up a test solr. So many tests won't pass. Not sure if it creates a test app? More info needed). 
