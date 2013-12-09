@@ -13,13 +13,15 @@ Checkout the code:
 
 
 ## Automatically generate a test application (and run the tests)
-Blacklight comes with a rake task you can use to create a complete test application.  It supports Ruby 2.0.0, Ruby 1.9.3+ and JRuby 1.7.1+.
+
+To run the Blacklight test suite, Blacklight comes with a rake task that creates local dependencies like a Solr with indexed test data and a test Rails application, and then runs tests. 
 
 Requirements:
 
-  * Java (1.6 or above)
+  * Java (1.6 or above) (for Solr)
+  * phantomjs (used by integration tests, you may be able to install with your local package manager, for instance on OSX with `brew install phantomjs`)
 
-From the root directory of your git checkout:
+Then from the root directory of your blacklight git checkout:
 
 ```
 rake ci  
