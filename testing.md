@@ -33,13 +33,17 @@ This ensure a test Solr exists and is running, creates a test application, and l
 If you just want to run specs you can do:
 
 Start up test solr:
+
     rake jetty:start
 
 Run all the specs
+
     $rake spec
 
 Or just run one spec
+
     rake spec SPEC=just/one_spec.rb
 
 And stop your test solr when you're done with it:
+
     rake jetty:stop
