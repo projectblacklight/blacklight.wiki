@@ -34,16 +34,16 @@ If you just want to run specs you can do:
 
 Start up test solr:
 
-    rake jetty:start
+    $ rake jetty:start
 
 Run all the specs
 
-    $rake spec
+    $ rake spec
 
 Or just run one spec
 
-    rake spec SPEC=just/one_spec.rb
+    $ rake spec SPEC=just/one_spec.rb
 
 And stop your test solr when you're done with it:
 
-    rake jetty:stop
+    $ rake jetty:stop
