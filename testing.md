@@ -28,15 +28,18 @@ rake ci
 ```
 This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
 
+### just run specs
 
 If you just want to run specs you can do:
 
-```
-# Run all the specs
-rake spec
+Start up test solr:
+    rake jetty:start
 
-# Just run one spec
-rake spec SPEC=just/one_spec.rb
-```
+Run all the specs
+    $rake spec
 
-(note, this won't start up a test solr. So many tests won't pass. Not sure if it creates a test app? More info needed). 
+Or just run one spec
+    rake spec SPEC=just/one_spec.rb
+
+And stop your test solr when you're done with it:
+    rake jetty:stop
