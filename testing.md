@@ -28,15 +28,23 @@ rake ci
 ```
 This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
 
-### just run specs
+### Do it manually
 
-If you just want to run specs you can do:
+`rake ci` will, every time you run it, re-index test data in solr, and re-build the test application. Re-building the test application in particular is kind of time-consuming. You may prefer to set up the environment and run tests as separate steps, to make development easier. 
 
-Start up test solr:
+To create the dummy test app:
 
-    $ rake jetty:start
+   $ rake engine_cart:generate
 
-Run all the specs
+(If you have an existing dummy app that is outdated, `rake engine_cart:clean` first, then `rake engine_cart:generate). 
+
+Then start up the test jetty with:
+
+   $ rake jetty:start
+
+If you haven't yet indexed the test data in the test jetty. (??? Not sure how to do this. Run `rake ci` once to make sure test data has been indexed).  Run `rake jetty:stop` when you're done with it. 
+
+Then run all the specs with:
 
     $ rake spec
 
