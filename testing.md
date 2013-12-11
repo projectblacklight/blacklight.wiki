@@ -28,7 +28,7 @@ rake ci
 ```
 This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
 
-### Do it manually
+### Step by step, with more control
 
 `rake ci` will, every time you run it, re-index test data in solr, and re-build the test application. Re-building the test application in particular is kind of time-consuming. You may prefer to set up the environment and run tests as separate steps, to make development easier. 
 
