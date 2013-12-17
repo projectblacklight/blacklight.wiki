@@ -18,6 +18,10 @@ Columbia University:
 
 Danmarks Tekniske Universitet (Technical University of Denmark) - DTU Findit - http://findit.dtu.dk
 
+Indiana University Libraries
+* IUCAT library catalog - http://iucat.iu.edu/
+* Digital Collections Search - http://webapp1.dlib.indiana.edu/dcs/
+
 Johns Hopkins University Libraries (Catalyst)
 http://catalyst.library.jhu.edu
 
