@@ -15,28 +15,34 @@ For more information about Blacklight see our wiki ( http://projectblacklight.or
 
 ## Tuesday
 
-- Tuesday (8 - 9am): 
+- Tuesday (8:00 - 9:00): 
 
-- Tuesday (Break #1):
+- Tuesday (Break #1; 10:00 - 10:20):
 
-- Tuesday (Break #2):
+- Tuesday (Lunch-ish; 12:10 - 13:10):
 
-- Tuesday (Breakout):
+- Tuesday (Break #2; 14:15 - 14:30):
+
+- Tuesday (Breakout; 14:30 - 15:40):
       cbeer
 
 ## Wednesday
 
 - Wednesday (8 - 9am): 
 
-- Wednesday (Break #1):
+- Wednesday (Break #1; 10:35 - 11:00):
 
-- Wednesday (Break #2):
+- Wednesday (Lunch-ish; 12:00 - 13:00):
 
-- Wednesday (Breakout):
+- Wednesday (Break #2; 14:25 - 14:40):
+
+- Wednesday (Breakout; 14:40 - 15:30):
       cbeer
+
+- Wednesday (Break #3; 15:30 - 15:50):
 
 ## Thursday
 
 - Thursday (8 - 9am): 
 
-- Thursday (Break #1):
+- Thursday (Break #1; 10:15-11:00):
