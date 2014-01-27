@@ -19,6 +19,9 @@ Columbia University:
 * Human Rights Web Archive - http://hrwa.cul.columbia.edu
 * Special Collection Site - Lindquist - http://lindquist.cul.columbia.edu
 
+Cornell University 
+http://newcatalog.library.cornell.edu/
+
 Danmarks Tekniske Universitet (Technical University of Denmark) - DTU Findit - http://findit.dtu.dk
 
 Indiana University Libraries
@@ -80,9 +83,6 @@ University of Hull:
 
 The World Maritime University (using Koha ILS )
 http://beacon.wmu.se
-
-Cornell University 
-http://newcatalog.library.cornell.edu/
 
 The UI component of the Hydra Framework - http://projecthydra.org
 
