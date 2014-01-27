@@ -81,6 +81,8 @@ University of Hull:
 The World Maritime University (using Koha ILS )
 http://beacon.wmu.se
 
+Cornell University 
+http://newcatalog.library.cornell.edu/
 
 The UI component of the Hydra Framework - http://projecthydra.org
 
