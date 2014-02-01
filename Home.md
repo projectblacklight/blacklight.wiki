@@ -85,11 +85,6 @@ Some Blacklight developers aso hang out on our IRC channel, usually during North
 * [[How to release a version]]
 * [[Testing]]
 
-## Releases
-Blacklight releases are published on the [[Rubygems.org blacklight project|https://rubygems.org/gems/blacklight]].
-
-For a list of features and bugfixes in Blacklight releases, see the [[Release announcements|Release Notes And Upgrade Guides]] on this wiki.
-
 ### Older Documentation
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
