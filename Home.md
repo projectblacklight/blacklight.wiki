@@ -34,9 +34,6 @@ Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterpri
 
 ### Blacklight features
 * [[Basic features|Blacklight out-of-the-box]]
-* [[Bookmarks]]
-* [[Saved Searches]]
-* [[Feeds]]
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 * [[JSON API]]
 
