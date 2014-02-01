@@ -1,3 +1,7 @@
+Faceted search allows users to constrain searches by controlled vocabulary items.
+
+Note that these must be INDEXED fields in the Solr index, and are generally a single token (e.g. a string).
+
 By default, Blacklight will handle creating the Solr requests to handle the different configuration options below. For performance or other reasons, this behavior can be disabled by removing or commenting out: 
 
 ```ruby
@@ -16,6 +20,15 @@ config.add_facet_field 'format_facet'
 
 ```ruby
 config.add_facet_field 'format_facet', label: "Format"
+```
+
+* sort
+
+Note: setting 'index' causes Blacklight to sort by count and then by index. If your data is strings, you can use this to perform an alphabetical sort of the facets.
+
+```ruby
+   config.add_facet_field :my_count_sorted_field, sort: 'count'
+   config.add_facet_field :my_index_sorted_field, sort: 'index'
 ```
 
 * collapse
@@ -92,8 +105,16 @@ config.add_facet_field 'a_pivot_facet', pivot: ['first_field', 'last_field']
 
 ## Date Facets
 
+
+If you have date facets in Solr, you should add a hint to the Blacklight configuration to trigger date-based solr querying, and ensure the values are displayed using a localized date format provided by the Rails date helpers:
 ```ruby
 config.add_facet_field 'date_format', date: true
+```
+
+If you want to use a particular localization format, you can provide that as well:
+
+```ruby
+   config.add_facet_field :my_date_field, :date => { :format => :short }
 ```
 
 ## Range Facets
