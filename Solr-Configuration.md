@@ -21,6 +21,22 @@ The configuration is used to configure [RSolr::Client](https://github.com/rsolr/
 * retry_503
 * retry_after_limit
 
+### (Advanced) Solr Unique Key
+
+If your solr configuration uses a unique field other than `id`, you must configure your [`SolrDocument`](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/solr_document.rb#L6) class (in app/models/solr_document.rb) to set the unique key:
+
+```ruby
+# app/models/solr_document.rb
+
+class SolrDocument
+  include Blacklight::Solr::Document
+
+  self.unique_key = 'my_unique_key_field'
+ 
+  ...
+end
+```
+
 ## Advanced: Run-time configuration
 
 The `solr.yml` file works for static, global Solr connections. Some use cases require dynamic configuration (based on the request or otherwise). Blacklight provides instance-level accessor methods for the Solr connection. By overriding these accessors, applications can provide either custom RSolr clients (e.g. [rsolr-async](https://github.com/mwmitchell/rsolr-async)) or per-user or per-controller solr connections:
