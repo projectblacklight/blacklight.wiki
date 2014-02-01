@@ -11,6 +11,8 @@ The Blacklight response objects are Kaminari-ready #paginate, so you could call:
 Or, 
     paginate @response, :theme => 'blacklight'
 
+![Blacklight theme](https://f.cloud.github.com/assets/111218/2059081/97fe4082-8b95-11e3-9fd2-ae824bcf7b7e.png)
+
 The `theme => 'blacklight'` part will be passed through kaminari, and tell kaminari to use the theme that the Blacklight plugin supplies at [app/views/kaminari/blacklight](https://github.com/projectblacklight/blacklight/tree/master/app/views/kaminari/blacklight)
 
 Any other arguments of ordinary kaminari paginate can also be passed in there.
@@ -26,6 +28,8 @@ Or, using all kaminari-native methods:
 ```erb
 <%= paginate paginate_compact, :page_entries_info => page_entries_info(paginate_compact), :theme => :blacklight_compact %>
 ```
+
+![Compact](https://f.cloud.github.com/assets/111218/2059080/97fc3ee0-8b95-11e3-8c66-ab31dcd7eedb.png)
 
 ## Changing the kaminari theme
 
