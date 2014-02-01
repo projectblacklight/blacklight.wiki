@@ -38,7 +38,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[JSON API]]
 
 ### Blacklight Configuration
-* [[Solr Configuration|Configuration - Solr Configuration]]
+* [[Solr Configuration]]
 * [[Results view|Configuration - Results View]]
 * [[Facets|Configuration - Facet Fields]]
 * [[Other fields|Configuration - Solr fields]]
