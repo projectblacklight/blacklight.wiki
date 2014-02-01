@@ -68,19 +68,105 @@ Blacklight only provides default partials for these three base partials. If you 
 Blacklight can use Solr's result collapsing feature. To use this feature, set the `group` parameter to the name of the field that Blacklight should use to render collapsed result sets. 
 
 ### Fields
+
+The fields the `index_default` template uses to render fields are configured using `add_index_field`:
+
+```
+config.add_index_field 'title_display'
+```
+
+This will add a field to the display that will pull values from the Solr field 'title_display'. If the field is multivalued, Blacklight will concatenate them using a separator (", " by default). This value can also be configured:
+
+```
+config.add_index_field 'multivalued_title', separator: '; '
+```
+
+Additional configuration options can be also be used:
+
 #### Labels
 
-#### Solr Fields
+By default, Blacklight will calculate a default label by `humanizing` the Solr field (which is rarely desirable, but convenient for initial configuration). To customize the label, a `:label` option can be provided.
+
+```ruby
+config.add_index_field 'title_display', label: "Title"
+```
+
+Or, using i18n syntax, may look something like:
+
+```ruby
+config.add_index_field 'title_display', label: I18n.t('my.application.index.title_display')
+```
+
+The given label is also passed through an i18n filter for adding e.g. prefixes and suffixes. By default, Blacklight will append a ":" to the field value.
 
 #### Model Accessors
 
+If the value you wish to display is defined on the model, instead of in a single solr field, you can configure Blacklight to use an accessor on the SolrDocument instance:
+
+```ruby
+config.add_index_field 'title_display', :accessor: 'title'
+```
+
+This will call `document.title` to get the value of the field, e.g.:
+
+```ruby
+class SolrDocument
+  def title
+    first(:main_title) + " - " + first(:sub_title)
+  end
+end
+```
+
+will concatenate the main and sub titles.
 #### Highlight
+
+Solr supports query hit-highlighting. Blacklight can display the highlighted version of the field:
+
+```ruby
+config.add_index_field 'my_highlighted_field', highlight: true
+``
 
 #### Helper Method
 
+When preparing a value for display, Blacklight can be configured to call a custom helper method. 
+
+```ruby
+config.add_index_field 'some_field_with_an_external_link', helper_method: 'make_this_a_link'
+```
+
+```ruby
+module ApplicationHelper
+  def make_this_a_link options={}
+    options[:document] # the original document
+    options[:field] # the field to render
+    options[:value] # the value of the field
+
+    link_to options[:value], options[:value]
+  end
+end
+```
+
 #### Link To Search
 
+Some display fields are also facet fields, and often it makes sense to link the displayed value to the corresponding facet selection.
+
+```ruby
+config.add_index_field 'genre', link_to_search: true
+```
+
+Or use the value in a link to a different field (e.g. if your display field is not indexed)
+
+```ruby
+config.add_index_field 'genre', link_to_search: 'genre_facet'
+```
+
 #### Schema.org configuration
+
+```ruby
+config.add_index_field 'genre', itemprop: "genre"
+```
+
+The genre values will be marked up as schema.org genre values.
 
 ### View Types
 
