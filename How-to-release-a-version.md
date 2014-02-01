@@ -18,7 +18,7 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
 1. Prepare announcement
   * Include URL to GitHub closed issues for version 
   * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
-  * Include URL to the Github wiki [[Release Notes And Upgrade Guides]].
+  * Include URL to the Github release notes
 
 1. Release the gem 
 ```bash
