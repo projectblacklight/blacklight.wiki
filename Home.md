@@ -25,7 +25,7 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Site Search|http://projectblacklight.org/search.html]]
 * [[Demo|http://demo.projectblacklight.org]]
 * [[Example installations|Examples]]
-* [[Release Notes And Upgrade Guides]]
+* [[Release Notes And Upgrade Guides|https://github.com/projectblacklight/blacklight/releases]]
 * [[Blacklight Plugins/Addons|Blacklight-Add-ons]]
 
 ## Developing your application
