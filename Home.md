@@ -53,14 +53,19 @@ If you find that there is no other way to make your customization, please descri
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ### Blacklight Customization
+
+#### Customizing the UI
+
 * [[Theming]]: Overriding the Blacklight CSS
 * [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
+* [[Pagination]]: Advice on how to customize pagination with Kaminari
+
+#### Other Customizations
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
 * [[Configuring Rails Routes]]
 * [[Indexing your data into Solr]]
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
 * [[Blacklight on Heroku]]
-* [[Pagination]]: Advice on how to customize pagination with Kaminari
 
 ## Support
 Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
