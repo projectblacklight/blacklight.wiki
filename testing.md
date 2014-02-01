@@ -24,8 +24,9 @@ Requirements:
 Then from the root directory of your blacklight git checkout:
 
 ```
-rake ci  
+rake
 ```
+
 This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
 
 ### Step by step, with more control
