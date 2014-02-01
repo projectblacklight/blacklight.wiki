@@ -29,6 +29,9 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Blacklight Plugins/Addons|Blacklight-Add-ons]]
 
 ## Developing your application
+
+Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the Solr web site. In order to fully understand how to develop a Blacklight-based application, you should also be familiar with Solr, ways to index data into Solr, how to configure request handlers, and how to change a Solr schema. Those topics are covered in the official Apache Solr Tutorial.
+
 ### Blacklight features
 * [[Basic features|Blacklight out-of-the-box]]
 * [[Bookmarks]]
@@ -38,6 +41,11 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[JSON API]]
 
 ### Blacklight Configuration
+
+There are many ways to override specific behaviors and views in Blacklight. Blacklight is distributed as a Rails engine-based gem. All customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
+
+If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed. If you are interested in contributing code to Blacklight, see the [[Contributing to Blacklight]] page.
+
 * [[Solr Configuration]]
 * [[Results view|Configuration - Results View]]
 * [[Facets|Configuration - Facet Fields]]
