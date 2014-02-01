@@ -30,17 +30,21 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 
 ## Developing your application
 ### Blacklight features
+* [[Basic features|Blacklight out-of-the-box]]
+* [[Bookmarks]]
+* [[Saved Searches]]
 * [[Feeds]]
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 * [[JSON API]]
+
 ### Blacklight Configuration
 * [[Solr Configuration|Configuration - Solr Configuration]]
 * [[Results view|Configuration - Results View]]
 * [[Facets|Configuration - Facet Fields]]
 * [[Other fields|Configuration - Solr fields]]
+* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ### Blacklight Customization
-* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 * [[Theming]]: Overriding the Blacklight CSS
 * [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
