@@ -8,38 +8,93 @@ Note: When disabled, you are responsible for ensuring Solr returns the necessary
 
 ## Basic Configuration
 
-* partial
+```ruby
+config.add_facet_field 'format_facet'
+```
 
 * label
 
+```ruby
+config.add_facet_field 'format_facet', label: "Format"
+```
+
 * collapse
+
+```ruby
+config.add_facet_field 'format_facet', collapse: true  # the default
+```
+
+```ruby
+config.add_facet_field 'format_facet', collapse: false 
+```
 
 * show
 
-* helper_metod
+```ruby
+config.add_facet_field 'format_facet', show: false # don't display the facet, but configure it in case it displays in the constraints (or e.g. a saved search)
+```
 
+* helper_method
+
+```ruby
+config.add_facet_field 'format_facet', helper_method: :render_format_with_icon
+```
+
+```ruby
+module ApplicationHelper
+  def render_format_with_icon value
+    content_tag :span do
+      content_tag :span, '', class: "glyphicon glyphicon-#{value.parameterize}" +
+      content_tag :span, value
+    end 
+  end
+end
+```
+
+* partial
+
+```ruby
+config.add_facet_field 'format_facet', partial: 'custom_format_facet'
+```
 ## Single-value facets
 
 * single
 
+Only one value can be selected at a time. When the value is selected, the value of this field is ignored when calculating facet counts for this field.
+
+```ruby
+config.add_facet_field 'format_facet', single: true
+```
+
 ## Tag/Ex Facets
 
-More advanced uses of tag/ex can be done using the `tag` and `ex` configuration.
+Single-select facets (above) are one example of Solr's tag/ex functionality. More advanced uses of tag/ex can be done using the `tag` and `ex` configuration.
 
-* tag
-* ex
+```ruby
+config.add_facet_field 'some_field', tag: 'xyz',ex: 'xyz'
+config.add_facet_field 'mutually_exclusive_with_above', tag: 'xyz', ex: 'xyz'
+```
 
 ## Query Facets
 
-* query
+```ruby
+config.add_facet_field 'a_query_field', query: {
+  a_to_n: { label: 'A-N', fq: 'some_field:[A* TO N*]' }
+  m_to_z: { label: 'M-Z', fq: 'some_field:[A* TO N*]' }
+}
+```
 
 ## Pivot Facets
 
-* pivot
+```ruby
+config.add_facet_field 'a_pivot_facet', pivot: ['first_field', 'last_field']
+```
 
 ## Date Facets
 
-* date
+```ruby
+config.add_facet_field 'date_format', date: true
+```
 
 ## Range Facets
 
