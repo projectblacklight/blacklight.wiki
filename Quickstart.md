@@ -1,13 +1,13 @@
 Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small application that runs inside an existing Ruby on Rails project.
 
-This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application|https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration] section of the wiki.
+This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
 
 ## Pre-requisites
  * Ruby 1.9 or higher (consider using [[RVM|https://rvm.beginrescueend.com/rvm/install/]] or [[RBEnv|http://rbenv.org/]] to manage your Ruby version). 
  * Java 1.5 or higher (in order to run solr under a java servlet container)
  * **For Windows users**: You may want to use [RailsInstaller](http://railsinstaller.org/) to get a Ruby on Rails environment.
 
-> NOTE: We run our continuous integration tests against Ruby 1.9.3, Ruby 2.0 and JRuby (running in 1.9 mode) using the latest release of Rails on a Redhat Linux machine. While Blacklight may work with older versions of Ruby, we can't commit ourselves to supporting them.
+> NOTE: We run our continuous integration tests against Ruby 1.9.3, Ruby 2.0, Ruby 2.1 and JRuby (running in 1.9 mode) using Rails 3.x, 4.0 and 4.1 on travis-ci.
 
 In addition, you should have the Bundler and Rails ruby gems installed:
 
@@ -18,7 +18,7 @@ $ gem install rails
 
 ## Install and Use
 
-1. Create a new rails 3 application
+1. Create a new rails application
 
     ```bash
     $ rails new my_app      
