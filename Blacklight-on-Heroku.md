@@ -50,46 +50,7 @@ gem 'sqlite3', :groups => [:development, :test]
 gem 'pg', :group => :production
     ```
 
-* Move all gems in the asset block of `Gemfile` to the main block [see here for more info](http://stackoverflow.com/questions/9629620), changing from:
-
-    ```ruby
-    # Gems used only for assets and not required
-    # in production environments by default.
-    group :assets do
-    gem 'sass-rails',   '~> 3.2.3'
-    gem 'coffee-rails', '~> 3.2.1'
-
-    # See https://github.com/sstephenson/execjs#readme for more supported runtimes
-    # gem 'therubyracer'
-
-    gem 'uglifier', '>= 1.0.3'
-    end
-
-    # ... probably at the bottom from here on out
-
-    gem "compass-rails", "~> 1.0.0", :group => :assets
-    gem "compass-susy-plugin", "~> 0.9.0", :group => :assets
-    ```
-
-    * to the following: 
-
-    ```ruby
-    # Gems used only for assets and not required
-    # in production environments by default.
-    gem 'sass-rails',   '~> 3.2.3'
-    gem 'coffee-rails', '~> 3.2.1'
-
-    # See https://github.com/sstephenson/execjs#readme for more supported runtimes
-    # gem 'therubyracer'
-
-    gem 'uglifier', '>= 1.0.3'
-
-    # ... probably at the bottom from here on out
-
-    gem "compass-rails", "~> 1.0.0"
-    gem "compass-susy-plugin", "~> 0.9.0"
-    ```
-
+* Move all gems in the asset block of `Gemfile` to the main block [see here for more info](http://stackoverflow.com/questions/9629620) (still needed? - 2/1/2014).
 
 ## Configure Solr for your application
 
