@@ -1,1 +1,1 @@
-Sidebar?
+* [Blacklight Configuration](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration)
