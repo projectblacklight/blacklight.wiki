@@ -1,4 +1,5 @@
-The Blacklight results views can 
+Note that Solr fields you configure for display must be STORED fields in the Solr index.
+
 # Index View
 
 ![Index View](https://f.cloud.github.com/assets/111218/2058436/e322543c-8b71-11e3-90a3-6744cb6628c7.png)
