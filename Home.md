@@ -26,23 +26,29 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Demo|http://demo.projectblacklight.org]]
 * [[Example installations|Examples]]
 * [[Release Notes And Upgrade Guides]]
+* [[Blacklight Plugins/Addons|Blacklight-Add-ons]]
 
 ## Developing your application
-* [[Blacklight Configuration]]: Search results, facets, query fields
-* [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
-* [[Theming]]: Overriding the Blacklight CSS
-* [[User Authentication]]: Connecting Blacklight with an existing Authentication system
-* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
+### Blacklight features
+* [[Feeds]]
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
-* [[Common Blacklight Patterns]]
 * [[JSON API]]
+### Blacklight Configuration
+* [[Solr Configuration|Configuration - Solr Configuration]]
+* [[Results view|Configuration - Results View]]
+* [[Facets|Configuration - Facet Fields]]
+* [[Other fields|Configuration - Solr fields]]
+
+### Blacklight Customization
+* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
+* [[Theming]]: Overriding the Blacklight CSS
+* [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
+* [[User Authentication]]: Connecting Blacklight with an existing Authentication system
 * [[Configuring Rails Routes]]
 * [[Indexing your data into Solr]]
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
 * [[Blacklight on Heroku]]
 * [[Pagination]]: Advice on how to customize pagination with Kaminari
-* [[Blacklight Plugins/Addons|Blacklight-Add-ons]]
-
 
 ## Support
 Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
@@ -71,6 +77,7 @@ For a list of features and bugfixes in Blacklight releases, see the [[Release an
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
 * [[Home]]
+* [[Blacklight 4.7|https://github.com/projectblacklight/blacklight/tree/release-4.7/doc]]
 * [[Blacklight 3.x|https://github.com/projectblacklight/blacklight/tree/release-3.8/doc]]
 * [[Blacklight 3.0 or 3.1|https://github.com/projectblacklight/blacklight/tree/release-3.1/doc]]
 * [[Blacklight 2.x|https://github.com/projectblacklight/blacklight/tree/v2.9-frozen/doc]] for all Blacklight 2.x releases; version-specific documentation is also available:
