@@ -2,7 +2,9 @@ Blacklight uses Solr as its data index. Blacklight is agnostic as to how that So
 
 ## Common Patterns
 
-If you're not dealing with MARC records, you might do something like the following:
+* [[Sunspot for Indexing]]
+
+* If you're not dealing with MARC records, you might do something like the following:
 
     class MyModel < ActiveRecord::Base
       after_save :index_record
