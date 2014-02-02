@@ -6,6 +6,7 @@ Blacklight uses Solr as its data index. Blacklight is agnostic as to how that So
 
 * If you're not dealing with MARC records, you might do something like the following:
 
+```
     class MyModel < ActiveRecord::Base
       after_save :index_record
       before_destroy :remove_from_index
@@ -28,6 +29,7 @@ Blacklight uses Solr as its data index. Blacklight is agnostic as to how that So
         SolrService.commit
       end
     end
+```
 
 ## What’s the relationship between Blacklight and SolrMarc?
 
