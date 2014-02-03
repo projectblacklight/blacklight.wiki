@@ -59,7 +59,10 @@ Rock & Roll Hall of Fame
 http://catalog.rockhall.com/
 
 Stanford University
-http://searchworks.stanford.edu
+
+* http://searchworks.stanford.edu (catalog)
+* http://bv.stanford.edu (finding aid for special collection) 
+* http://frda.stanford.edu (full text plus image collection)
 
 Tufts University
 http://dl.tufts.edu
