@@ -67,7 +67,7 @@ http://catalog.rockhall.com/
 * http://searchworks.stanford.edu (catalog)
 * http://bv.stanford.edu (finding aid for special collection) 
 * http://frda.stanford.edu (full text plus image collection) / http://github.com/sul-dlss/frda
-* http://revs.stanford.edu / http://github.com/sul-dlss/revs
+* http://revslib.stanford.edu / http://github.com/sul-dlss/revs
 
 ### Tufts University
 http://dl.tufts.edu
