@@ -38,6 +38,9 @@ http://catalyst.library.jhu.edu
 * http://lcdl.library.cofc.edu/
 * Code4Lib Article - http://journal.code4lib.org/articles/8327
 
+### The National Library of Medicine's Digital Collections
+http://collections.nlm.nih.gov
+
 ### NCSU Libraries' Digital Collections: Rare and Unique Materials
 This application superseded the Historical State application which was also a Blacklight application.
 http://d.lib.ncsu.edu/collections/
