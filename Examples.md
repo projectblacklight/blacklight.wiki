@@ -1,4 +1,4 @@
-## Out of the Box Demos
+## Out of the Box Demo
 
 You can see a demonstration of the generic Blacklight plugin at http://demo.projectblacklight.org
 
