@@ -2,8 +2,7 @@
 
 You can see a demonstration of the generic Blacklight plugin at http://demo.projectblacklight.org
 
-### Blacklight 5.x demo site
-http://bootstrap3.demo.projectblacklight.org
+## Implementations
 
 ### Agriculture Network Information Center
 http://www.agnic.org/search
