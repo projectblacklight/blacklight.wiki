@@ -58,7 +58,9 @@ $ gem install rails
     ```bash
     $ rails generate blacklight:install --devise --marc
     ```
-    If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation. You can also install with no support for logged in users simply by omitting the devise install, and generating blacklight with `rails generate blacklight` (no --devise argument).
+    Including `--devise` will also generate devise-based Users into your application. If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
+
+   Including `--marc` will also generate `blacklight-marc` into your application, which adds library-specific functionality out-of-the-box. 
 
 4. Run your database migrations to create Blacklight's database tables:
 
