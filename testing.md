@@ -39,9 +39,9 @@ To create the dummy test app:
 
 (If you have an existing dummy app that is outdated, `rake engine_cart:clean` first, then `rake engine_cart:generate). 
 
-Then start up the test jetty with:
+Then start up the test jetty, on the port that tests will look for it, with:
 
-    $ rake jetty:start
+    $ environment=test rake jetty:start
 
 If you haven't yet indexed the test data in the test jetty. (??? Not sure how to do this. Run `rake ci` once to make sure test data has been indexed).  Run `rake jetty:stop` when you're done with it. 
 
