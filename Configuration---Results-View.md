@@ -68,6 +68,37 @@ Blacklight only provides default partials for these three base partials. If you 
 
 Blacklight can use Solr's result collapsing feature. To use this feature, set the `group` parameter to the name of the field that Blacklight should use to render collapsed result sets. 
 
+#### Respond_to
+
+You can also affect which search results response formats are available, in addition to the out-of-the-box HTML, JSON, Atom and RSS feeds.
+
+Options include:
+
+- use the Rails default rendering options:
+  ```ruby
+  config.index.respond_to.yaml = true
+  ```
+
+- don't render the format (e.g. for overriding defaults):
+  ```ruby
+    config.index.respond_to.yaml = false
+  ```
+
+- options for render
+  ```ruby
+    config.index.respond_to.yaml = { layout: 'custom-layout' }
+  ```
+
+- custom proc to render
+  ```ruby
+    config.index.respond_to.yaml = lambda { render text: "stuff" }
+   ```
+
+- controller method to call to render
+    ```ruby
+    config.index.respond_to.yaml = :my_custom_yaml_serialization
+    ```
+
 ### Fields
 
 The fields the `index_default` template uses to render fields are configured using `add_index_field`:
@@ -179,4 +210,15 @@ Blacklight provides a default "list" view of results.
 
 ![Show view](https://f.cloud.github.com/assets/111218/2058440/e32f32a6-8b71-11e3-9bd5-20b0a3af2fea.png)
 
-## Basic configuration
+
+## Advanced Configuration
+
+You can also use the field configuration to inject field-specific configuration
+
+```ruby
+config.add_index_field 'an_index_field', solr_params: { 'hl.alternativeField' => 'field_x'}
+config.add_show_field 'a_show_field', solr_params: { 'hl.alternativeField' => 'field_y'}
+# provided you also use: config.add_field_configuration_to_solr_request!
+```
+
+This will add field-specific parameters to the solr request.
