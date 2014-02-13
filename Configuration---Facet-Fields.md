@@ -120,3 +120,11 @@ If you want to use a particular localization format, you can provide that as wel
 ## Range Facets
 
 blacklight_range_limit
+
+## Advanced Configuration
+
+You can also use this facet configuration to inject field-specific configuration
+
+```ruby
+    config.add_facet_field :my_field, solr_params: { 'facet.mincount' => 15 }
+```
