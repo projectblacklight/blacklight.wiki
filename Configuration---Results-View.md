@@ -156,7 +156,7 @@ Solr supports query hit-highlighting. Blacklight can display the highlighted ver
 
 ```ruby
 config.add_index_field 'my_highlighted_field', highlight: true
-``
+```
 
 #### Helper Method
 
