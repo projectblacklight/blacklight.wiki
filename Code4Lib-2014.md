@@ -62,7 +62,7 @@ For more information about Blacklight see our wiki ( http://projectblacklight.or
 ## Tuesday
 
 - Tuesday (8:00 - 9:00): 
-
+      barmintor
 - Tuesday (Break #1; 10:00 - 10:20):
 
 - Tuesday (Lunch-ish; 12:10 - 13:10):
@@ -75,7 +75,7 @@ For more information about Blacklight see our wiki ( http://projectblacklight.or
 ## Wednesday
 
 - Wednesday (8 - 9am): 
-
+      barmintor
 - Wednesday (Break #1; 10:35 - 11:00):
 
 - Wednesday (Lunch-ish; 12:00 - 13:00):
@@ -90,5 +90,5 @@ For more information about Blacklight see our wiki ( http://projectblacklight.or
 ## Thursday
 
 - Thursday (8 - 9am): 
-
+      barmintor
 - Thursday (Break #1; 10:15-11:00):
