@@ -92,7 +92,7 @@ test:
     $ cd jetty; java -jar start.jar &
     ```
 
-6. Index some data. You can index test MARC records provided Blacklight running:
+6. Index some data. You can index test the MARC records provided with Blacklight by running:
 
     ```bash
     $ rake solr:marc:index_test_data
