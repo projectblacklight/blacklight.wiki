@@ -63,11 +63,11 @@ For more information about Blacklight see our wiki ( http://projectblacklight.or
 
 - Tuesday (8:00 - 9:00): 
       barmintor
-- Tuesday (Break #1; 10:00 - 10:20):
+- Tuesday (Break #1; 10:00 - 10:20): bess
 
-- Tuesday (Lunch-ish; 12:10 - 13:10):
+- Tuesday (Lunch-ish; 12:10 - 13:10): bess
 
-- Tuesday (Break #2; 14:15 - 14:30):
+- Tuesday (Break #2; 14:15 - 14:30): bess
 
 - Tuesday (Breakout; 14:30 - 15:40):
       cbeer
