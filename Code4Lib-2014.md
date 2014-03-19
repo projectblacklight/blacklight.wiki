@@ -76,7 +76,7 @@ For more information about Blacklight see our wiki ( http://projectblacklight.or
 
 - Wednesday (8 - 9am): 
       barmintor
-- Wednesday (Break #1; 10:35 - 11:00): ksprague
+- Wednesday (Break #1; 10:35 - 11:00): ksprague, ejames
 
 - Wednesday (Lunch-ish; 12:00 - 13:00):
 
