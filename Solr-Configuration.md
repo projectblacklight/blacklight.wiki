@@ -75,14 +75,14 @@ end
 
 [Search Handler](http://wiki.apache.org/solr/SearchHandler)
 
-default_solr_params
-blacklight_config.qt
-blacklight_config.solr_path
-
-document_solr_request_handler
-document_solr_path
-document_unique_id_param
-default_document_solr_params
+Blacklight configuration parameters to directly add solr request parameters:
+* default_solr_params
+* qt
+* solr_path
+* document_solr_request_handler
+* document_solr_path
+* document_unique_id_param
+* default_document_solr_params
 
 ### Request handlers
 
