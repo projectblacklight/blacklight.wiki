@@ -1,9 +1,8 @@
 #
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/logo.png]]
 
-## Introduction
 
-Blacklight is an open source, Ruby on Rails engine/gem that provides a discovery interface for  [Apache Solr](http://lucene.apache.org/solr). Blacklight provides a basic user interface for searching a Solr index, and provides search box, facet constraints, stable document urls, etc., all of which is customizable via Rails (templating) mechanisms.  Blacklight accommodates heterogeneous data, allowing different information displays for different types of objects. 
+Blacklight is an open source, Ruby on Rails Engine that provides a basic discovery interface for searching an [Apache Solr](http://lucene.apache.org/solr) index, and provides search box, facet constraints, stable document urls, etc., all of which is customizable via Rails (templating) mechanisms. Blacklight accommodates heterogeneous data, allowing different information displays for different types of objects. 
 
 Some other features include:
 
@@ -16,7 +15,23 @@ Some other features include:
 * Results sorting
 * Tools for exporting records to Refworks or Endnote, sending records via Email or SMS, or as a formatted citation.
 
-A [demo application](http://demo.projectblacklight.org) uses the latest version of Blacklight to display a basic library catalog.
+## About this guide
+
+This guide provides high-level documentation of Blacklight, and supplements [RubyDocs](http://rubydoc.info/gems/blacklight) and the [Blacklight wiki](http://github.com/projectblacklight/blacklight/wiki). It is structured to address a broad spectrum of needs, ranging from new developers getting started to well-experienced developers extending their application or troubleshooting. It should be of use at any point in the application life cycle.
+
+This guide assumes you have prior experience with Ruby and Ruby on Rails. If you have no prior experience with either, you will find a very steep learning curve diving straight into Blacklight. There are some good free resources on the internet for learning Ruby, including:
+
+- [Mr. Neighborly's Humble Little Ruby Book](http://www.humblelittlerubybook.com/)
+- [Programming Ruby](http://ruby-doc.com/docs/ProgrammingRuby/)
+- [Why's (Poignant) Guide to Ruby](http://mislav.uniqpath.com/poignant-guide/)
+
+And resources for learning Rails, including:
+
+- [Rails tutorial](http://ruby.railstutorial.org/)
+- [Learn Rails](https://learn.thoughtbot.com/rails)
+- [Railsbridge](http://docs.railsbridge.org/docs/)
+
+In order to fully understand this guide, you should also familiarize yourself with Apache Solr, ways to index data into Solr, how to configure request handlers, and the Solr schema format. Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
 
 > NOTE: This wiki provides developer documentation for the latest Blacklight release. For documentation of older releases, see the end of this page.
 
@@ -28,16 +43,12 @@ A [demo application](http://demo.projectblacklight.org) uses the latest version 
 * [[Release Notes And Upgrade Guides|https://github.com/projectblacklight/blacklight/releases]]
 * [[Blacklight Plugins/Addons|Blacklight-Add-ons]]
 
-## Developing your application
-
-Blacklight provides a Ruby on Rails -based interface to the Apache Solr Enterprise Search Server. More information about Solr is available at the Solr web site. In order to fully understand how to develop a Blacklight-based application, you should also be familiar with Solr, ways to index data into Solr, how to configure request handlers, and how to change a Solr schema. Those topics are covered in the official Apache Solr Tutorial.
-
-### Blacklight features
+## Blacklight features
 * [[Basic features|Blacklight out-of-the-box]]
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 * APIs: [[Atom Responses]], [[JSON API]]
 
-### Blacklight Configuration
+## Blacklight Configuration
 
 There are many ways to override specific behaviors and views in Blacklight. Blacklight is distributed as a Rails engine-based gem. All customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
 
@@ -49,15 +60,15 @@ If you find that there is no other way to make your customization, please descri
 * [[Other fields|Configuration - Solr fields]]
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
-### Blacklight Customization
+## Blacklight Customization
 
-#### Customizing the UI
+### Customizing the UI
 
 * [[Theming]]: Overriding the Blacklight CSS
 * [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
 * [[Pagination]]: Advice on how to customize pagination with Kaminari
 
-#### Other Customizations
+### Other Customizations
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
 * [[Configuring Rails Routes]]
 * [[Indexing your data into Solr]]
