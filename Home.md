@@ -6,6 +6,8 @@
 ***
 
 
+> NOTE: This wiki provides developer documentation for the latest Blacklight release. For documentation of older releases, see the end of this page.
+
 Blacklight is an open source, Ruby on Rails Engine that provides a basic discovery interface for searching an [Apache Solr](http://lucene.apache.org/solr) index, and provides search box, facet constraints, stable document urls, etc., all of which is customizable via Rails (templating) mechanisms. Blacklight accommodates heterogeneous data, allowing different information displays for different types of objects. 
 
 Some other features include:
@@ -21,9 +23,9 @@ Some other features include:
 
 ## About this guide
 
-This guide provides high-level documentation of Blacklight, and supplements [RubyDocs](http://rubydoc.info/gems/blacklight) and the [Blacklight wiki](http://github.com/projectblacklight/blacklight/wiki). It is structured to address a broad spectrum of needs, ranging from new developers getting started to well-experienced developers extending their application or troubleshooting. It should be of use at any point in the application life cycle.
+This wiki provides high-level documentation of Blacklight and supplements the low-level [RubyDocs](http://rubydoc.info/gems/blacklight). It is structured to address a broad spectrum of needs, ranging from new developers getting started to well-experienced developers extending their application or troubleshooting. It should be of use at any point in the application life cycle.
 
-This guide assumes you have prior experience with Ruby and Ruby on Rails. If you have no prior experience with either, you will find a very steep learning curve diving straight into Blacklight. There are some good free resources on the internet for learning Ruby, including:
+This wiki assumes you have prior experience with Ruby and Ruby on Rails. If you have no prior experience with either, you will find a very steep learning curve diving straight into Blacklight. There are some good free resources on the internet for learning Ruby, including:
 
 - [Mr. Neighborly's Humble Little Ruby Book](http://www.humblelittlerubybook.com/)
 - [Programming Ruby](http://ruby-doc.com/docs/ProgrammingRuby/)
@@ -36,8 +38,6 @@ And resources for learning Rails, including:
 - [Railsbridge](http://docs.railsbridge.org/docs/)
 
 In order to fully understand this guide, you should also familiarize yourself with Apache Solr, ways to index data into Solr, how to configure request handlers, and the Solr schema format. Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
-
-> NOTE: This wiki provides developer documentation for the latest Blacklight release. For documentation of older releases, see the end of this page.
 
 ## Blacklight features
 * [[Basic features|Blacklight out-of-the-box]]
