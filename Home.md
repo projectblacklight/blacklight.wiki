@@ -78,7 +78,6 @@ Some Blacklight developers aso hang out on our IRC channel, usually during North
 ## Contributing to Blacklight
 
 * [[Contributing to Blacklight]]
-* [[Community Principles]]
 * [[How to release a version]]
 * [[Testing]]
 
