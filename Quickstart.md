@@ -2,42 +2,79 @@ Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small applica
 
 This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
 
-## Pre-requisites
- * Ruby 1.9 or higher (consider using [[RVM|https://rvm.beginrescueend.com/rvm/install/]] or [[RBEnv|http://rbenv.org/]] to manage your Ruby version). 
- * Java 1.5 or higher (in order to run solr under a java servlet container)
- * **For Windows users**: You may want to use [RailsInstaller](http://railsinstaller.org/) to get a Ruby on Rails environment.
+## Dependencies
+To get started with Blacklight, first [install Ruby](http://ruby.railstutorial.org/ruby-on-rails-tutorial-book#sec-install_ruby) and [install Rails](http://ruby.railstutorial.org/ruby-on-rails-tutorial-book#sec-install_rails), if you don't have it installed already. You'll need Ruby 1.9 or higher, and Rails 3.2 or higher.
 
-> NOTE: We run our continuous integration tests against Ruby 1.9.3, Ruby 2.0, Ruby 2.1 and JRuby (running in 1.9 mode) using Rails 3.x, 4.0 and 4.1 on travis-ci.
+To run Solr, you'll also need Java installed.
 
-In addition, you should have the Bundler and Rails ruby gems installed:
+### Got Ruby?
 
-```bash
-$ gem install bundler
-$ gem install rails
+You should have Ruby 1.9 or greater installed.
+
+```console
+$ ruby -version
+  ruby 2.1.1p76 (2014-02-24 revision 45161) [x86_64-darwin13.0]
 ```
 
-## Install and Use
+### Got Rails?
 
-1. Create a new rails application
+Blacklight works with Rails 3.2 and Rails 4.x, although we strongly encourage you to use Rails 4.
 
-    ```bash
-    $ rails new my_app      
-    #      create  
-    #      create  README
-    #      create  Rakefile
-    #      create  config.ru
-    #      create  .gitignore
-    #      create  Gemfile
-    #      [...]
+```console
+$ rails --version
+  Rails 4.0.3
+```
 
-    $ cd my_app
-    ```
+### Got Java?
 
-    Rails automatically created an `public/index.html` file. However, Blacklight will provide a default `root` route for your application, so you probably want to remove it:
+```console
+$ java -version
 
-    ```bash
-    $ rm public/index.html
-    ```
+java version "1.6.0_0"
+IcedTea6 1.3.1 (6b12-0ubuntu6.1) Runtime Environment (build 1.6.0_0-b12)
+OpenJDK Client VM (build 1.6.0_0-b12, mixed mode, sharing)
+```
+
+The output will vary, but you need to make sure you have version 1.6 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version from Oracle at http://www.oracle.com/technetwork/java/index.html.
+
+## Creating a new application the easy way
+
+```console
+$ mkdir projects
+$ cd projects
+$ rails new search_app -m https://raw.github.com/projectblacklight/blacklight/master/template.demo.rb
+      create  
+      create  README.rdoc
+      create  Rakefile
+      create  config.ru
+      create  .gitignore
+      create  Gemfile
+      create  app
+      create  app/assets/javascripts/application.js
+      create  app/assets/stylesheets/application.css
+      create  app/controllers/application_controller.rb
+      create  app/helpers/application_helper.rb
+      create  app/views/layouts/application.html.erb
+      create  app/assets/images/.keep
+      create  app/mailers/.keep
+      create  app/models/.keep
+      create  app/controllers/concerns/.keep
+  
+.
+.
+.
+Your bundle is complete! Use `bundle show [gemname]` to see where a bundled
+gem is installed.
+```
+
+## Creating a new application the hard way
+
+1. Create a new, blank Rails application
+
+   ```console
+   $ rails new my_new_blacklightapp
+    ...
+   ```
 
 2. Append this line to your application's `Gemfile`
 
@@ -56,7 +93,7 @@ $ gem install rails
 3. Install blacklight using Devise for user authentication: 
 
     ```bash
-    $ rails generate blacklight:install --devise --marc
+    $ rails generate blacklight:install --devise --marc --jettywrapper
     ```
     Including `--devise` will also generate devise-based Users into your application. If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
 
@@ -64,43 +101,25 @@ $ gem install rails
 
 4. Run your database migrations to create Blacklight's database tables:
 
-    ```bash
+    ```console
     $ rake db:migrate
     ```
 
-5. You will need to install and configure Solr. You can install
-Blacklight's example Solr configuration (using the jetty servlet container) that is configured to work with
-the Blacklight defaults:
+6.  Make sure your Solr server is running. If you installed the Blacklight using the `--jettywrapper` option, you can start the Jetty/Solr server using:
 
-    ```bash
-    $ rails generate blacklight:jetty
-    ```
-
-    **For Windows Users: ** This step will only work on *nix platforms. You can manually download and extract a tagged version of [blacklight-jetty](https://github.com/projectblacklight/blacklight-jetty/tags). After extracting the file, you need to update the `config/jetty.yml` file to add the `jetty_home` key to your test environment, e.g.:
-
-    ```yaml
-test:
-  jetty_port: <%= ENV['TEST_JETTY_PORT'] || 8888 %> 
-  jetty_home: <%= ENV['TEST_JETTY_PATH'] || File.join(Rails.root, 'test_jetty') %>
-  startup_wait: 15
-    ```
-
-
-6.  Make sure your Solr server is running. If you installed the Blacklight demo Solr/Jetty package, you can start the Jetty/Solr server using:
-
-    ```bash
-    $ cd jetty; java -jar start.jar &
+    ```console
+    $ rake jetty:start
     ```
 
 6. Index some data. You can index test the MARC records provided with Blacklight by running:
 
-    ```bash
+    ```console
     $ rake solr:marc:index_test_data
     ```
 
 7. Start up your application
 
-    ```bash
+    ```console
     $ rails server
     ```
 
@@ -110,7 +129,7 @@ Visit the catalog at [[http://localhost:3000/catalog]].
 
 You should see the Blacklight interface with 30 MARC records for testing. Additional MARC records are available from the [[blacklight-data|https://github.com/projectblacklight/blacklight-data]] repository. These can be ingested into Solr using SolrMarc, 
 
-```bash
+```console
 $ rake solr:marc:index MARC_FILE=(path to file)
 ```
 
