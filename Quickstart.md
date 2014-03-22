@@ -111,7 +111,7 @@ gem is installed.
     $ rake jetty:start
     ```
 
-    For the initial install of Blacklight you may need to download Jetty by running:
+    For the initial install of Blacklight you may need to download Jetty by running before starting it:
    
     ```console
     $ rake jetty:clean
