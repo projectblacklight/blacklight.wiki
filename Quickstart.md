@@ -111,6 +111,12 @@ gem is installed.
     $ rake jetty:start
     ```
 
+    For the initial install of Blacklight you may need to download Jetty by running:
+   
+    ```console
+    $ rake jetty:clean
+    ```
+
 6. Index some data. You can index test the MARC records provided with Blacklight by running:
 
     ```console
