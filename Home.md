@@ -53,9 +53,9 @@ Blacklight tries to address the "80% use case" out of the box and through some s
 The Blacklight configuration is an `OpenStruct`; in addition to the Blacklight-defined configuration discussed in the sections below, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
 
 * [[Solr Configuration]]
+* [[Discovery|Configuration - Solr fields]]
 * [[Results view|Configuration - Results View]]
 * [[Facets|Configuration - Facet Fields]]
-* [[Other fields|Configuration - Solr fields]]
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ## Blacklight Customization
