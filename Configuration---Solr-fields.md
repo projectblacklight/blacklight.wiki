@@ -77,14 +77,11 @@ config.sort_fields['year'].label = "Year Created"
 
 ## Targeting Search Queries at Configurable Fields
 
-* Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
+Search queries can be targeted at configurable fields (or sets of fields) to return precise search results.
+
+<img align="right" src="https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png" />
 
 ```ruby
-    # This one uses all the defaults set by the solr request handler. Which
-    # solr request handler? The one set in config[:default_solr_parameters][:qt],
-    # since we aren't specifying it otherwise. 
-    
     config.add_search_field 'all_fields', :label => 'All Fields'
 ```
 
@@ -107,4 +104,3 @@ config.sort_fields['year'].label = "Year Created"
       }
     end
 ```
-## View Types
