@@ -1,6 +1,32 @@
-## Search Fields
+# Discovery configuration
 
-### Targeting Search Queries at Configurable Fields
+In this section, we will discuss some of the features available to control the discovery experience, including pagination, sorting, and fielded searches.
+
+## Per Page
+
+![Out-of-the-box per-page widget](https://f.cloud.github.com/assets/111218/2491030/2ce8acc0-b1d7-11e3-8466-659a1759dde7.png)
+
+Three configuration options control the behavior of the per-page and pagination controls.
+
+```ruby
+config.per_page # [10,20,50,100]
+config.default_per_page # the first per_page value, or the value given here
+config.max_per_page # 100
+```
+
+The options presented in the per-page dropdown are the values for the `per_page` configuration, in the order given. In our catalog controller configuration
+
+
+## Sort Fields
+
+```ruby
+    config.add_sort_field 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
+    config.add_sort_field 'pub_date_sort desc, title_sort asc', :label => 'year'
+    config.add_sort_field 'author_sort asc, title_sort asc', :label => 'author'
+    config.add_sort_field 'title_sort asc, pub_date_sort desc', :label => 'title'
+```
+
+## Targeting Search Queries at Configurable Fields
 
 * Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
@@ -32,11 +58,4 @@
       }
     end
 ```
-## Sort Fields
-
-```ruby
-    config.add_sort_field 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
-    config.add_sort_field 'pub_date_sort desc, title_sort asc', :label => 'year'
-    config.add_sort_field 'author_sort asc, title_sort asc', :label => 'author'
-    config.add_sort_field 'title_sort asc, pub_date_sort desc', :label => 'title'
-```
+## View Types
