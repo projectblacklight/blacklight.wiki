@@ -61,6 +61,7 @@ The Blacklight configuration is an `OpenStruct`; in addition to the Blacklight-d
 
 There are many ways to override specific behaviors and views in Blacklight. Because Blacklight is distributed as a Rails engine-based gem, all customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
 
+* [[Understanding Rails and Blacklight]] How the Blacklight engine integrates with your application
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ### Customizing the UI
