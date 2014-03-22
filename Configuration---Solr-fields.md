@@ -4,7 +4,7 @@ In this section, we will discuss some of the features available to control the d
 
 ## Per Page
 
-![Out-of-the-box per-page widget](https://f.cloud.github.com/assets/111218/2491030/2ce8acc0-b1d7-11e3-8466-659a1759dde7.png)
+<img align="right" src="https://f.cloud.github.com/assets/111218/2491030/2ce8acc0-b1d7-11e3-8466-659a1759dde7.png" />
 
 Three configuration options control the behavior of the per-page and pagination controls.
 
@@ -14,8 +14,22 @@ config.default_per_page # the first per_page value, or the value given here
 config.max_per_page # 100
 ```
 
-The options presented in the per-page dropdown are the values for the `per_page` configuration, in the order given. In our catalog controller configuration
+The options presented in the per-page dropdown are the values for the `per_page` configuration, in the order given. The `default_per_page` can  be used if you want to offer a default per-page value that isn't the smallest value. Finally, `max_per_page` is used as a sanity check for user-supplied values. 
 
+We can explicitly set the configuration in our `CatalogController` configuration:
+
+<img align="right" src="https://f.cloud.github.com/assets/111218/2491066/6cc93f38-b1d9-11e3-9047-f6beccbb93ff.png" />
+
+```ruby
+class CatalogController
+...
+  configure_blacklight do |config|
+    ...
+    config.per_page = [6,12,24,48]
+    config.default_per_page = 24
+  end
+end
+```
 
 ## Sort Fields
 
