@@ -79,7 +79,7 @@ gem is installed.
 2. Append this line to your application's `Gemfile`
 
     ```ruby
-    gem 'blacklight'
+    gem 'blacklight', ">= 5.3.0"
     ```
 
     Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
