@@ -56,11 +56,12 @@ The Blacklight configuration is an `OpenStruct`; in addition to the Blacklight-d
 * [[Discovery|Configuration - Solr fields]]
 * [[Results view|Configuration - Results View]]
 * [[Facets|Configuration - Facet Fields]]
-* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ## Blacklight Customization
 
 There are many ways to override specific behaviors and views in Blacklight. Because Blacklight is distributed as a Rails engine-based gem, all customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
+
+* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ### Customizing the UI
 
