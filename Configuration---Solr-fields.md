@@ -33,11 +33,46 @@ end
 
 ## Sort Fields
 
+You can configure the available sort options. The sort parameter is passed through to Solr, so the value must be a supported [sort format](http://wiki.apache.org/solr/CommonQueryParameters#sort).
+
 ```ruby
-    config.add_sort_field 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
-    config.add_sort_field 'pub_date_sort desc, title_sort asc', :label => 'year'
-    config.add_sort_field 'author_sort asc, title_sort asc', :label => 'author'
-    config.add_sort_field 'title_sort asc, pub_date_sort desc', :label => 'title'
+config.add_sort_field 'score desc, pub_date_sort desc, title_sort asc', :label => 'relevance'
+config.add_sort_field 'pub_date_sort desc, title_sort asc', :label => 'year'
+config.add_sort_field 'author_sort asc, title_sort asc', :label => 'author'
+config.add_sort_field 'title_sort asc, pub_date_sort desc', :label => 'title'
+```
+
+#### An aside about Blacklight solr field configurations
+
+The Blacklight solr field configuration is very expressive, and supports several different flavors of configuration. These are all functionally equivalent:
+
+```ruby
+config.add_sort_field 'pub_date_sort desc, title_sort asc', :label => 'year'
+
+# for sort fields, the `sort` key contains the Solr sort information. For other fields, the `field` key is used.
+config.add_sort_field :sort => 'pub_date_sort desc, title_sort asc', :label => 'year'
+
+# the "key" (first argument) will be used in user-facing url parameters.
+config.add_sort_field 'year', :sort => 'pub_date_sort desc, title_sort asc', :label => 'year' 
+
+# The block format may be useful when using complex logic in the configuration settings
+config.add_sort_field 'year' do |field|
+  field.sort = 'pub_date_sort desc, title_sort asc'
+  field.label = field.key.humanize
+end
+
+# The array-format allows you to add multiple values at once.
+config.add_sort_field [
+  {sort: 'pub_date_sort desc, title_sort asc', label: 'year}, { sort: '....', ...}
+]
+```
+
+You may choose the format that is appropriately concise and legible in the context of your application and configuration.
+
+The `add_*_field` is appending values to a configuration hash. In some cases, it may be useful to modify that hash directly.
+
+```ruby
+config.sort_fields['year'].label = "Year Created"
 ```
 
 ## Targeting Search Queries at Configurable Fields
