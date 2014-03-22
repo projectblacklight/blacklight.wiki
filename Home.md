@@ -47,9 +47,10 @@ In order to fully understand this guide, you should also familiarize yourself wi
 
 ## Blacklight Configuration
 
-There are many ways to override specific behaviors and views in Blacklight. Blacklight is distributed as a Rails engine-based gem. All customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
+Blacklight tries to address the "80% use case" out of the box and through some simple configuration can be adapted to work with your data. The available Blacklight configuration, and their default values, is shown in
+[`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/master/lib/blacklight/configuration.rb).
 
-If you find that there is no other way to make your customization, please describe your problem on the [[mailing list|http://groups.google.com/group/blacklight-development]] -- we'll do the best we can to help out, and even make changes to Blacklight as needed. If you are interested in contributing code to Blacklight, see the [[Contributing to Blacklight]] page.
+The Blacklight configuration is an `OpenStruct`; in addition to the Blacklight-defined configuration discussed in the sections below, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
 
 * [[Solr Configuration]]
 * [[Results view|Configuration - Results View]]
@@ -58,6 +59,8 @@ If you find that there is no other way to make your customization, please descri
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
 ## Blacklight Customization
+
+There are many ways to override specific behaviors and views in Blacklight. Because Blacklight is distributed as a Rails engine-based gem, all customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
 
 ### Customizing the UI
 
