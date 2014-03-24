@@ -105,17 +105,19 @@ gem is installed.
     $ rake db:migrate
     ```
 
+
+5. For the initial install of Blacklight you may need to download Jetty by running before starting it:
+   
+    ```console
+    $ rake jetty:clean
+    ```
+
 6.  Make sure your Solr server is running. If you installed the Blacklight using the `--jettywrapper` option, you can start the Jetty/Solr server using:
 
     ```console
     $ rake jetty:start
     ```
 
-    For the initial install of Blacklight you may need to download Jetty by running before starting it:
-   
-    ```console
-    $ rake jetty:clean
-    ```
 
 6. Index some data. You can index test the MARC records provided with Blacklight by running:
 
