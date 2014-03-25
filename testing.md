@@ -24,7 +24,7 @@ Requirements:
 Then from the root directory of your blacklight git checkout:
 
 ```
-rake
+bundle exec rake
 ```
 
 This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
@@ -35,24 +35,24 @@ This ensure a test Solr exists and is running, creates a test application, and l
 
 To create the dummy test app:
 
-    $ rake engine_cart:generate
+    $ bundle exec rake engine_cart:generate
 
 (If you have an existing dummy app that is outdated, `rake engine_cart:clean` first, then `rake engine_cart:generate). 
 
 Then start up the test jetty, on the port that tests will look for it, with:
 
-    $ environment=test rake jetty:start
+    $ bundle exec environment=test rake jetty:start
 
 If you haven't yet indexed the test data in the test jetty. (??? Not sure how to do this. Run `rake ci` once to make sure test data has been indexed).  Run `rake jetty:stop` when you're done with it. 
 
 Then run all the specs with:
 
-    $ rake spec
+    $ bundle exec rake spec
 
 Or just run one spec
 
-    $ rake spec SPEC=just/one_spec.rb
+    $ bundle exec rake spec SPEC=just/one_spec.rb
 
 And stop your test solr when you're done with it:
 
-    $ rake jetty:stop
+    $ bundle exec rake jetty:stop
