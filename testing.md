@@ -41,7 +41,7 @@ To create the dummy test app:
 
 Then start up the test jetty, on the port that tests will look for it, with:
 
-    $ bundle exec environment=test rake jetty:start
+    $ environment=test bundle exec rake jetty:start
 
 If you haven't yet indexed the test data in the test jetty. (??? Not sure how to do this. Run `rake ci` once to make sure test data has been indexed).  Run `rake jetty:stop` when you're done with it. 
 
