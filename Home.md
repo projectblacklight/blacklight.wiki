@@ -75,7 +75,6 @@ There are many ways to override specific behaviors and views in Blacklight. Beca
 * [[Configuring Rails Routes]]
 * [[Indexing your data into Solr]]
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
-* [[Blacklight on Heroku]]
 
 ## Support
 Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
