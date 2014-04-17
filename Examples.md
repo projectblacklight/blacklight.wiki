@@ -74,6 +74,9 @@ http://catalog.rockhall.com/
 ### Tufts University
 http://dl.tufts.edu
 
+### University of Miami
+https://library.miami.edu/udvd 
+
 ### University of Virginia
 http://search.lib.virginia.edu
 
