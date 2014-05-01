@@ -1,11 +1,3 @@
-#
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/logo.png]]
-
-***
-[[Quickstart Guide|Quickstart]] · [[Site Search|http://projectblacklight.org/search.html]] · [[Demo|http://demo.projectblacklight.org]] · [[Example installations|Examples]]
-***
-
-
 > NOTE: This wiki provides developer documentation for the latest Blacklight release. For documentation of older releases, see the end of this page.
 
 Blacklight is an open source, Ruby on Rails Engine that provides a basic discovery interface for searching an [Apache Solr](http://lucene.apache.org/solr) index, and provides search box, facet constraints, stable document urls, etc., all of which is customizable via Rails (templating) mechanisms. Blacklight accommodates heterogeneous data, allowing different information displays for different types of objects. 
