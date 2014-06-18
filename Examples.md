@@ -107,3 +107,5 @@ The UI component of the Hydra Framework - http://projecthydra.org
 ## Media/Presentations
 
 * ["Highly Relevant Search Result Ranking for Large Law Enforcement Information Sharing Systems"](http://www.lucidimagination.com/blog/2011/06/01/solr-and-law-enforcement-highly-relevant-results-can-be-a-crime/), presented by Ronald Mayer of Forensic Logic at Lucene Revolution 2011 - Blacklight was used to quickly provide a proof-of-concept on law enforcement data.
+
+* [Podcast: Project Blacklight, Hydra and Libraries in the Digital Age](http://www.lucidworks.com/blog/podcast-project-blacklight-hydra-and-libraries-in-the-digital-age/) Interview with Bess Sadler for the SolrCluster podcast. Origins of the Blacklight software, the Hydra Project, some of the challenges facing libraries with regard to search and management of digital content, and future Blacklight development projects like Spotlight and GeoBlacklight are discussed.
