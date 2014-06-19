@@ -49,9 +49,6 @@ http://d.lib.ncsu.edu/collections/
 * Andre Studios 1930-1941 - http://andrestudios.nypl.org 
 * Prints & Photographs Online Catalog - http://wallachprintsandphotos.nypl.org/
 
-### Northwest Digital Archives
-http://nwda.projectblacklight.org
-
 ### Northwestern University Library Archival and Manuscript Collections
 http://findingaids.library.northwestern.edu
 
