@@ -12,7 +12,7 @@ To run Solr, you'll also need Java installed.
 You should have Ruby 1.9 or greater installed.
 
 ```console
-$ ruby -version
+$ ruby --version
   ruby 2.1.1p76 (2014-02-24 revision 45161) [x86_64-darwin13.0]
 ```
 
