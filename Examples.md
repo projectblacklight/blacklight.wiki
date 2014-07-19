@@ -10,7 +10,7 @@ http://www.agnic.org/search
 ### American Legislative and Issue Campaign Exchange (ALICE)
 http://alicelaw.org/
 
-### Archives Engine West (images, documents, and other materials in digital collections around the western US)
+### Archive Engine West
 http://aew.orbiscascade.org
 
 ### Bibliothèque Clermont Université 
