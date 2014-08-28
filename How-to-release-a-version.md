@@ -16,7 +16,7 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
 
 ```code
-[Commit History](https://github.com/projectblacklight/blacklight/compare/v5.x.0...v5.x.0) | [Milestone](https://github.com/projectblacklight/blacklight/issues?milestone={milestone here})
+[Commit History](https://github.com/projectblacklight/blacklight/compare/v5.x.0...v5.x.0) | [Milestone](https://github.com/projectblacklight/blacklight/issues?milestone:{milestone here})
 
 (anything important about this release, themes, etc)
 
