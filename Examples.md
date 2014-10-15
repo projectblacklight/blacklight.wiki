@@ -97,6 +97,9 @@ http://openvault.wgbh.org
     http://libsearch.hull.ac.uk/
     https://github.com/uohull/blah
 
+### Universiteitsbibliotheek Gent (Ghent University Library, Belgium)
+http://lib.ugent.be
+
 ### The World Maritime University (using Koha ILS )
 http://beacon.wmu.se
 
