@@ -86,7 +86,7 @@ A counter-part to default_solr_params is default_document_solr_params, which is 
 Blacklight will add a query parameter called `id` containing the unique key for your document. It can be referenced as a Solr local parameter (as above) in your queries.
 
 
-### results views (index and show)
+### Results views (index and show)
 
 
 You can configure the fields and labels that are display for search results on the search and document views.
@@ -186,7 +186,7 @@ You can have Blacklight send the most basic highlighting parameters for you, if 
 
 This will enable the highlighting component and send 'hl.fl' parameters for the fields you wanted highlighted, but you will likely want to tweak this behavior further.
 
-### facet fields
+### Facet fields
 
 Faceted search allows users to constrain searches by controlled vocabulary items
 [[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
@@ -202,7 +202,7 @@ Note that these must be INDEXED fields in the Solr index, and are generally a si
     config.add_facet_field 'language_facet', :label => 'Language', :limit => true 
 ```
 
-### Facet View Helpers
+### Facet View Helpers [v.4.2.0+]
 
 You can supply a :helper_method argument to configure what you would like displayed for the facet's text, e.g:
 
@@ -245,7 +245,7 @@ If your data is strings, you can use this to perform an alphabetical sort of the
 If you want Solr to add the configured facets and facet queries to the Solr query it sends, you should also add:
 
 ```ruby
-    config.add_facet_fields_to_solr_request!
+    config.add_facet_fields_to_solr_request!  # deprecated: use add_facet_field :include_in_request instead
 ```
 
 ### Date-based facets
