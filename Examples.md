@@ -103,6 +103,12 @@ http://lib.ugent.be
 ### The World Maritime University (using Koha ILS )
 http://beacon.wmu.se
 
+### Yale University
+* Collection of Musical Instruments
+    http://collection-media.yale.edu/
+* School of Music media site
+    http://music-media.yale.edu/
+
 
 The UI component of the Hydra Framework - http://projecthydra.org
 
