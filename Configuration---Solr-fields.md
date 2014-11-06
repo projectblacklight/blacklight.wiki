@@ -79,7 +79,7 @@ config.sort_fields['year'].label = "Year Created"
 
 Search queries can be targeted at configurable fields (or sets of fields) to return precise search results.
 
-<img align="right" src="https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png" />
+<img src="https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png" />
 
 ```ruby
     config.add_search_field 'all_fields', :label => 'All Fields'
