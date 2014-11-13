@@ -55,6 +55,7 @@ There are many ways to override specific behaviors and views in Blacklight. Beca
 
 * [[Understanding Rails and Blacklight]] How the Blacklight engine integrates with your application
 * [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
+* [[Adding new document actions]] How to extend the document actions with application-specific behavior
 
 ### Customizing the UI
 
