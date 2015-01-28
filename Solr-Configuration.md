@@ -43,6 +43,12 @@ class CatalogController < ApplicationController
 end
 
 module MyApplicationRuntimeConfiguration
+  def solr_repository
+    @solr_repository ||= MyCustomSolrRepository.new(blacklight_config)
+  end
+end
+
+class MyCustomSolrRepository < Blacklight::SolrRepository
   def blacklight_solr
     @blacklight_solr ||= RSolr::Custom::Client.new :user => current_user.id
   end
