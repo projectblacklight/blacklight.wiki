@@ -60,7 +60,7 @@ end
 # config/routes
 Rails.application.routes.draw do
    ...
-  get '/catalog/:id/my_custom_action' => 'catalog#my_custom_action, as: 'my_custom_action_catalog'
+  get '/catalog/:id/my_custom_action' => 'catalog#my_custom_action', as: 'my_custom_action_catalog'
 end
 ```
 
