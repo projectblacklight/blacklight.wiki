@@ -66,7 +66,7 @@ http://catalog.rockhall.com/
 
 ### Stanford University
 
-* http://searchworks.stanford.edu (catalog)
+* http://searchworks.stanford.edu (catalog) / https://github.com/sul-dlss/SearchWorks
 * http://bv.stanford.edu (finding aid for special collection) 
 * http://frda.stanford.edu (full text plus image collection) / http://github.com/sul-dlss/frda
 * http://revslib.stanford.edu / http://github.com/sul-dlss/revs
