@@ -120,7 +120,7 @@ $ cd search_app
     ```console
     $ rake jetty:start
     ```
-
+   You should be able to navigate to Solr at http://localhost:8983/solr/#/blacklight-core/query
 
 2. Index some data. You can index test the MARC records provided with Blacklight by running:
 
