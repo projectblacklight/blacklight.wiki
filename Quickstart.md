@@ -65,6 +65,7 @@ $ rails new search_app -m https://raw.github.com/projectblacklight/blacklight/ma
 .
 Your bundle is complete! Use `bundle show [gemname]` to see where a bundled
 gem is installed.
+$ cd search_app
 ```
 
 ## Creating a new application the hard way
@@ -73,13 +74,15 @@ gem is installed.
 
    ```console
    $ rails new my_new_blacklightapp
+   $ cd my_new_blacklightapp
     ...
    ```
 
-2. Append this line to your application's `Gemfile`
+2. Append these lines to your application's `Gemfile`
 
     ```ruby
     gem 'blacklight', ">= 5.3.0"
+    gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw]
     ```
 
     Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
@@ -111,21 +114,25 @@ gem is installed.
     ```console
     $ rake jetty:clean
     ```
-
-6.  Make sure your Solr server is running. If you installed the Blacklight using the `--jettywrapper` option, you can start the Jetty/Solr server using:
+## Easy or Hard: After creating your new application
+1.  Make sure your Solr server is running. If you installed the Blacklight using the `--jettywrapper` option, you can start the Jetty/Solr server using:
 
     ```console
     $ rake jetty:start
     ```
 
 
-6. Index some data. You can index test the MARC records provided with Blacklight by running:
+2. Index some data. You can index test the MARC records provided with Blacklight by running:
 
     ```console
     $ rake solr:marc:index_test_data
     ```
+   Depending on the version of Solr you're using, you may see a warning that can be safely ignored:
 
-7. Start up your application
+   ```console
+   Warning: Specifying binary request handling from a Solr Server that doesn't support it. Enable it in the solrconfig file for that server.
+   ```
+3. Start up your application
 
     ```console
     $ rails server
