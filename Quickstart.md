@@ -69,11 +69,6 @@ $ cd search_app
 ```
 ### What Does the Easy Way Generator Do?
 When you run the Rails generator for a new application, you can pass in the name of a file of template commands to be run after the base generator runs. The template file above runs through steps 2-5 of the 'Hard Way' below.
-### Did You See Error Messages About Specifying the jettywrapper gem twice?
-This bug will be fixed in Blacklight v5.9.3, but if you encounter it in the meantime you will need to:
- 1. edit the generated Gemfile to remove the line for jettywrapper with the lowest version
- 2. delete the Gemfile.lock file
- 3. run 'bundle install' again
 
 ## Creating a new application the hard way
 
