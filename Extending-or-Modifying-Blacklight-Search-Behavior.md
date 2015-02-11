@@ -87,7 +87,7 @@ class CatalogController < ApplicationController
   include MyApplication::SolrHelper::Authorization
   
   # Instead of defining this within an initializer, you may instead wish to do it on the controller directly:
-  # self.solr_search_params_logic << :show_only_public_records
+  # self.solr_search_params_logic += [:show_only_public_records]
 
   # You could also define the actual method here, but this is not recommended.
   # def show_only_public_records solr_parameters, user_parameters
@@ -104,7 +104,7 @@ The included module then defines the logic method:
 module MyApplication::SolrHelper::Authorization
 #  You could also add the logic here
 #  def self.included base
-#    base.solr_search_params_logic << :show_only_public_records
+#    base.solr_search_params_logic += [:show_only_public_records]
 #  end
 
   # solr_search_params_logic methods take two arguments
