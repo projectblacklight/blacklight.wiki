@@ -90,6 +90,7 @@ Some Blacklight developers aso hang out on our IRC channel, usually during North
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
 * [[Home]]
+* [[Blacklight 4.7|https://github.com/projectblacklight/blacklight/tree/release-5.9/doc]]
 * [[Blacklight 4.7|https://github.com/projectblacklight/blacklight/tree/release-4.7/doc]]
 * [[Blacklight 3.x|https://github.com/projectblacklight/blacklight/tree/release-3.8/doc]]
 * [[Blacklight 3.0 or 3.1|https://github.com/projectblacklight/blacklight/tree/release-3.1/doc]]
