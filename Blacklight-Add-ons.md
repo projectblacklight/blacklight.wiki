@@ -12,6 +12,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [Spotlight](https://github.com/sul-dlss/spotlight) Curated digital collections
 * [blacklight-oembed](https://github.com/sul-dlss/blacklight-oembed) Embedding oEmbed resources in search results
 * [GeoBlacklight](https://github.com/geoblacklight/geoblacklight) Discovery and access for geospatial data
+* [blacklight rtl](https://github.com/mottiok/blacklight_rtl)
 
 ## Unstable/Experimental
 
