@@ -93,7 +93,7 @@ config.add_facet_field 'mutually_exclusive_with_above', tag: 'xyz', ex: 'xyz'
 ```ruby
 config.add_facet_field 'a_query_field', query: {
   a_to_n: { label: 'A-N', fq: 'some_field:[A* TO N*]' }
-  m_to_z: { label: 'M-Z', fq: 'some_field:[A* TO N*]' }
+  m_to_z: { label: 'M-Z', fq: 'some_field:[M* TO Z*]' }
 }
 ```
 
