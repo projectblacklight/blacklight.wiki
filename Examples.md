@@ -1,3 +1,8 @@
+## Gallery
+
+
+Check out the gallery of images on our website: http://projectblacklight.org
+
 ## Out of the Box Demo
 
 You can see a demonstration of the generic Blacklight plugin at http://demo.projectblacklight.org
