@@ -1,7 +1,7 @@
 ## Gallery
 
+Check out the gallery of images on [our website](http://projectblacklight.org) and [add your own tile](https://github.com/projectblacklight/projectblacklight.github.com#adding-a-tile-to-the-examples-showcase).
 
-Check out the gallery of images on our website: http://projectblacklight.org
 
 ## Out of the Box Demo
 
