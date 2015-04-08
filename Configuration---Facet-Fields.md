@@ -22,6 +22,17 @@ config.add_facet_field 'format_facet'
 config.add_facet_field 'format_facet', label: "Format"
 ```
 
+* limit
+
+Paginate facets. The first `n` will show up on the search results page, and any additional results appear in a modal.
+
+```ruby
+config.add_facet_field 'format_facet', limit: 20
+
+# Use the default limit
+config.add_facet_field 'format_facet', limit: true
+```
+
 * sort
 
 Note: setting 'index' causes Blacklight to sort by count and then by index. If your data is strings, you can use this to perform an alphabetical sort of the facets.
