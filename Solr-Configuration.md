@@ -4,17 +4,19 @@ The example Blacklight configuration is a simple application for displaying libr
 
 ## Connecting to Solr
 
-The Solr connection parameters are configured globally in `config/solr.yml`. It looks something like this:
+The Solr connection parameters are configured globally in `config/blacklight.yml`. It looks something like this:
 
 ```yaml
-# config/solr.yml
+# config/blacklight.yml
 development:
+  adapter: 'solr'
   url: <%= ENV['SOLR_URL'] || "http://127.0.0.1:8983/solr" %>
 test: &test
+  adapter: 'solr'
   url: <%= "http://127.0.0.1:#{ENV['TEST_JETTY_PORT'] || 8888}/solr" %>
 ```
 
-The configuration is used to configure [RSolr::Client](https://github.com/rsolr/rsolr/blob/master/lib/rsolr/client.rb). Available options include:
+When using the `solr` adapter, the other keys are used to configure [RSolr::Client](https://github.com/rsolr/rsolr/blob/master/lib/rsolr/client.rb). Available options include:
 
 * url
 * proxy
@@ -26,7 +28,7 @@ The configuration is used to configure [RSolr::Client](https://github.com/rsolr/
 ### Dynamic configuration
 
 
-Blacklight pre-parses the YAML file using ERB, which means you can use environment variables to configure the Solr location. With the default configuration, this means you can start Blacklight and point it at an external solr index without changing the `solr.yml` file:
+Blacklight pre-parses the YAML file using ERB, which means you can use environment variables to configure the Solr location. With the default configuration, this means you can start Blacklight and point it at an external solr index without changing the `blacklight.yml` file:
 
 ```console
 $ SOLR_URL="http://my.production.server/solr/core/" rails server
@@ -34,7 +36,19 @@ $ SOLR_URL="http://my.production.server/solr/core/" rails server
 
 ### Run-time configuration
 
-The `solr.yml` configuration is applied globally to all Solr connections from your application. If you need to configure dynamic (e.g. per-user or per-controller) connections, Blacklight provides and uses instance-level accessor methods. Applications can override these accessors in By overriding these accessors, applications can provide either custom RSolr clients (e.g. [rsolr-async](https://github.com/mwmitchell/rsolr-async)) or per-user or per-controller solr connections:
+The `blacklight.yml` configuration is applied globally to all Solr connections from your application. If you need to configure dynamic (e.g. per-user or per-controller) connections, Blacklight provides and uses instance-level accessor methods. Applications can override these accessors in By overriding these accessors, applications can provide either custom RSolr clients (e.g. [rsolr-async](https://github.com/mwmitchell/rsolr-async)) or per-user or per-controller solr connections:
+
+```ruby
+class CatalogController < ApplicationController
+  include Blacklight::Catalog
+  configure_blacklight do |config|
+    config.repository_class = MyCustomSolrRepository
+    # config.connection_config = ..
+  end
+end
+```
+
+or
 
 ```ruby
 class CatalogController < ApplicationController
