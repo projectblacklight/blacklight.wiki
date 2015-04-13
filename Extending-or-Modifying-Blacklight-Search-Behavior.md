@@ -77,7 +77,8 @@ class CatalogController  < ApplicationController
 end
 
 ```
-The controller must provide the method added to `search_params_logic`, in this case `show_only_public_records`. It is often convenient to do this in a separate `Module` and include it into the controller:
+
+Then implement the method in your `SearchBuilder`
 
 ```ruby
 # ./app/models/search_builder.rb
