@@ -67,46 +67,24 @@ To add new search behaviors (e.g. authorization controls, pre-parsing query stri
 
 `#search_params_logic` steps take one argument: the hash of `solr_parameters`  and modifies the `solr_parameters` directly, as needed.  The SearchBuilder class also provides a `blacklight_parameters` hash, which conatains the user provided parameters.(often provided by the URL parameters),
 
-You can add custom `search_params_logic` steps within your controller (or in many other places, including initializers, mixins, etc) by adding a Symbol with the name of a method (provided by the controller) you wish to use, e.g.:
-
-*./config/initializers/blacklight_config.rb*
+You can add custom `search_params_logic` steps within your CatalogController by adding a Symbol with the name of a method (provided by SearchBuilder) you wish to use, e.g.:
 
 ```ruby
-class CatalogController
+# ./app/controllers/catalog_controller.rb
+class CatalogController  < ApplicationController 
+  include Blacklight::Catalog
   self.search_params_logic += [:show_only_public_records]
 end
+
 ```
 The controller must provide the method added to `search_params_logic`, in this case `show_only_public_records`. It is often convenient to do this in a separate `Module` and include it into the controller:
 
-*./app/controllers/catalog_controller.rb*
-
 ```ruby
-require 'blacklight/catalog'
-class CatalogController < ApplicationController 
-  include Blacklight::Catalog
-  include MyApplication::SolrHelper::Authorization
+# ./app/models/search_builder.rb
+
+class SearchBuilder < Blacklight::SearchBuilder
+  include Blacklight::Solr::SearchBuilderBehavior
   
-  # Instead of defining this within an initializer, you may instead wish to do it on the controller directly:
-  # self.search_params_logic += [:show_only_public_records]
-
-  # You could also define the actual method here, but this is not recommended.
-  # def show_only_public_records solr_parameters
-  #  [...]
-  # end
-end
-```
-
-The included module then defines the logic method:
- 
-*./lib/my_application/solr_helper/authorization.rb*
-
-```ruby
-module MyApplication::SolrHelper::Authorization
-#  You could also add the logic here
-#  def self.included base
-#    base.search_params_logic += [:show_only_public_records]
-#  end
-
   # @param [Hash] solr_parameters a hash of parameters to be sent to Solr (via RSolr)
   def show_only_public_records solr_parameters
     # add a new solr facet query ('fq') parameter that limits results to those with a 'public_b' field of 1 
