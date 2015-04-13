@@ -65,7 +65,7 @@ But sometimes you want to add some custom logic to `#search_params_logic` to com
 
 To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `#search_params_logic`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). Because `#search_params_logic` is just an ordinary array, you may perform any normal array operation (e.g. push/pop/delete/insert) to customize the parameter generation to meet your needs.
 
-`#search_params_logic` steps take one argument: the hash of `solr_parameters`  and modifies the `solr_parameters` directly, as needed.  The SearchBuilder class also provides a `blacklight_parameters` hash, which conatains the user provided parameters.(often provided by the URL parameters),
+`#search_params_logic` steps take one argument: the hash of `solr_parameters`  and modifies the `solr_parameters` directly, as needed.  The SearchBuilder class also provides a `blacklight_parameters` hash, which conatains the user provided parameters (from the URL parameters),
 
 You can add custom `search_params_logic` steps within your CatalogController by adding a Symbol with the name of a method (provided by SearchBuilder) you wish to use, e.g.:
 
