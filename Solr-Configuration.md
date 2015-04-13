@@ -104,6 +104,12 @@ Blacklight configuration parameters to directly add solr request parameters:
 * document_unique_id_param
 * default_document_solr_params
 
+In order to offer a reasonable search experience to your users, your Solr request handler configuration likely includes:
+
+- `defType` should be `edismax` or `dismax`. These query parsers are designed to handle arbitrary user input in reasonable ways, and are usually a reasonable choice for Blacklight applications.
+- `q.alt` should be `*:*`. In the absence of a user-provided search parameter (and for a reasonably sized data set), you should probably select all documents by default. This will allow Blacklight to populate the default home page with a list of facet, and allow your users to get an overview of the contents of your data without needing a search query.
+- `facet.mincount` should be set to `1`. If it is set to `0`, every facet will appear in your UI, regardless of whether it matches any documents or not.
+
 ### Request handlers
 
 Blacklight supports rapid application development by allowing you to configure Blacklight to send every parameter in every solr request. One of the ways to productionize this is to move the static logic into Solr request handlers. [Request Handlers](http://wiki.apache.org/solr/SolrRequestHandler) are configured in the [solrconfig.xml](http://wiki.apache.org/solr/SolrConfigXml). 
