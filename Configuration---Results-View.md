@@ -36,9 +36,8 @@ If you need additional customization (e.g. to concatenate two fields, etc), you 
 
 ```ruby
 module MyPresenter < Blacklight::DocumentPresenter
-  def document_heading document = nil
-    document ||= @document
-    document.first(:main_title) + " - " + document.first(:sub_title)
+  def render_document_index_label(field, opts={})
+    @document.first(:main_title) + " - " + @document.first(:sub_title)
   end
 end
 
