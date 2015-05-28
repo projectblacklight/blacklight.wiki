@@ -32,15 +32,19 @@ config.index.my_custom_parameters = "some value"
 
 The title field setting determines the Solr field that Blacklight will use to display the record title. 
 
-If you need additional customization (e.g. to concatenate two fields, etc), you can provide your own implementation of the `#document_heading` partial method, e.g.
+If you need additional customization (e.g. to concatenate two fields, etc), you can provide your own implementation of the DocumentPresenter class which overrides the `#document_heading` method, e.g.
 
-```
-module ApplicationHelper
+```ruby
+module MyPresenter < Blacklight::DocumentPresenter
   def document_heading document = nil
     document ||= @document
     document.first(:main_title) + " - " + document.first(:sub_title)
   end
 end
+
+# Within CatalogController:
+config.document_presenter_class = MyPresenter
+
 ```
 
 #### Partials and display_type_field
