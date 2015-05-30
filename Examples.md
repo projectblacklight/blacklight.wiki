@@ -75,6 +75,7 @@ http://catalog.rockhall.com/
 * http://bv.stanford.edu (finding aid for special collection) 
 * http://frda.stanford.edu (full text plus image collection) / http://github.com/sul-dlss/frda
 * http://revslib.stanford.edu / http://github.com/sul-dlss/revs
+* EarthWorks - https://earthworks.stanford.edu (GeoBlacklight installation) 
 
 ### Tufts University
 http://dl.tufts.edu
