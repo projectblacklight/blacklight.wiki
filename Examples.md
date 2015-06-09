@@ -86,9 +86,6 @@ https://library.miami.edu/udvd
 ### University of Virginia
 http://search.lib.virginia.edu
 
-### University of Wisconsin-Madison
-http://search.library.wisconsin.edu/
-
 ### United States Holocaust Memorial Museum
 http://collections.ushmm.org
 
