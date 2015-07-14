@@ -201,7 +201,25 @@ config.add_index_field 'genre', link_to_search: 'genre_facet'
 config.add_index_field 'genre', itemprop: "genre"
 ```
 
-The genre values will be marked up as schema.org genre values.
+The genre values will be marked up as schema.org genre values. See the [schema.org](http://schema.org/docs/full.html) documentation for a full list of classes and properties. 
+
+Note that by default, Blacklight will mark up documents using the Schema class `Thing`. Since this has a very limited range of properties, adding properties such as author or genre will be invalid. In order to describe your documents with more descriptive classes you can overwrite the `itemtype` method in your `SolrDocument` class, for example:
+
+```ruby
+...
+  def itemtype
+    type = self.to_hash['cat_ssi'] || ''
+    case type
+      when 'work'
+        'http://schema.org/CreativeWork'
+      when 'person'
+        'http://schema.org/Person'
+      else
+        'http://schema.org/Thing'
+    end
+  end
+```
+Google provides a [Structured Data Testing Tool](https://developers.google.com/structured-data/testing-tool/) which you can use to test the validity of your Schema markup.
 
 ### View Types
 
