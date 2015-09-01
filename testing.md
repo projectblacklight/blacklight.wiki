@@ -11,7 +11,6 @@ Checkout the code:
 
     $ git clone git@github.com:projectblacklight/blacklight.git  
 
-
 ## Automatically generate a test application (and run the tests)
 
 To run the Blacklight test suite, Blacklight comes with a rake task that creates local dependencies like a Solr with indexed test data and a test Rails application, and then runs tests. 
@@ -24,10 +23,11 @@ Requirements:
 Then from the root directory of your blacklight git checkout:
 
 ```
+bundle install 
 bundle exec rake
 ```
 
-This ensure a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
+This installs the necessary gems, ensures a test Solr exists and is running, creates a test application, and loads the fixtures and then runs specs and cucumber tests.
 
 ### Step by step, with more control
 
