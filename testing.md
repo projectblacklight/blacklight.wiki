@@ -23,7 +23,6 @@ Requirements:
 Then from the root directory of your blacklight git checkout:
 
 ```
-bundle install 
 bundle exec rake
 ```
 
