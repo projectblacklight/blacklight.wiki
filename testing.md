@@ -29,7 +29,7 @@ In a new console, start up Solr (in the foreground, by default):
 
 To index the test data, run:
 
-    $ bundle exec rake blacklight:index:seed
+    $ RAILS_ENV=test bundle exec rake blacklight:index:seed
 
 Then run all the specs with:
 
