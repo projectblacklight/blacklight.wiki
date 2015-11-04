@@ -35,7 +35,7 @@ In order to fully understand this guide, you should also familiarize yourself wi
 * [[Basic features|Blacklight out-of-the-box]]
 * [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 * APIs: [[Atom Responses]], [[JSON API]]
-* [[Directory of Blacklight Plugins/Addons|Blacklight-Add-ons]]
+* [[Directory of Blacklight Plugins, Add-ons, and Customizations|Blacklight-Add-ons]]
 
 ## Blacklight Configuration
 
