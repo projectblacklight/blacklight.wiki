@@ -27,5 +27,3 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 ## Custom functionality in Blacklight applications
 
 - Suggester functionality (in [Earthworks](https://earthworks.stanford.edu) [commit](https://github.com/sul-dlss/earthworks/pull/241))
--
--
