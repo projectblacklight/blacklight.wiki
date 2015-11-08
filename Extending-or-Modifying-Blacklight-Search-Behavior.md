@@ -40,11 +40,13 @@ The default application logic (explained below) looks in configuration for thing
 
 ## Application logic
 
-The logic Blacklight uses to determine how to map user-supplied parameters into Solr request parameters for a given application request is in the [#processed_parameters method in the SearchBuilder class](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/search_builder.rb#L117). Note that [CatalogController](https://github.com/projectblacklight/blacklight/blob/master/app/controllers/catalog_controller.rb) includes [SearchHelper](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/search_helper.rb), so the `SearchHelper` methods become available in the `CatalogController` (and other classes, if they include `SearchHelper` too). 
+The logic Blacklight uses to determine how to map user-supplied parameters into Solr request parameters for a given application request is in the [#processed_parameters method in the SearchBuilder class](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/search_builder.rb#L117).
 
-Behind the scenes, SearchBuilder#processed_parameters uses the `class_accessor` method [`search_params_logic`](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/request_builders.rb#L26). search_params_logic is a class variable on the CatalogController which provides an ordered list of methods to call.  These methods may inspect the supplied user parameters and add, remove, or modify the Solr request parameters that will build an [RSolr](https://github.com/mwmitchell/rsolr/) request.  RSolr will convert the hash into query parameters for a Solr request. 
+`SearchBuilder` uses an ordered list of methods, called a [`processor_chain`](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/search_builder.rb#L5), that use the supplied user parameters and add, remove, or modify the Solr request parameters.
 
-The default `#search_params_logic` is meant to handle very common cases and patterns based on simple configuration options from the controller and the user-supplied URL parameters.
+At the end of processing, the resulting output builds a [RSolr](https://github.com/mwmitchell/rsolr/) request.  RSolr will convert the hash into query parameters for a Solr request. 
+
+The default [`Blacklight::Solr::SearchBuilder`](https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/solr/search_builder_behavior.rb) logic is intended to handle common mapping using simple configuration options from the controller and the user-supplied URL parameters.
 
 * [`blacklight_config.default_solr_params`](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb#L9)
     * Default params sent to solr with every search, including the default :qt param, which determines which Solr request handler will be targetted. Some people like to use solrconfig.xml request handler defaults exclusively, and include only a :qt here; others find it more convenient to specify some defaults at the application level here. 
@@ -56,27 +58,14 @@ The default `#search_params_logic` is meant to handle very common cases and patt
 
 So the default implementation of `SearchBuilder` takes these configured parameters, combines them with certain query parameters from the current users HTTP request to the BL app, and prepares a query that will be sent to solr. For common use patterns, this is all you need. 
 
-But sometimes you want to add some custom logic to `#search_params_logic` to come up with the solr parameters in different ways. Typically to support a new UI feature of some kind, either in your local app or in a Blacklight add-on plugin you are developing. 
+But sometimes you want to add some custom logic to map to solr parameters in different ways. Typically, this is used to support a new UI feature of some kind.
 
 
-# Extending Blacklight::SearchHelper#search_params_logic
+# Extending the SarchBuilder
 
-To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `#search_params_logic`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). Because `#search_params_logic` is just an ordinary array, you may perform any normal array operation (e.g. push/pop/delete/insert) to customize the parameter generation to meet your needs.
+To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `SearchBuilder` model generated into your application's `./app/models` directory.
 
-`#search_params_logic` steps take one argument: the hash of `solr_parameters`  and modifies the `solr_parameters` directly, as needed.  The SearchBuilder class also provides a `blacklight_parameters` hash, which conatains the user provided parameters (from the URL parameters),
-
-You can add custom `search_params_logic` steps within your CatalogController by adding a Symbol with the name of a method (provided by SearchBuilder) you wish to use, e.g.:
-
-```ruby
-# ./app/controllers/catalog_controller.rb
-class CatalogController  < ApplicationController 
-  include Blacklight::Catalog
-  self.search_params_logic += [:show_only_public_records]
-end
-
-```
-
-Then implement the method in your `SearchBuilder`
+First, you should create the method. The `SearchBuilder` will call this method with a single parameter, which your method will mutate to add additional query parameters.
 
 ```ruby
 # ./app/models/search_builder.rb
@@ -85,7 +74,7 @@ class SearchBuilder < Blacklight::SearchBuilder
   include Blacklight::Solr::SearchBuilderBehavior
   
   # @param [Hash] solr_parameters a hash of parameters to be sent to Solr (via RSolr)
-  def show_only_public_records solr_parameters
+  def show_only_public_records(solr_parameters)
     # add a new solr facet query ('fq') parameter that limits results to those with a 'public_b' field of 1 
     solr_parameters[:fq] ||= []
     solr_parameters[:fq] << 'public_b:1'
@@ -93,15 +82,23 @@ class SearchBuilder < Blacklight::SearchBuilder
 end
 ```
 
-## Other examples
+From the step, you can also access several instance-level methods, including:
 
-In addition to providing this behavior locally, some Blacklight plugins also extend the `#search_params_logic`:
+- `blacklight_config`, the blacklight catalog configuration
+- `blacklight_params`, containing the user-provided URL parameters
 
-* [Blacklight Range Limit](https://github.com/projectblacklight/blacklight_range_limit/blob/master/lib/blacklight_range_limit/controller_override.rb) (this is not yet updated for blacklight 5.10+)
+Then, you should add this step to the `.default_processor_chain` for the `SearchBuilder`, either at the beginning of the list (to set default parameters) or at the end of the list (to force particular parameters). Because `.default_processor_chain` is just an ordinary array, you may perform any normal array operation (e.g. push/pop/delete/insert) to customize the parameter generation to meet your needs.
 
-* A walk through on adding a checkbox limit at: http://bibwild.wordpress.com/2011/06/13/customing-blacklight-a-limit-checkbox/ (out of date)
+You can add custom `.default_processor_chain` steps within your `SearchBuilder` by adding a Symbol with the name of a method you wish to use, e.g.:
 
-* A much more complicated walk-through on adding an 'unstemmed search' checkbox limit: http://bibwild.wordpress.com/2011/06/20/customizing-blacklight-disable-automatic-stemming/ (out of date)
+```ruby
+# ./app/models/search_builder.rb
+
+class SearchBuilder < Blacklight::SearchBuilder
+  include Blacklight::Solr::SearchBuilderBehavior
+  self.default_processor_chain += [:show_only_public_records]
+end
+```
 
 ## Suppressing search results
 
