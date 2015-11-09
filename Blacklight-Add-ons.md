@@ -28,6 +28,8 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 
 - Autocomplete/Suggester functionality (in [Earthworks](https://earthworks.stanford.edu): [commit](https://github.com/sul-dlss/earthworks/pull/241))
 
+**Note:** This functionality is being merged into blacklight core.  It was merged in projectblacklight/blacklight#1288 and will be available in blacklight 6.
+
 ![autocomplete](https://cloud.githubusercontent.com/assets/111218/10949829/e8a8492c-8302-11e5-91ac-b91924be8e8c.png)
 
 - Bookplates (in [Searchworks](https://searchworks.stanford.edu): [commits](https://github.com/sul-dlss/SearchWorks/pull/1074))
