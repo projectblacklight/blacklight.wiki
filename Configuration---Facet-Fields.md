@@ -44,12 +44,14 @@ Note: setting 'index' causes Blacklight to sort by count and then by index. If y
 
 * collapse
 
+Control whether to collapse a facet's values. By default, we collapse all facet fields except for facets where the user has filtered by that facet. 
+
 ```ruby
 config.add_facet_field 'format_facet', collapse: true  # the default
 ```
 
 ```ruby
-config.add_facet_field 'format_facet', collapse: false 
+config.add_facet_field 'format_facet', collapse: false # always show all the facet's values
 ```
 
 * show
