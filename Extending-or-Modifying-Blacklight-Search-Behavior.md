@@ -97,6 +97,9 @@ You can add custom `.default_processor_chain` steps within your `SearchBuilder` 
 class SearchBuilder < Blacklight::SearchBuilder
   include Blacklight::Solr::SearchBuilderBehavior
   self.default_processor_chain += [:show_only_public_records]
+
+  # ...
+  def show_only_public_records(solr_parameters) # ...
 end
 ```
 
