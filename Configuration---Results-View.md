@@ -35,7 +35,7 @@ The title field setting determines the Solr field that Blacklight will use to di
 If you need additional customization (e.g. to concatenate two fields, etc), you can provide your own implementation of the DocumentPresenter class which overrides the `#document_heading` method, e.g.
 
 ```ruby
-module MyPresenter < Blacklight::DocumentPresenter
+class MyPresenter < Blacklight::DocumentPresenter
   def render_document_index_label(field, opts={})
     @document.first(:main_title) + " - " + @document.first(:sub_title)
   end
