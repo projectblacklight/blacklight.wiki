@@ -139,7 +139,7 @@ The given label is also passed through an i18n filter for adding e.g. prefixes a
 If the value you wish to display is defined on the model, instead of in a single solr field, you can configure Blacklight to use an accessor on the SolrDocument instance:
 
 ```ruby
-config.add_index_field 'title_display', :accessor: 'title'
+config.add_index_field 'title_display', accessor: 'title'
 ```
 
 This will call `document.title` to get the value of the field, e.g.:
