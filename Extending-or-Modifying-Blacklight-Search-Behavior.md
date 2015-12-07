@@ -61,7 +61,7 @@ So the default implementation of `SearchBuilder` takes these configured paramete
 But sometimes you want to add some custom logic to map to solr parameters in different ways. Typically, this is used to support a new UI feature of some kind.
 
 
-# Extending the SarchBuilder
+# Extending the SearchBuilder
 
 To add new search behaviors (e.g. authorization controls, pre-parsing query strings, etc), the easiest route is to add additional steps to the `SearchBuilder` model generated into your application's `./app/models` directory.
 
