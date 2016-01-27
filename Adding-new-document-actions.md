@@ -93,6 +93,8 @@ By convention, the action name is used to determine the route name for the actio
 
 The action will render the template [`catalog/email.html.erb`](https://github.com/projectblacklight/blacklight/blob/master/app/views/catalog/email.html.erb) template when the action is selected. This template provides a form, which, when submitted, will trigger the `email_action` method and will render the [`catalog/email_success.html.erb`](https://github.com/projectblacklight/blacklight/blob/master/app/views/catalog/email_success.html.erb) template. 
 
+### Removing actions
+
 Note that it is also possible to delete document actions as follows:
 
 ```ruby
