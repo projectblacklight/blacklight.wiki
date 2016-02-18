@@ -248,7 +248,7 @@ Within your local application, you can use the [[Rails Asset Pipeline|http://gui
 
 **todo??** better instructions for over-riding BL's built in CSS using SASS? (jrochkind thought jamesws wrote such already, but can't find them now)
 
-The Blacklight generator added a file to your app at `./app/assets/stylesheets/blacklight.css.scss`, elements of the BL default theme can be customized or over-ridden there. If there's something you want to do but aren't sure of the best way, feel free to ask on the listserv. 
+The Blacklight generator added a file to your app at `./app/assets/stylesheets/blacklight.css.scss`, elements of the BL default theme can be customized or over-ridden there. If there's something you want to do but aren't sure of the best way, feel free to ask on the [[listserv|http://groups.google.com/group/blacklight-development]]. 
 
 
 ## See also
