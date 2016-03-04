@@ -83,7 +83,7 @@ When you run the Rails generator for a new application, you can pass in the name
 2. Append these lines to your application's `Gemfile`
 
     ```ruby
-    gem 'blacklight', ">= 5.3.0"
+    gem 'blacklight', "~> 6.0"
     gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw]
     ```
 
