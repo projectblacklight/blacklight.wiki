@@ -34,6 +34,9 @@ http://newcatalog.library.cornell.edu/
 ### Danmarks Tekniske Universitet (Technical University of Denmark)
 DTU Findit - http://findit.dtu.dk
 
+### Europeana Foundation
+Europeana Collections - http://www.europeana.eu/portal/
+
 ### Indiana University Libraries
 * IUCAT library catalog - http://iucat.iu.edu/
 * Digital Collections Search - http://webapp1.dlib.indiana.edu/dcs/
