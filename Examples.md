@@ -86,6 +86,9 @@ http://dl.tufts.edu
 ### University of Miami
 https://library.miami.edu/udvd 
 
+### University of Victoria
+http://exhibits2.library.uvic.ca/
+
 ### University of Virginia
 http://search.lib.virginia.edu
 
