@@ -4,7 +4,7 @@ To run the Blacklight test suite, Blacklight comes with a rake task that creates
 
 Requirements:
 
-  * Java 7 or above (for Solr)
+  * Java 8 or above (for Solr)
   * phantomjs (used by integration tests, you may be able to install with your local package manager, for instance on OSX with `brew install phantomjs`)
 
 Then from the root directory of your blacklight git checkout:
