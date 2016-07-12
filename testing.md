@@ -17,24 +17,24 @@ This installs the necessary gems, ensures a test Solr exists and is running, cre
 
 ### Step by step, with more control
 
-The default `rake` task will re-index test data in solr and re-build the test application (if needed). Running the full test suitecan be time-consuming. You may prefer to set up the environment and run tests as separate steps.
+The default `rake` task will re-index test data in solr and re-build the test application (if needed). Running the full test suite can be time-consuming. You may prefer to set up the environment and run tests as separate steps.
 
-To create the dummy test app:
+To create the dummy test app (in the `.internal_test_app` directory):
 
     $ bundle exec rake engine_cart:generate
 
 In a new console, start up Solr (in the foreground, by default):
 
-    $ bundle exec solr_wrapper -p 8888 -c blacklight-core -d ./solr/conf
+    $ bundle exec solr_wrapper
 
-To index the test data, run:
+To index the test data, from inside the `.internal_test_app` directory run:
 
     $ RAILS_ENV=test bundle exec rake blacklight:index:seed
 
-Then run all the specs with:
+Then back in the `blacklight` directory, run all the specs with:
 
     $ bundle exec rspec
 
-Or just run one spec
+Or run just one spec:
 
     $ bundle exec rspec just/one_spec.rb
