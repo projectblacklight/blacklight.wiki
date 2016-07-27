@@ -109,8 +109,6 @@ http://openvault.wgbh.org
 ### Universiteitsbibliotheek Gent (Ghent University Library, Belgium)
 http://lib.ugent.be
 
-### The World Maritime University (using Koha ILS )
-http://beacon.wmu.se
 
 ### Yale University
 * Collection of Musical Instruments
