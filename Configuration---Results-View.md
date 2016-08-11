@@ -110,11 +110,12 @@ The fields the `index_default` template uses to render fields are configured usi
 config.add_index_field 'title_display'
 ```
 
-This will add a field to the display that will pull values from the Solr field 'title_display'. If the field is multivalued, Blacklight will concatenate them using a separator (", " by default). This value can also be configured:
+This will add a field to the display that will pull values from the Solr field 'title_display'. If the field is multivalued, Blacklight will concatenate them with [`Array#to_sentence`](http://apidock.com/rails/Array/to_sentence), using ", " by default. This value can also be configured, e.g.:
 
 ```
-config.add_index_field 'multivalued_title', separator: '; '
+config.add_index_field 'multivalued_title', separator_options: { words_connector: '; ' }
 ```
+
 
 Additional configuration options can be also be used:
 
