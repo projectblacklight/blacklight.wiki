@@ -3,9 +3,8 @@ If you want your site to be harvested by search engines, you will need to consid
 If you expose a sitemap with all the pages you do want to be harvested, it is a good idea to tell crawlers which pages you do not want to be harvested. Some crawlers will construct urls for search results pages leading to a potentially infinite number of crawl targets. Therefore you should include a robots.txt file which will disallow search results pages. Here is an example:
 
 ```
+# robots.txt
 User-agent: *
-Disallow: /en/catalog?
-Disallow: /da/catalog?
-Disallow: /en/catalog/facet
-Disallow: /da/catalog/facet
+Disallow: /catalog? # blocks search results pages
+Disallow: /catalog/facet # blocks facet pages
 ```
