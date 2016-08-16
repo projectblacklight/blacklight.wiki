@@ -44,8 +44,12 @@ It is a good idea to trigger sitemap generation via CRON to happen at times of l
 
 If you expose a sitemap with all the pages you do want to be harvested, it is a good idea to tell crawlers which pages you do not want to be harvested. Some crawlers will construct urls for search results pages leading to a potentially infinite number of crawl targets. Therefore you should include a robots.txt file which will disallow search results pages. Here is an example:
 
-```
+```erb
 # robots.txt
+# Load the sitemap if it is present
+<%- if File.exists? "#{Rails.root}/public/sitemap.xml.gz" -%>
+Sitemap: <%= "#{root_url :locale => nil}sitemap.xml.gz" %>
+<%- end -%>
 User-agent: *
 Disallow: /catalog? # blocks search results pages
 Disallow: /catalog.html? # sometimes they use .html to get searches, Sneaky Google!
