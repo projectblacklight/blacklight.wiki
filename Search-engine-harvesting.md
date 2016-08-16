@@ -59,5 +59,24 @@ Disallow: /catalog? # blocks search results pages
 Disallow: /catalog.html? # sometimes they use .html to get searches, Sneaky Google!
 Disallow: /catalog/facet # blocks facet pages
 Disallow: /catalog/range_limit
+```
 
+# Metadata
+
+Google Scholar uses Highwire Press tags for parsing academic metadata. For example:
+
+```html
+<meta name="citation_title" content="Association between regional cerebral blood flow during hypoglycemia and genetic and phenotypic traits of the renin-angiotensin system" />
+<meta name="citation_author" content="Lise Grimmeshave Bie-Olsen" />
+<meta name="citation_author" content="Ulrik Pedersen-Bjergaard" />
+<meta name="citation_author" content="Troels Wesenberg Kjaer" />
+<meta name="citation_author" content="Markus Nowak Lonsdale" />
+<meta name="citation_author" content="Ian Law" />
+<meta name="citation_author" content="Birger Thorsteinsson" />
+<meta name="citation_publication_date" content="2009" />
+<meta name="citation_journal_title" content="Journal of Cerebral Blood Flow and Metabolism" />
+<meta name="citation_language" content="eng" />
+<meta name="citation_doi" content="10.1038/jcbfm.2009.94" />
+<meta name="citation_issn" content="1559-7016" />
+<meta name="citation_issn" content="0271-678x" />
 ```
