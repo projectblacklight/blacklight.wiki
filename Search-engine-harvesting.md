@@ -38,7 +38,11 @@ SitemapGenerator::Sitemap.create do
 end
 ```
 
-It is a good idea to trigger sitemap generation via CRON to happen at times of low activity (for example at the weekend) so that harvesting doesn't impact human users.
+It is a good idea to trigger sitemap generation via CRON to happen at times of low activity (for example at the weekend) so that harvesting doesn't impact human users. For example:
+
+```
+0 2 * * 6 cd <app_root> && RAILS_ENV=production /usr/bin/bundle exec rake sitemap:clean sitemap:refresh
+```
 
 # Robots.txt
 
