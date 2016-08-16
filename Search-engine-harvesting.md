@@ -10,9 +10,9 @@ SitemapGenerator::Sitemap.create do
   break unless Rails.application.config.sitemap[:generate]
 
   # Add static pages
-
+  # This is quite primitive - could perhaps be improved by querying the Rails routes in the about namespace
   ['', 'search-and-get', 'data', 'faq'].each do |page|
-    add "/#{locale}/about/#{page}"
+    add "/about/#{page}"
   end
 
   # Add single record pages
