@@ -9,20 +9,20 @@ To run Solr, you'll also need Java installed.
 
 ### Got Ruby?
 
-You should have Ruby 1.9 or greater installed.
+You should have Ruby 2.2 or greater installed.
 
 ```console
 $ ruby --version
-  ruby 2.1.1p76 (2014-02-24 revision 45161) [x86_64-darwin13.0]
+  ruby 2.3.0p0 (2015-12-25 revision 53290) [x86_64-darwin14]
 ```
 
 ### Got Rails?
 
-Blacklight works with Rails 3.2 and Rails 4.x, although we strongly encourage you to use Rails 4.
+Blacklight works with Rails 4.2 and Rails 5.x, although we strongly encourage you to use Rails 5.
 
 ```console
 $ rails --version
-  Rails 4.0.3
+  Rails 5.0.0.1
 ```
 
 ### Got Java?
@@ -30,12 +30,12 @@ $ rails --version
 ```console
 $ java -version
 
-java version "1.8.0_25"
-Java(TM) SE Runtime Environment (build 1.8.0_25-b17)
-Java HotSpot(TM) 64-Bit Server VM (build 25.25-b02, mixed mode)
+java version "1.8.0_77"
+Java(TM) SE Runtime Environment (build 1.8.0_77-b03)
+Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
 ```
 
-The output will vary, but you need to make sure you have version 1.7 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
+The output will vary, but you need to make sure you have version 1.8 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
 ## Creating a new application the easy way
 
