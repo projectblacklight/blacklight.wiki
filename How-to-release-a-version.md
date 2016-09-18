@@ -40,6 +40,3 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
 ```bash
 $ rake release
 ```
-
-1. Announce
-  * Write emails announcing the release to Blacklight Development 
