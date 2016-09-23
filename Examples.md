@@ -86,6 +86,12 @@ http://dl.tufts.edu
 ### University of Miami
 https://library.miami.edu/udvd 
 
+### University of Minnesota
+https://www.umbrasearch.org
+http://lib-mdl-dev.oit.umn.edu (front-endnd for CONTENTdm - in development)
+* https://github.com/UMNLibraries/cdmbl (CDMBL: CONTENTdm on Blacklight Gem - under active development)
+* https://github.com/UMNLibraries/mdl_search (CDMBL Implementation)
+
 ### University of Victoria
 http://exhibits2.library.uvic.ca/
 
