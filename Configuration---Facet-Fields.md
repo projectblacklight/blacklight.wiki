@@ -82,6 +82,13 @@ end
 ```ruby
 config.add_facet_field 'format_facet', partial: 'custom_format_facet'
 ```
+
+* index_range
+
+```ruby
+config.add_facet_field 'subject_topic_facet', limit: 20, index_range: 'A'..'Z'
+```
+
 ## Single-value facets
 
 * single
