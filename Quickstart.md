@@ -7,6 +7,8 @@ To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#
 
 To run Solr, you'll also need Java installed.
 
+If you are installing/developing on Linux, you will also need a JavaScript runtime installed, e.g. nodejs.
+
 ### Got Ruby?
 
 You should have Ruby 2.2 or greater installed.
