@@ -5,7 +5,7 @@ Blacklight is an open source, Ruby on Rails Engine that provides a basic discove
 Some other features include:
 
 * Stable URLs for search and record pages allow users to bookmark, share, and save search queries for later access
-* Every Blacklight search provides RSS and Atom Responses of search results
+* Every Blacklight search provides JSON, RSS, and Atom Responses of search results
 * For certain types of solr documents, an OpenURL/Z39.88 COinS object is embedded in each document, which allows plugins like Zotero to easily extract data from the page.
 * Blacklight supports OpenSearch, a collection of simple formats for the sharing of search results.
 * Faceted searching
