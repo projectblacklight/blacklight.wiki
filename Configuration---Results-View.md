@@ -28,22 +28,58 @@ The configuration keys are not limited or restricted, so plugins or applications
 config.index.my_custom_parameters = "some value"
 ```
 
-#### title_field
+### Configure which Solr document field to use for record titles in search results.
 
-The title field setting determines the Solr field that Blacklight will use to display the record title. 
-
-If you need additional customization (e.g. to concatenate two fields, etc), you can provide your own implementation of the DocumentPresenter class which overrides the `#document_heading` method, e.g.
+The configuration setting `config.index.title_field` determines the value that Blacklight uses to display the record title in search results, and can be set within the Blacklight configuration block in your controller.
 
 ```ruby
-class MyPresenter < Blacklight::DocumentPresenter
-  def render_document_index_label(field, opts={})
-    @document.first(:main_title) + " - " + @document.first(:sub_title)
+# app/controllers/catalog_controller.rb
+class CatalogController < ApplicationController
+  ...
+  configure_blacklight do |config|
+    ...
+    config.index.title_field = :my_solr_field
+    ...
+  end
+  ...
+end
+```
+
+> NOTE: By default, Blacklight will use the ID of the Solr document as it's title, which is specified by the `unique_key` class instance variable of the Solr document class, and [can also be customized](https://github.com/projectblacklight/blacklight/wiki/Blacklight-configuration).
+
+> NOTE: The Solr document field specified for `config.index.title_field` must be the complete field name, including any dynamic suffixes that may have been added by `Solrizer`, e.g. if the complete Solr field name is actually `:book_title_tesim`, then you must use `config.index.title_field = :book_title_tesim`.
+
+### Add custom logic for displaying record titles in search results.
+
+The `config.index.document_presenter_class` specifies which class should be used for returning values displayed in the index view and partials.
+
+The default presenter class is `Blacklight::IndexPresenter`. When the search results are rendered, an instance of the presenter class is available from within the index views and partials. Those views and partials then call instance methods on the presenter class to return values for display.
+
+By specifying your own class for `config.index.document_presenter_class`, you can implement your own instance methods that the index views are calling.
+
+For example, the value for a record's title comes from `Blacklight::IndexPresenter#label`, which in turn uses the value specified by `config.index.title_field` to return the record title. So to add your own custom logic for how a record's title is created from Solr document fields, you can create your own presenter class, and implement your own version of the `#label` method.
+
+**Example: Use two concatenated Solr document fields for record titles in search results.**
+
+```ruby
+# app/presenters/my_presenter.rb
+class MyPresenter < Blacklight::IndexPresenter
+  def label(field_or_string_or_proc, opts = {})
+    # Assuming that :main_title and :sub_title are field names on the Solr document.
+    document.first(:main_title) + " - " + document.first(:sub_title)
   end
 end
 
-# Within CatalogController:
-config.document_presenter_class = MyPresenter
-
+# app/controllers/catalog_controller.rb
+class CatalogController < ApplicationController
+  ...
+  configure_blacklight do |config|
+    ...
+    config.index.document_presenter_class = MyPresenter
+    ...
+  end
+  ...
+end
 ```
 
 #### Partials and display_type_field
