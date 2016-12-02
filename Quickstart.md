@@ -47,6 +47,8 @@ Install the solr_wrapper gem, a dependency of the quickstart template. (Note: if
 $ gem install solr_wrapper
 ```
 
+After you've installed `solr_wrapper`, run the quickstart install template:
+
 ```console
 $ mkdir projects
 $ cd projects
