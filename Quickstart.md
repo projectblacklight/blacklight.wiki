@@ -41,6 +41,12 @@ The output will vary, but you need to make sure you have version 1.8 or higher. 
 
 ## Creating a new application the easy way
 
+Install the solr_wrapper gem, a dependency of the quickstart template:
+
+```console
+$ gem install solr_wrapper
+```
+
 ```console
 $ mkdir projects
 $ cd projects
