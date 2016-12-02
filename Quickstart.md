@@ -99,7 +99,7 @@ When you run the Rails generator for a new application, you can pass in the name
 3. Install blacklight using Devise for user authentication: 
 
     ```bash
-    $ rails generate blacklight:install --devise --marc --jettywrapper
+    $ rails generate blacklight:install --devise --marc --solr_version=latest
     ```
     Including `--devise` will also generate devise-based Users into your application. If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
 
@@ -111,17 +111,11 @@ When you run the Rails generator for a new application, you can pass in the name
     $ rake db:migrate
     ```
 
-
-5. For the initial install of Blacklight you may need to download Jetty by running before starting it:
-   
-    ```console
-    $ rake jetty:clean
-    ```
 ## Easy or Hard: After creating your new application
-1.  Make sure your Solr server is running. If you installed the Blacklight using the `--jettywrapper` option, you can start the Jetty/Solr server using:
+1.  Make sure your Solr server is running.
 
     ```console
-    $ rake jetty:start
+    $ bundle exec solr_wrapper
     ```
    You should be able to navigate to Solr at http://localhost:8983/solr/#/blacklight-core/query
 
