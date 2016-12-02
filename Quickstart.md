@@ -41,7 +41,7 @@ The output will vary, but you need to make sure you have version 1.8 or higher. 
 
 ## Creating a new application the easy way
 
-Install the solr_wrapper gem, a dependency of the quickstart template:
+Install the solr_wrapper gem, a dependency of the quickstart template. (Note: if you use `rbenv`, you may need to run `rbenv rehash` afterwards for the Ruby environment to find the `solr_wrapper` executable.)
 
 ```console
 $ gem install solr_wrapper
