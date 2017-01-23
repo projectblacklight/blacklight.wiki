@@ -232,6 +232,31 @@ Or use the value in a link to a different field (e.g. if your display field is n
 config.add_index_field 'genre', link_to_search: 'genre_facet'
 ```
 
+#### Conditional Rendering
+
+You can supply a method symbol or a Proc to the 'if' and 'unless' keyword arguments to make fields render conditionally.
+
+```ruby
+config.add_facet_field 'my_facet_field', if: lambda { |context, field_config, facet|
+  # code returning a boolean goes here
+} 
+config.add_index_field 'my_index_field', if: lambda { |context, field_config, document|
+  # code returning a boolean goes here
+} 
+config.add_index_field 'my_index_field', unless: lambda { |context, field_config, document|
+  # code returning a boolean goes here
+} 
+config.add_show_field 'my_show_field', if: lambda { |context, field_config, document|
+  # code returning a boolean goes here
+} 
+config.add_show_field 'my_show_field', if: :display_my_show_field?
+
+# this should be defined in the controller
+def display_my_show_field?
+  # code returning a boolean goes here
+end
+```
+
 #### Schema.org configuration
 
 ```ruby
