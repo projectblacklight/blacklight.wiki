@@ -7,3 +7,12 @@ MyApp::Application.routes.draw do
   ...
 end
 ```
+
+For newer versions of Blacklight where ```blacklight_for``` has been deprecated, you can add constraints to the resource route for solr_documents like so:
+```ruby
+resources :solr_documents, only: [:show], path: '/catalog', controller: 'catalog', constraints: { id: /[a-zA-Z0-9_.:]+/ } do
+  concerns :exportable
+end
+```
+
+See: http://guides.rubyonrails.org/routing.html#specifying-constraints for more details on rails routing and routing constraints.
