@@ -252,7 +252,7 @@ config.add_show_field 'my_show_field', if: lambda { |context, field_config, docu
 config.add_show_field 'my_show_field', if: :display_my_show_field?
 
 # this should be defined in the controller
-def display_my_show_field?
+def display_my_show_field?(field_config)
   # code returning a boolean goes here
 end
 ```
