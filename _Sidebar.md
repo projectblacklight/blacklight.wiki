@@ -1,5 +1,5 @@
 [[Quickstart Guide|Quickstart]]
 
-[[Demo|http://demo.projectblacklight.org]]
+[[Demo|https://demo.projectblacklight.org]]
 
 [[Example installations|Examples]]
