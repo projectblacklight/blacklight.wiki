@@ -1,6 +1,6 @@
-#Solr in Blacklight
+# Solr in Blacklight
 
-##Setting up Solr
+## Setting up Solr
 
 Blacklight uses Solr as its "search engine". 
 More information about Solr is available at the Solr web site ( http://lucene.apache.org/solr/)
