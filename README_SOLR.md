@@ -22,7 +22,7 @@ If you want to start from a new version of Solr, follow the directions from the 
 You should now have a usable copy of Solr.
 
 ### Configuring Solr
-####Solr Schema.xml
+#### Solr Schema.xml
 
 Between the `schema.xml` and `solrconfig.xml` you can change and tune the search behavior following directions from the [[Solr wiki|http://wiki.apache.org/solr/]]. Solr comes with example schema and solrconfig files, which you can use as a starting point for configuring your local Solr application.
 
@@ -101,7 +101,7 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
     http://wiki.apache.org/solr/SchemaXml
 
 
-#####solrconfig.xml
+##### solrconfig.xml
 
 Solr uses the solrconfig.xml file to define searching configurations, set cache options, etc. 
 You can find the examples/solr/conf/solrconfig.xml in the distribution directory you just uncompressed.
@@ -114,7 +114,7 @@ names of these request handlers are configurable, but are called
 "search" and "document" respectively, out of the box.
 
 
-#####Solr Search Request Handlers
+##### Solr Search Request Handlers
 
   When Blacklight does a collection search, it sends a request to a Solr 
   request handler named "search". The most important settings in this handler 
@@ -130,7 +130,7 @@ names of these request handlers are configurable, but are called
     http://wiki.apache.org/solr/SimpleFacetParameters
 
 
-######How the "fl" param works in Blacklight's request handlers
+###### How the "fl" param works in Blacklight's request handlers
 
   Blacklight comes with a set of "default" views for rendering each document 
   in a search results page. This view simply loops through all of the fields 
@@ -150,7 +150,7 @@ names of these request handlers are configurable, but are called
     <str name="fl">*,score</str>
   ```  
 
-######How the facet params work in Blacklight's request handlers
+###### How the facet params work in Blacklight's request handlers
 
   In the search results view, Blacklight will look into the Solr response for 
   facets. If you specify any facet.field params in your "search" handler, 
@@ -161,7 +161,7 @@ names of these request handlers are configurable, but are called
   ```  
 
 
-#####Blacklight's "search" request handler: for search results
+##### Blacklight's "search" request handler: for search results
 
   When Blacklight displays a list of search results, it uses a Solr request 
   handler named "search." Thus, the field list (fl param) for the "search"
@@ -191,7 +191,7 @@ names of these request handlers are configurable, but are called
 	</requestHandler>
    ```
 
-#####Blacklight's "document" request handler:  for a single record
+##### Blacklight's "document" request handler:  for a single record
 
   When Blacklight displays a single record it uses a Solr request handler 
   named "document".  The "document" handler doesn't necessarily need to be 
@@ -218,7 +218,7 @@ names of these request handlers are configurable, but are called
    http://(yourSolrBaseUrl)/solr/select?id=my_doc_id&qt=document
 
 
-####Blacklight Solr Schema and Solrconfig File Templates
+#### Blacklight Solr Schema and Solrconfig File Templates
 
 Blacklight provides schema.xml and solrconfig.xml files as starting points:
 
@@ -226,7 +226,7 @@ Blacklight provides schema.xml and solrconfig.xml files as starting points:
 
   https://github.com/projectblacklight/blacklight-jetty/blob/master/solr/blacklight-core/conf/solrconfig.xml
 
-#SolrMARC:  from Marc data to Solr documents
+# SolrMARC:  from Marc data to Solr documents
 
 The SolrMARC project is designed to create a Solr index from raw MARC data.  
 It can be configured easily and used with the basic parsing and indexing 
