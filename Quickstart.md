@@ -93,7 +93,7 @@ When you run the Rails generator for a new application, you can pass in the name
 2. Append these lines to your application's `Gemfile`
 
     ```ruby
-    gem 'blacklight', "~> 6.0"
+    gem 'blacklight', ">= 6.1"
     ```
 
     Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
@@ -104,7 +104,13 @@ When you run the Rails generator for a new application, you can pass in the name
     $ bundle install
     ```
 
-3. Install blacklight using Devise for user authentication: 
+3. Install blacklight using Devise for user authentication:
+
+    If you want to use devise you need to install the appropriate dependencies
+
+    ```bash
+    $ gem install devise devise-guests
+    ```
 
     ```bash
     $ rails generate blacklight:install --devise --marc --solr_version=latest
