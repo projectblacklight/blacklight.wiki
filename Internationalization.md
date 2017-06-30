@@ -31,4 +31,4 @@ And then everywhere Blacklight views show the application name, it will use your
 
 Those wanting to use Blacklight internationalization will also want to add the [rails-i18n](https://github.com/svenfuchs/rails-i18n) gem to their application. This gem provides additional Rails locale data not found in Blacklight.
 
-There are other i18n tricks (that we use) covered in the [Rails i18n Rails guide|http://guides.rubyonrails.org/i18n.html], including pluralization, interpolation, etc.
+There are other i18n tricks (that we use) covered in the [Rails i18n Rails guide](http://guides.rubyonrails.org/i18n.html), including pluralization, interpolation, etc.
