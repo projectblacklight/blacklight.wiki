@@ -13,3 +13,7 @@
 # 2014
 
 * [Code4Lib 2014]() workshops, 24 March 2014, Raleigh, NC
+
+# 2011
+
+* [[Blacklight Committers Meeting, 3 November, Baltimore, MD|November 3 Agenda]]
