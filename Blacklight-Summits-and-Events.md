@@ -1,0 +1,15 @@
+# 2017
+
+* [Blacklight European Summit, 16-18 October, Copenhagen, Denmark](http://projectblacklight.org/european-summit-2017)
+
+# 2016
+
+* [Blacklight Summit, 2-4 November, Princeton, New Jersey](https://docs.google.com/document/d/1blXkIOA_NmaskCTbpN_zV7nyPRJnSBhoVKKn588-KmE/edit)
+
+# 2015
+
+* [Blacklight Summit, 4-6 November, Princeton, New Jersey](https://docs.google.com/document/d/10f9c8uBUls_WvdZvkB64fegslPVF5A1YvVgZRGC76BE/edit)
+
+# 2014
+
+* [Code4Lib 2014]() workshops, 24 March 2014, Raleigh, NC
