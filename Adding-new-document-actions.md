@@ -22,7 +22,7 @@ All types of actions take the same parameters, e.g.:
 
 Examples:
 
-```
+```ruby
 class CatalogController
   ...
 
