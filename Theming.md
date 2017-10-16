@@ -10,7 +10,7 @@ One approach to styling Bootstrap 3 (Blacklight 6) based sites is using "[[boots
 
 In most cases, you will want to develop your own theme within your Blacklight app, outside of the Bootswatch gem.  To do this, you can do the following in your ```app/assets/stylesheets``` directory:
 
-1. create your own _variables.scss and _bootswatch.scss files in stylesheets/ (easiest way to do this is to copy those files from an existing theme and customize from there)
+1. create your own _variables.scss and _local.scss files in stylesheets/ (easiest way to do this is to copy those files from an existing theme and customize from there)
 2. change application.css to application.css.scss 
 3. add the import statements given in the above "theming" example to application.css.scss
 4. delete blacklight.css.scss
@@ -21,7 +21,7 @@ So, your application.css.scss should look like this:
 
 @import "bootstrap";
 
-@import "bootswatch";
+@import "local";
 
 @import 'blacklight/blacklight'
 ```
