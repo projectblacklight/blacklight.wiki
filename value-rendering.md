@@ -1,3 +1,5 @@
+## How it works?
+
 Blacklight provides a pipeline of operations that are performed on each field value.  This is defined in the [Blacklight::Rendering::Pipeline](https://github.com/projectblacklight/blacklight/blob/master/app/presenters/blacklight/rendering/pipeline.rb) class. 
 
 By default this class defines a list of operations to perform on each field (each possibly with multiple values):
@@ -13,5 +15,26 @@ The [Microdata](https://github.com/projectblacklight/blacklight/blob/master/app/
 
 The [Join](https://github.com/projectblacklight/blacklight/blob/master/app/presenters/blacklight/rendering/join.rb) takes the list of values and concatenates them with [to_sentence](http://api.rubyonrails.org/classes/Array.html#method-i-to_sentence)
 
+## Customizing
+Let's say we want to swap out the built in `Join` method with our own version.  First create `config/initializers/blacklight.rb` that has all the default values, except with our custom class.
 
-https://github.com/sul-dlss/dlme/blob/master/config/initializers/blacklight.rb
+```ruby
+Blacklight::Rendering::Pipeline.operations = [Blacklight::Rendering::HelperMethod,
+                                              Blacklight::Rendering::LinkToFacet,
+                                              Blacklight::Rendering::Microdata,
+                                              CustomJoin]
+```
+
+Then make the `CustomJoin` class in `app/processors/join.rb`
+
+```ruby
+# Joins values using configured value or linebreak
+class CustomJoin < Blacklight::Rendering::AbstractStep
+  include ActionView::Helpers::TextHelper
+
+  def render
+    joiner = config.join_with || '<br>'.html_safe
+    next_step(safe_join(values, joiner))
+  end
+end
+```
