@@ -1,7 +1,7 @@
 # Theming Blacklight
 
 
-Blacklight uses the [[Twitter Bootstrap|http://twitter.github.com/bootstrap]] framework for styling the out-of-the-box UI. While there is some Blacklight-specific customizations, most (if not all) the "styling" (colors, fonts, etc) are handled by Bootstrap.
+Blacklight uses the [[Bootstrap|http://getbootstrap.com]] framework for styling the out-of-the-box UI. While there is some Blacklight-specific customizations, most (if not all) the "styling" (colors, fonts, etc) are handled by Bootstrap.
 
 ## Bootswatches
 
