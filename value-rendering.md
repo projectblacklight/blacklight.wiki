@@ -11,7 +11,7 @@ The [HelperMethod](https://github.com/projectblacklight/blacklight/blob/master/a
 
 The [LinkToFacet](https://github.com/projectblacklight/blacklight/blob/master/app/presenters/blacklight/rendering/link_to_facet.rb) turns the value into a link to the facet with that value.
 
-The [Microdata](https://github.com/projectblacklight/blacklight/blob/master/app/presenters/blacklight/rendering/microdata.rb) decorates the value with (Schema.org)[http://schema.org] microdata.
+The [Microdata](https://github.com/projectblacklight/blacklight/blob/master/app/presenters/blacklight/rendering/microdata.rb) decorates the value with [Schema.org](http://schema.org) microdata.
 
 The [Join](https://github.com/projectblacklight/blacklight/blob/master/app/presenters/blacklight/rendering/join.rb) takes the list of values and concatenates them with [to_sentence](http://api.rubyonrails.org/classes/Array.html#method-i-to_sentence)
 
