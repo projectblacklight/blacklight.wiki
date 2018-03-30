@@ -1,3 +1,5 @@
+**This requires Blacklight 7 or higher.**
+
 First [Install Webpacker](https://github.com/rails/webpacker#installation)
 
 Next add `blacklight-frontend` as a dependency by doing:
