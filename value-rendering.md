@@ -25,7 +25,7 @@ Blacklight::Rendering::Pipeline.operations = [Blacklight::Rendering::HelperMetho
                                               CustomJoin]
 ```
 
-Then make the `CustomJoin` class in `app/processors/join.rb`
+Then make the `CustomJoin` class in `app/processors/custom_join.rb`
 
 ```ruby
 # Joins values using configured value or linebreak
