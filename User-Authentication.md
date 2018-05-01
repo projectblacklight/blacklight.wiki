@@ -34,10 +34,9 @@ If you have a `User` model already, the Blacklight generator will connect to it 
 
 One blacklight view partial uses `#to_s` on your user model to get a user-displayable account name/identifier for the currently logged in account, so you probably want to have such a method. 
 
-Finally, you will need to make sure the following methods are available both on controllers and as helpers:
+Finally, you will need to make sure the following method is available both on controllers and as helpers:
 
 * `current_user`   - Which should return an ActiveRecord-based user object that include Blacklight::User
-* `user_session`   - Which are included in your /config/routes.rb file:
 
 Optionally,
 * `guest_user` -  Which should return an ActiveRecord-based temporary guest user object available across the current user session.
