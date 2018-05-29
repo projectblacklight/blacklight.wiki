@@ -1,3 +1,4 @@
+*NOTE: This documentation only applies to the 6.x version of Blacklight.  It does not work with Blacklight 7*
 ## Bootswatches
 
 One approach to styling Bootstrap-based sites is using "bootswatches", which are simple bootstrap themes that override SASS variables, mixins and declarations.
