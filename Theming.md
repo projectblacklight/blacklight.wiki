@@ -4,7 +4,7 @@
 Blacklight uses the [[Bootstrap|http://getbootstrap.com]] framework for styling the out-of-the-box UI. While there is some Blacklight-specific customizations, most (if not all) the "styling" (colors, fonts, etc) are handled by Bootstrap.
 
 
-One approach to styling Bootstrap 3 (Blacklight 6) based sites is using "[[bootswatches]]".
+One approach to styling Bootstrap 3 (Blacklight 6) based sites is using "[[bootswatches]]". This does not work on Blacklight 7.
 
 ## Developing a Customized "Local" Theme
 
