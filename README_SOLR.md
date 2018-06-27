@@ -64,8 +64,6 @@ Documentation about the Solr schema.xml file is available at (http://wiki.apache
 
 ```xml  
 	<uniqueKey>id</uniqueKey>
-	<defaultSearchField>text</defaultSearchField>
-	<solrQueryParser defaultOperator="OR"/>
 	<copyField source="*_facet" dest="text"/>
 ```
 
