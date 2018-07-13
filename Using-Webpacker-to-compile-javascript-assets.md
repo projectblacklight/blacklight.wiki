@@ -13,7 +13,7 @@ and https://github.com/rails/webpacker/blob/master/docs/webpack.md#plugins
 ```js
 const webpack = require('webpack')
 
-environment.plugins.set(
+environment.plugins.prepend(
   'Provide',
   new webpack.ProvidePlugin({
     $: 'jquery',
