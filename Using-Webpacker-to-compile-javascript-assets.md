@@ -27,9 +27,11 @@ environment.plugins.prepend(
 module.exports = environment
 ```
 
-In your pack file (`app/javascript/packs/application.js`), require blacklight:
+In your pack file (`app/javascript/packs/application.js`), require blacklight, typeahead and the bootstrap code:
 ```
 require('blacklight-frontend/app/assets/javascripts/blacklight/blacklight')
+require('typeahead.js')
+import 'bootstrap/dist/js/bootstrap';
 ```
 Then remove these requires from `app/assets/javascripts/application.js`:
 
