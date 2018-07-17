@@ -1,3 +1,7 @@
+# 2018
+
+* [Blacklight Summit, 24-26 July, Princeton, New Jersey](http://library.princeton.edu/blacklight-summit)
+
 # 2017
 
 * [Blacklight European Summit, 16-18 October, Copenhagen, Denmark](http://projectblacklight.org/european-summit-2017)
