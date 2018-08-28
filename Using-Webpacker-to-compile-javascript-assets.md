@@ -76,9 +76,6 @@ require('blacklight-frontend/app/javascript/blacklight/facet_load')
 require('blacklight-frontend/app/javascript/blacklight/search_context')
 // doing the above rather than require('blacklight-frontend/app/assets/javascripts/blacklight/blacklight')
 // each script may have an import it's doing
-// also, you need to use the code for core from:
-// https://raw.githubusercontent.com/projectblacklight/blacklight/6a40c2e6065bcaf5e9dbe7f87d7b034e892e6dae/app/javascript/blacklight/core.js
-
 
 // Removed from _home_text.html.erb
 Blacklight.onLoad(function() {
