@@ -1,3 +1,5 @@
+This is a work in progress. And should be considered experimental.
+
 ## Installing Webpacker in Blacklight
 
 **This requires Blacklight 7 or higher.**
@@ -92,3 +94,12 @@ Delete the contents of `app/assets/javascripts`.
 Run `bin/webpack-dev-server` to have webpacker compile new JavaScript packs (and other assets) on change. Webpacker will also refresh your browser page when this dev server is running.
 
 Add front end javascript dependencies with `yarn add package` followed by `yarn` to intall said package. `yarn add package` will update your `package.json`, `yarn` will update your `yarn.lock`. Note thate you probably need to shut off the webpack dev server and rails server when you're adding new packages.
+
+## Stuff on the Internet about rails and webpacekr
+
+* Rails 5.1 loving javascript (and webpacker/yarn): https://weblog.rubyonrails.org/2017/4/27/Rails-5-1-final/
+* http://samuelmullen.com/articles/embracing-change-rails51-adopts-yarn-webpack-and-the-js-ecosystem/
+* https://rossta.net/blog/from-sprockets-to-webpack.html
+* https://medium.com/statuscode/introducing-webpacker-7136d66cddfb
+* https://www.youtube.com/watch?v=I_GGYIWbmg0
+* https://www.neontsunami.com/posts/replacing-rails-asset-pipeline-with-webpacker
