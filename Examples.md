@@ -18,9 +18,6 @@ http://alicelaw.org/
 ### Archive Engine West
 http://aew.orbiscascade.org
 
-### Bibliothèque Clermont Université 
-http://195.221.120.231
-
 ### Columbia University:
 
 * CLIO - Unified search and discovery - http://clio.columbia.edu
