@@ -19,14 +19,13 @@ This wiki provides high-level documentation of Blacklight and supplements the lo
 
 This wiki assumes you have prior experience with Ruby and Ruby on Rails. If you have no prior experience with either, you will find a very steep learning curve diving straight into Blacklight. There are some good free resources on the internet for learning Ruby, including:
 
-- [Mr. Neighborly's Humble Little Ruby Book](http://www.humblelittlerubybook.com/)
+- [Mr. Neighborly's Humble Little Ruby Book](https://archive.org/details/ost-computer-science-humble-little-ruby-book/page/n1)
 - [Programming Ruby](http://ruby-doc.com/docs/ProgrammingRuby/)
 - [Why's (Poignant) Guide to Ruby](http://mislav.uniqpath.com/poignant-guide/)
 
 And resources for learning Rails, including:
 
 - [Rails tutorial](http://ruby.railstutorial.org/)
-- [Learn Rails](https://learn.thoughtbot.com/rails)
 - [Railsbridge](http://docs.railsbridge.org/docs/)
 
 In order to fully understand this guide, you should also familiarize yourself with Apache Solr, ways to index data into Solr, how to configure request handlers, and the Solr schema format. Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
