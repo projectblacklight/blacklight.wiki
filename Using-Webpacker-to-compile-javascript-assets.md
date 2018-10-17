@@ -33,9 +33,9 @@ Then, make `package.json` look like this:
 }
 ```
 
-1. Run `yarn` (this is shorthand for `yarn install` and it will create a `yarn.lock`)
-1. Run `rails webpacker:install`
-1. Run `rails webpacker:compile`
+1. Run `bundle exec rails webpacker:yarn_install`
+1. Run `bundle exec rails webpacker:install`
+1. Run `bundle exec rails webpacker:compile`
 
 Next, change `config/webpack/environment.js` as per https://getbootstrap.com/docs/4.0/getting-started/webpack/
 and https://github.com/rails/webpacker/blob/master/docs/webpack.md#plugins to this:
