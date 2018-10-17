@@ -33,7 +33,7 @@ Then, make `package.json` look like this:
 }
 ```
 
-1. Run `bundle exec rails webpacker:yarn_install`
+1. Run `yarn install`
 1. Run `bundle exec rails webpacker:install`
 1. Run `bundle exec rails webpacker:compile`
 
