@@ -138,12 +138,14 @@ There's a separate section for the additional fields to display:
 When rendering the format value in the search results, link the value to a facet search for that value:
 
 ```ruby
-config.add_index_field 'format', :label => 'Format:', :link_to_search => true
+# in Blacklight 7, link_to_search is deprecated in favor of link_to_facet
+config.add_index_field 'format', :label => 'Format:', link_to_facet: true
 ```
 
 Or specify the field to facet against, explicitly:
 ```ruby
-config.add_index_field 'author_display', :label => 'Author:', :link_to_search => :author_facet
+# in Blacklight 7, link_to_search is deprecated in favor of link_to_facet
+config.add_index_field 'author_display', :label => 'Author:', link_to_facet: :author_facet
 ```
 
 More advanced configuration should use a custom helper method (see below) to render an appropriate value.
