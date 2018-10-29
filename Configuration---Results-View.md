@@ -223,13 +223,15 @@ end
 Some display fields are also facet fields, and often it makes sense to link the displayed value to the corresponding facet selection.
 
 ```ruby
-config.add_index_field 'genre', link_to_search: true
+# in Blacklight 7, link_to_search is deprecated in favor of link_to_facet
+config.add_index_field 'genre', link_to_facet: true
 ```
 
 Or use the value in a link to a different field (e.g. if your display field is not indexed)
 
 ```ruby
-config.add_index_field 'genre', link_to_search: 'genre_facet'
+# in Blacklight 7, link_to_search is deprecated in favor of link_to_facet
+config.add_index_field 'genre', link_to_facet: 'genre_facet'
 ```
 
 #### Conditional Rendering
