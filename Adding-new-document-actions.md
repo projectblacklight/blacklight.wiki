@@ -29,7 +29,7 @@ class CatalogController
   # only show patron information if a user is logged in. Note that `current_user?` has to be defined as a helper method
   add_nav_action :patron_information, if: :current_user?
 
-  # In Rails 4+, this can also be defined using an inline proc:
+  # This can also be defined using an inline proc:
   add_nav_action :patron_information, if: Proc.new { |context, config, options| context.current_user? }
 
   # Actions can also trigger based on properties of the document:
