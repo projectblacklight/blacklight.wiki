@@ -12,7 +12,7 @@ If you would like to remove bookmarks from your show page add the following to y
   ```
   config.show.document_actions.delete(:bookmark)
   ``` 
-If you would like to remove the the bookmarks counr from the top navigation, add the following to your blacklight configuration.
+If you would like to remove the the bookmarks count from the top navigation, add the following to your blacklight configuration.
 
   ```
   config.navbar.partials.delete(:bookmark)
