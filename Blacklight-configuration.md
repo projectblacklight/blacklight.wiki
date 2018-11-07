@@ -158,7 +158,7 @@ You can use view helpers to render the Solr values, e.g.:
     config.add_index_field 'title_vern_display', :label => 'Title:', :helper_method => :my_helper_method
 ```
 
-When Blacklight goes to display the 'title_vern_display' field, it will call ```my_helper_method``` to get the value to display. You can implement any logic you want to manipulate the solr document to return the value to display.
+When Blacklight goes to display the 'title_vern_display' field, it will call ```my_helper_method``` to get the value to display. You can implement any logic you want to manipulate the solr document to return the value to display, so long as the field has data in solr for this document.
 
 ```ruby
 module ApplicationHelper
