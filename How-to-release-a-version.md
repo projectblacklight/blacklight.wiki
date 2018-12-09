@@ -3,7 +3,14 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
     $ bundle exec rake
     ```
 
-1. Update the version number in ./VERSION
+**New in Blacklight > 7**: Make sure that the JavaScript package was successfully built when updates were contributed. 
+
+   ```sh
+   $ npm run js-compile-bundle
+   ```
+If this produces changes, make sure to follow the pull request contribution workflow to submit these changes.
+
+1. Update the version number in `./VERSION` and `./package.json`
     ```
     {major}.{minor}.{patch}
     ```
@@ -15,28 +22,32 @@ Before releasing, ensure that you're on the master branch.  Run all  tests and e
 
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
 
-```code
-[Commit History](https://github.com/projectblacklight/blacklight/compare/v5.x.0...v5.x.0) | [Milestone](https://github.com/projectblacklight/blacklight/issues?q=milestone:{milestone here})
+      ```code
+      [Commit History](https://github.com/projectblacklight/blacklight/compare/v5.x.0...v5.x.0) | [Milestone](https://github.com/projectblacklight/blacklight/issues?q=milestone:{milestone here})
 
-(anything important about this release, themes, etc)
+      (anything important about this release, themes, etc)
 
-### New Features and improvements
+      ### New Features and improvements
 
-(#ticketnumber and a human-readable description of the ticket, usually the ticket title. If the ticket title doesn't make sense, either edit the ticket directly, or provide an alternative title here)
+      (#ticketnumber and a human-readable description of the ticket, usually the ticket title. If the ticket title doesn't make sense, either edit the ticket directly, or provide an alternative title here)
 
-##  Bug Fixes
+      ##  Bug Fixes
 
-### Upgrade Notes
+      ### Upgrade Notes
 
-(anything special that needs to be called out)
-```
+      (anything special that needs to be called out)
+      ```
 
 1. Prepare announcement
-  * Include URL to GitHub closed issues for version 
-  * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
-  * Include URL to the Github release notes
+    * Include URL to GitHub closed issues for version 
+    * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
+    * Include URL to the Github release notes
 
 1. Release the gem 
-```bash
-$ rake release
-```
+      ```bash
+      $ rake release
+      ```
+1. Release the npm package 
+      ```bash
+      $ npm publish
+      ```
