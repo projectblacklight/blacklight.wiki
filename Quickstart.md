@@ -78,7 +78,7 @@ gem is installed.
 $ cd search_app
 ```
 ### What Does the Easy Way Generator Do?
-When you run the Rails generator for a new application, you can pass in the name of a file of template commands to be run after the base generator runs. The template file above runs through steps 2-5 of the 'Hard Way' below.
+When you run the Rails generator for a new application, you can pass in the name of a file of template commands to be run after the base generator runs. The template file above runs through steps 1-4 of the 'Hard Way' below.
 
 ## Creating a new application the hard way
 
