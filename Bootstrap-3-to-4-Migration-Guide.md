@@ -13,3 +13,4 @@ The main Bootstrap upgrade in core Blacklight was finished in 2016 in pull reque
  - The [GeoBlacklight update to Blacklight 7.x](https://github.com/geoblacklight/geoblacklight/pull/621) may be useful as a point of reference for updating
  - The [Bootstrap migration guide](https://getbootstrap.com/docs/4.0/migration/) will be useful for Blacklight adopters who will be updating
  - [ArcLight](https://github.com/sul-dlss/arclight) uses Blacklight 7.x with Bootstrap 4.
+ - [WarcLight](https://github.com/archivesunleashed/warclight) uses Blacklight 7.x with Bootstrap 4.
