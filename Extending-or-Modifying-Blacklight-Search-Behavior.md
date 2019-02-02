@@ -1,6 +1,6 @@
 # Extending or Modifying Blacklight Search Behavior
 
-Solr parameters used by for a given request can come from several different places. 
+Solr parameters used by a given request can come from several different places. 
 
 * Solr request handler: `solrconfig.xml` in your solr config
 * Application logic: logic in the BL rails app itself
