@@ -1,4 +1,4 @@
-Blacklight 7 moves from using Bootstrap version 3 to version 4. This modifies a few things that Blacklight adopters should be aware of.
+Blacklight 7 moves from using Bootstrap version 3 to version 4. This modifies a few things that Blacklight adopters should be aware of. Bootstrap 4 is almost a complete rewrite of Bootstrap 3.
 
 ## Notable changes
  - Removal of Glyphicons icon font
