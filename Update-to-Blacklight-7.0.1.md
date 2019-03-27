@@ -94,7 +94,16 @@ To: `<%= render :partial=>'shared/flash_msg', layout: 'shared/flash_messages' %>
 
 ---
 
-8. **Update Node**  
+8. Update application_controller.rb
+
+Add the following layout function, so the proper layout is determined for index versus show pages.
+From: https://github.com/projectblacklight/blacklight/blob/v7.0.1/lib/generators/blacklight/controller_generator.rb#L20
+
+```
+  layout :determine_layout if respond_to? :layout
+```
+
+9. **Update Node**  
 If you are using Docker this might help https://hub.docker.com/r/starefossen/ruby-node/
 `Dockerfile`
 ```
