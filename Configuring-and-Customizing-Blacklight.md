@@ -240,7 +240,7 @@ module BlacklightHelper
 end
 ```
 
-One helper you might want to over-ride for customization is #render_document_partial (currently defined in [[blacklight_helper|https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight_helper.rb]]), which you can over-ride to choose different local partial views to display a document on search results or detail page, possibly varying depending on type of document according to your own local logic. 
+One helper you might want to over-ride for customization is #render_document_partial (currently defined in [[blacklight_helper|https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight_helper.rb]] (_Note:_ This appears to now be in [render_partials_helper_behavior.rb](https://github.com/projectblacklight/blacklight/blob/master/app/helpers/blacklight/render_partials_helper_behavior.rb) as of 5/30/2019)), which you can over-ride to choose different local partial views to display a document on search results or detail page, possibly varying depending on type of document according to your own local logic. 
 
 ## Adding in your own CSS or Javascript
 
