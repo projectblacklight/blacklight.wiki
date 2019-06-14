@@ -1,3 +1,7 @@
+# 2019
+
+* [Blacklight Summit, 9-11 October, Durham, North Carolina](https://www.trln.org/blacklight-summit/)
+
 # 2018
 
 * [Blacklight Summit, 24-26 July, Princeton, New Jersey](http://library.princeton.edu/blacklight-summit)
