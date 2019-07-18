@@ -48,7 +48,7 @@ http://catalyst.library.jhu.edu
 ### The National Library of Medicine's Digital Collections
 http://collections.nlm.nih.gov
 
-### NCSU Libraries' Digital Collections: Rare and Unique Materials
+### NC State University Libraries' Digital Collections: Rare and Unique Materials
 This application superseded the Historical State application which was also a Blacklight application.
 http://d.lib.ncsu.edu/collections/
 
