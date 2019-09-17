@@ -49,7 +49,7 @@ If you are supporting guest users, if a guest user logs in, you should call `#tr
 Once these are in place, you can run the Blacklight Installation Generator:
 
 ```bash
-$ rails generate blacklight [MODEL NAME]
+$ rails generate blacklight:[MODEL NAME]
 ```
 Where model name is the name of your user model.
 
