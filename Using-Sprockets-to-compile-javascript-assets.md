@@ -11,7 +11,7 @@ gem 'twitter-typeahead-rails', '0.11.1.pre.corejavascript'
 These requires are injected into `app/assets/javascripts/application.js`:
 
 ```
-//= require jquery
+//= require jquery3
 //= require popper
 //= require twitter/typeahead
 //= require bootstrap
