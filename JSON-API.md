@@ -1,4 +1,4 @@
-Blacklight uses JSON-API to return JSON results.  There are two endpoints, one for query and one for a single record:
+Blacklight uses [JSON-API](https://jsonapi.org/) to return JSON results.  There are two endpoints, one for query and one for a single record:
 
 Example query:
 [[http://demo.projectblacklight.org/catalog.json?utf8=%E2%9C%93&search_field=all_fields&q=]]
