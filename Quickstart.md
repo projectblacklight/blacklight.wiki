@@ -3,7 +3,7 @@ Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small applica
 This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
 
 ## Dependencies
-To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#ruby) and [install Rails](https://gorails.com/setup/#rails), if you don't have it installed already. You'll need Ruby 2.2 or higher, and Rails 5.0 or higher.
+To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#ruby) and [install Rails](https://gorails.com/setup/#rails), if you don't have it installed already. You'll need Ruby 2.2.2 or higher, and Rails 5.1 or higher.
 
 To run Solr, you'll also need Java installed.
 
@@ -11,11 +11,11 @@ If you are installing/developing on Linux, you will also need a JavaScript runti
 
 ### Got Ruby?
 
-You should have Ruby 2.2 or greater installed.
+You should have Ruby 2.2.2 or greater installed.
 
 ```console
 $ ruby --version
-  ruby 2.4.2p198 (2017-09-14 revision 59899) [x86_64-darwin16]
+ruby 2.6.4p104 (2019-08-28 revision 67798) [x86_64-darwin18]
 ```
 
 ### Got Rails?
