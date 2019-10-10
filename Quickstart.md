@@ -20,11 +20,11 @@ ruby 2.6.4p104 (2019-08-28 revision 67798) [x86_64-darwin18]
 
 ### Got Rails?
 
-Blacklight works with Rails 5.x
+Blacklight works with Rails 5.1+
 
 ```console
 $ rails --version
-  Rails 5.1.4
+  Rails 5.2.3
 ```
 
 ### Got Java?
