@@ -2,6 +2,8 @@
 
 * [Blacklight Summit, 9-11 October, Durham, North Carolina](https://www.trln.org/blacklight-summit/)
 
+[Notes from the summit](https://docs.google.com/document/d/1WoC0eON9FaoY5IsrjVdze-8lg3_tK_E-zDXPO9oPb0o/edit?usp=sharing)
+
 # 2018
 
 * [Blacklight Summit, 24-26 July, Princeton, New Jersey](http://library.princeton.edu/blacklight-summit)
