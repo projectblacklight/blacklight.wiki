@@ -11,7 +11,7 @@ Here's what to do:
 1. Install [nodejs and npm](https://nodejs.org/en/) (they are packaged together)
 1. Install [yarn](https://yarnpkg.com/en/docs/install)
 1. Add `gem 'webpacker', '~> 3.5'` to your `Gemfile`
-1. Run `bundle install` (add `--without production test` to set development mode and not isntall production/test gems like `mysql2`)
+1. Run `bundle install` (add `--without production test` to set development mode and not install production/test gems like `mysql2`)
 
 Then, make `package.json` look like this:
 
@@ -93,7 +93,7 @@ Delete the contents of `app/assets/javascripts`.
 
 Run `bin/webpack-dev-server` to have webpacker compile new JavaScript packs (and other assets) on change. Webpacker will also refresh your browser page when this dev server is running.
 
-Add front end javascript dependencies with `yarn add package` followed by `yarn` to intall said package. `yarn add package` will update your `package.json`, `yarn` will update your `yarn.lock`. Note thate you probably need to shut off the webpack dev server and rails server when you're adding new packages.
+Add front end javascript dependencies with `yarn add package` followed by `yarn` to intall said package. `yarn add package` will update your `package.json`, `yarn` will update your `yarn.lock`. Note that you probably need to shut off the webpack dev server and rails server when you're adding new packages.
 
 ## Stuff on the Internet about rails and webpacker
 
