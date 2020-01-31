@@ -6,8 +6,8 @@ The idea of this wiki page is to promote and share contributions from the commun
 
 ## Stories, Blogposts and Projects
 
-* [Upgrading from Solr 4 to Solr 7 (Brown University Libraries)](https://library.brown.edu/DigitalTechnologies/upgrading-from-solr-4-to-solr-7/) - 1/31/2020
-* [Sitemaps that scale (Jan 2020)](https://www.jack-reed.com/2020/01/10/sitemaps-that-scale.html)
+* [Upgrading from Solr 4 to Solr 7 (Brown University Libraries)](https://library.brown.edu/DigitalTechnologies/upgrading-from-solr-4-to-solr-7/) - 01/31/2020
+* [Sitemaps that scale](https://www.jack-reed.com/2020/01/10/sitemaps-that-scale.html) - 01/10/2020
 
 ## Slides and Talks
 
