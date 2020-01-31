@@ -12,6 +12,7 @@ The idea of this wiki page is to promote and share contributions from the commun
 ## Slides and Talks
 
 * [A Catalog Page Redesign From Start to Finish (Princeton)](https://docs.google.com/presentation/d/1ZiaS4kNTl3iscn4NlCCce9K7T_zHm9T6ufERgKTzTvw/edit#slide=id.p)
+* [Does Your Catalog Spark Joy? (Duke)](https://docs.google.com/presentation/d/19-G2VN2KBZEAJT2nh7BxMinMjfXBi66_PVS3R5YJGjw/edit#slide=id.g4fa0ee4f67_0_213)
 
 ## Blacklight Catalog (or Catalog "Plus") Repos
 
