@@ -2,12 +2,12 @@ The idea of this wiki page is to promote and share contributions from the commun
 
 ## Guides, Tips, Tricks
 
-* [Customizing Blacklight (2015)](http://jessiekeck.com/customizing-blacklight/)
+* [Customizing Blacklight (Jessie Keck)](http://jessiekeck.com/customizing-blacklight/) - 2015
 
 ## Stories, Blogposts and Projects
 
 * [Upgrading from Solr 4 to Solr 7 (Brown University Libraries)](https://library.brown.edu/DigitalTechnologies/upgrading-from-solr-4-to-solr-7/) - 01/31/2020
-* [Sitemaps that scale](https://www.jack-reed.com/2020/01/10/sitemaps-that-scale.html) - 01/10/2020
+* [Sitemaps that scale (Jack Reed)](https://www.jack-reed.com/2020/01/10/sitemaps-that-scale.html) - 01/10/2020
 
 ## Slides and Talks
 
@@ -26,7 +26,7 @@ The idea of this wiki page is to promote and share contributions from the commun
 
 ## Other Things and Stuff
 
-* [Solr for Newbies](https://github.com/hectorcorrea/solr-for-newbies/blob/619a3471f4d86f41d8fba099ad10e034bdcb1aba/docs/00_outline.md)
+* [Solr for Newbies (Hector Correa)](https://github.com/hectorcorrea/solr-for-newbies/blob/619a3471f4d86f41d8fba099ad10e034bdcb1aba/docs/00_outline.md)
 
 
 Maybe we could make a dynamic page via Pinboard tags or something slicker if there's interest? But for now a little manual page I think is better than nothing.
