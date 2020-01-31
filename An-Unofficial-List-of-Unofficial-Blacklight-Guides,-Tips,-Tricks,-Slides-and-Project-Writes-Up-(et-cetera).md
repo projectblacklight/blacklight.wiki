@@ -27,6 +27,7 @@ The idea of this wiki page is to promote and share contributions from the commun
 ## Other Things and Stuff
 
 * [Solr for Newbies (Hector Correa)](https://github.com/hectorcorrea/solr-for-newbies/blob/619a3471f4d86f41d8fba099ad10e034bdcb1aba/docs/00_outline.md)
+* [SearchWorks Index Tests](https://github.com/sul-dlss/sw_index_tests/tree/master/spec) (good for upgrading Solr and feeling confident in search results)
 
 
 Maybe we could make a dynamic page via Pinboard tags or something slicker if there's interest? But for now a little manual page I think is better than nothing.
