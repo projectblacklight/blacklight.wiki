@@ -18,7 +18,7 @@ The idea of this wiki page is to promote and share contributions from the commun
 * [Stanford SearchWorks](https://github.com/sul-dlss/SearchWorks)
 * [Cornell](https://github.com/cul-it/blacklight-cornell)
 * [Brown](https://github.com/Brown-University-Library/bul-search)
-* [Princeton Orange Light](https://github.com/pulibrary/orangelight)
+* [Princeton Orangelight](https://github.com/pulibrary/orangelight)
 * [Temple COB](https://github.com/tulibraries/tul_cob)
 * [Penn State](https://github.com/psu-libraries/psulib_blacklight)
 * [Columbia Spectrum](https://github.com/cul/clio-spectrum)
