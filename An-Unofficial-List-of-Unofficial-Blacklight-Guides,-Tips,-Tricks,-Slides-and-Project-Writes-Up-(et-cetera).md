@@ -11,6 +11,8 @@ The idea of this wiki page is to promote and share contributions from the commun
 
 ## Slides and Talks
 
+* [A Catalog Page Redesign From Start to Finish (Princeton)](https://docs.google.com/presentation/d/1ZiaS4kNTl3iscn4NlCCce9K7T_zHm9T6ufERgKTzTvw/edit#slide=id.p)
+
 ## Blacklight Catalog Repos
 
 * [Stanford SearchWorks](https://github.com/sul-dlss/SearchWorks)
