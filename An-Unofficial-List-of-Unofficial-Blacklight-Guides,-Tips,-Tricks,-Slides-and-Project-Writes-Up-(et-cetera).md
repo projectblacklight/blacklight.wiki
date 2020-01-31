@@ -1,0 +1,31 @@
+The idea of this wiki page is to promote and share contributions from the community of Blacklight implementers so that they aren't lost to the void of internet space and time. The rest of this wiki is, of course, the official "manual" or "guide" for how to use Blacklight and how it works. 
+
+## Guides, Tips, Tricks
+
+* [Customizing Blacklight (2015)](http://jessiekeck.com/customizing-blacklight/)
+
+## Stories and Projects
+
+* [Upgrading from Solr 4 to Solr 7 (Brown University Libraries)](https://library.brown.edu/DigitalTechnologies/upgrading-from-solr-4-to-solr-7/) - 1/31/2020
+
+## Slides and Talks
+
+## Blacklight Catalog Repos
+
+* [Stanford SearchWorks](https://github.com/sul-dlss/SearchWorks)
+* [Cornell](https://github.com/cul-it/blacklight-cornell)
+* [Brown](https://github.com/Brown-University-Library/bul-search)
+* [Princeton Orange Light](https://github.com/pulibrary/orangelight)
+* [Temple COB](https://github.com/tulibraries/tul_cob)
+* [Penn State](https://github.com/psu-libraries/psulib_blacklight)
+* [Columbia Spectrum](https://github.com/cul/clio-spectrum)
+* [UCLA Ursus](https://github.com/UCLALibrary/ursus)
+* [Duke Argon](https://github.com/duke-libraries/dul-argon-skin)
+
+
+## Other Things and Stuff
+
+* [Solr for Newbies](https://github.com/hectorcorrea/solr-for-newbies/blob/619a3471f4d86f41d8fba099ad10e034bdcb1aba/docs/00_outline.md)
+
+
+Maybe we could make a dynamic page via Pinboard tags or something slicker if there's interest? But for now a little manual page I think is better than nothing.
