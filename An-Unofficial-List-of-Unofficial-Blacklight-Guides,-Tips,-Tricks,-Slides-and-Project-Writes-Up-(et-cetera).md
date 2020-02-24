@@ -13,6 +13,7 @@ The idea of this wiki page is to promote and share contributions from the commun
 
 * [A Catalog Page Redesign From Start to Finish (Princeton)](https://docs.google.com/presentation/d/1ZiaS4kNTl3iscn4NlCCce9K7T_zHm9T6ufERgKTzTvw/edit#slide=id.p)
 * [Does Your Catalog Spark Joy? (Duke)](https://docs.google.com/presentation/d/19-G2VN2KBZEAJT2nh7BxMinMjfXBi66_PVS3R5YJGjw/edit#slide=id.g4fa0ee4f67_0_213)
+* [Innovations with Solr at Penn: Novel Methods of Incorporating Multiple Record Sets and Cross-Referencing Headings (UPenn)](https://www.cni.org/wp-content/uploads/2017/12/cni_innovations_gibney.pdf)
 
 ## Blacklight Catalog (or Catalog "Plus") Repos
 
