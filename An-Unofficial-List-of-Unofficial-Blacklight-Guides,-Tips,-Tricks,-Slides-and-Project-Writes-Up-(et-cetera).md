@@ -3,6 +3,7 @@ The idea of this wiki page is to promote and share contributions from the commun
 ## Guides, Tips, Tricks
 
 * [Customizing Blacklight (Jessie Keck)](http://jessiekeck.com/customizing-blacklight/) - 2015
+* [Major bug for Solr 7.6](https://issues.apache.org/jira/browse/SOLR-13336)
 
 ## Stories, Blogposts and Projects
 
