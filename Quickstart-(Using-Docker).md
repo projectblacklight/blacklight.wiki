@@ -1,13 +1,13 @@
-Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small application that runs inside an existing Ruby on Rails project.
+Blacklight is a Ruby-based [Rails engine](https://guides.rubyonrails.org/engines.html), meaning it provides a small application that runs inside an existing Ruby on Rails project.
 
-This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
+This quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
 
 ## Dependencies
-To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#ruby) and [install Rails](https://gorails.com/setup/#rails), if you don't have it installed already. You'll need Ruby 2.2.2 or higher, and Rails 5.1 or higher.
+To get started with Blacklight, first [install Ruby](https://www.ruby-lang.org/en/documentation/installation/) and [install Rails](https://guides.rubyonrails.org/getting_started.html#installing-rails), if you don't have it installed already. You'll need Ruby 2.2.2 or higher, and Rails 5.1 or higher.
 
-To run Solr, you'll also need Java installed.
+To run Solr, you'll also need [Docker](https://docs.docker.com/install/) and [Docker Compose](https://docs.docker.com/compose/install/) installed.
 
-If you are installing/developing on Linux, you will also need a JavaScript runtime installed, e.g. nodejs.
+If you are installing/developing on Linux, you will also need a JavaScript runtime installed, e.g. `nodejs`.
 
 ### Got Ruby?
 
@@ -27,27 +27,29 @@ $ rails --version
   Rails 5.2.3
 ```
 
-### Got Java?
+### Got Docker?
 
 ```console
-$ java -version
+$ docker --version
 
-java version "1.8.0_77"
-Java(TM) SE Runtime Environment (build 1.8.0_77-b03)
-Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
+Docker version 19.03.8, build afacb8b7f0
 ```
 
-The output will vary, but you need to make sure you have version 1.8 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
+If the `docker` command is not found, download and install the latest version of Docker at https://docs.docker.com/install/.
+
+### Got Docker Compose?
+
+```console
+$ docker-compose --version
+
+docker-compose version 1.24.0, build 0aa59064
+```
+
+If the `docker-compose` command is not found, download and install the latest version of Docker Compose at https://docs.docker.com/compose/install/.
 
 ## Creating a new application the easy way
 
-Install the solr_wrapper gem, a dependency of the quickstart template. (Note: if you use `rbenv`, you may need to run `rbenv rehash` afterwards for the Ruby environment to find the `solr_wrapper` executable.)
-
-```console
-$ gem install solr_wrapper
-```
-
-After you've installed `solr_wrapper`, run the quickstart install template:
+Run the quickstart install template:
 
 ```console
 $ mkdir projects
@@ -93,11 +95,10 @@ When you run the Rails generator for a new application, you can pass in the name
 2. Append these lines to your application's `Gemfile`
 
     ```ruby
-    gem 'blacklight', ">= 6.1"
-    gem 'solr_wrapper'
+    gem 'blacklight', ">= 7.0"
     ```
 
-    Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
+    Especially if you are running on Linux (and don't have a working NodeJS runtime at the ready), you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
 
     then, update the bundle
 
@@ -118,7 +119,7 @@ When you run the Rails generator for a new application, you can pass in the name
     ```
     Including `--devise` will also generate devise-based Users into your application. If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
 
-   Including `--marc` will also generate `blacklight-marc` into your application, which adds library-specific functionality out-of-the-box. 
+    Including `--marc` will also generate `blacklight-marc` into your application, which adds library-specific functionality out-of-the-box. 
 
 4. Run your database migrations to create Blacklight's database tables:
 
