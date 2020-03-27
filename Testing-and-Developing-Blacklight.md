@@ -1,4 +1,8 @@
-## Automatically generate a test application (and run the tests)
+# Getting started
+
+something something docker-compose
+
+# Automatically generate a test application (and run the tests)
 
 To run the Blacklight test suite, Blacklight comes with a rake task that creates local dependencies like a Solr with indexed test data and a test Rails application, and then runs tests. 
 
@@ -15,7 +19,7 @@ bundle exec rake
 
 This installs the necessary gems, ensures a test Solr exists and is running, creates a test application, and indexes the fixture objects for you, before running the tests.
 
-### Step by step, with more control
+## Step by step, with more control
 
 The default `rake` task will re-index test data in solr and re-build the test application (if needed). Running the full test suite can be time-consuming. You may prefer to set up the environment and run tests as separate steps.
 
