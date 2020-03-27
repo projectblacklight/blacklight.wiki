@@ -87,7 +87,7 @@ Some Blacklight developers also hang out on our IRC channel, usually during Nort
 
 * [[Contributing to Blacklight]]
 * [[How to release a version]]
-* [[Testing]]
+* [[Testing and Developing Blacklight]]
 
 ### Older Documentation
 This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
