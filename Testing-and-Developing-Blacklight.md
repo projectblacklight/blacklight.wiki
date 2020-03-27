@@ -6,13 +6,31 @@
 
 # Getting started
 
-If you want to start off clean, make sure you have removed artifacts from prior runs, such as `Gemfile.lock` and the `.internal_test_app/` directory. Also, you may also want to pull the latest Blacklight commits.
+If you want to start off clean, make sure you have removed artifacts from prior runs, such as `Gemfile.lock` and the `.internal_test_app/` directory. 
 
-To update the docker containers, run `docker-compose pull`. This will provide you the latest Solr image as specified by `SOLR_VERSION` in the `.env` file, which you are free to customize for your needs.
+    $ rm -rf Gemfile.lock .internal_test_app/
 
-Decide what versions of Ruby and Rails you will test with locally. Make sure the `RAILS_VERSION` environment variable is set appropriately before running `bundle install`.
+Also, you may also want to pull the latest Blacklight commits.
 
-Run `rake`. This runs the default rake task which:
+    $ git pull origin master
+
+Update the Solr docker containers. This will provide you the latest Solr image as specified by `SOLR_VERSION` in the `.env` file, which you are free to customize for your needs.
+
+    $ docker-compose pull 
+
+Decide what versions of Ruby and Rails you will test with locally. Make sure the `RAILS_VERSION` environment variable is set appropriately. (To see what versions are already being tested with Blacklight, check out `.travis.yml`.)
+
+    $ export RAILS_VERSION=5.2.4.1
+
+And then install gem dependencies.
+
+    $ bundle install
+
+Finally you can run the default rake task.
+
+    $ rake
+
+This task does the following:
 
 1. Validates that the Blacklight codebase satisfies Rubocop
 1. Spins up Solr via `docker-compose`
