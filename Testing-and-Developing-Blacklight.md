@@ -26,7 +26,7 @@ And then install gem dependencies.
 
     $ bundle install
 
-Finally you can run the default rake task.
+Finally you can run the default rake task. (Prefix with `bundle exec` if that's how you Ruby.)
 
     $ rake
 
@@ -50,14 +50,14 @@ To create the dummy test app (in the `.internal_test_app` directory):
 
     $ rake engine_cart:generate
 
-To index the test data, from inside the `.internal_test_app` directory run:
+To index the test data, from inside the `.internal_test_app` directory run the following. (Prefix `rake` with `bundle exec` if that's how you Ruby.)
 
     $ RAILS_ENV=test rake blacklight:index:seed
 
-Then back in the `blacklight` directory, run all the specs with:
+Then back in the `blacklight` directory, run all the specs. (Prefix with `bundle exec` if that's how you Ruby.)
 
     $ rspec
 
-Or run just one spec:
+Or run just one spec. (Prefix with `bundle exec` if that's how you Ruby.)
 
     $ rspec just/one_spec.rb
