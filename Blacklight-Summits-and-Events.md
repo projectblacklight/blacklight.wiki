@@ -1,3 +1,7 @@
+# 2020
+
+[Blacklight/DevOps Summit, 6-8 May, Virtual](https://library.princeton.edu/blacklight-devops)
+
 # 2019
 
 * [Blacklight Summit, 9-11 October, Durham, North Carolina](https://www.trln.org/blacklight-summit/)
