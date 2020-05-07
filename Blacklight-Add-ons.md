@@ -8,12 +8,16 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [Blacklight Gallery](https://github.com/projectblacklight/blacklight-gallery)
 * [Spotlight](https://github.com/sul-dlss/spotlight) Curated digital collections
 * [GeoBlacklight](https://github.com/geoblacklight/geoblacklight) Discovery and access for geospatial data
-
+* [ArcLight](https://github.com/projectblacklight/arclight/) Discovery for archival materials
+* [Blacklight Maps](https://github.com/projectblacklight/blacklight-maps)
+* [Blacklight Heatmaps](https://github.com/sul-dlss/blacklight-heatmaps)
+* [blacklight-oembed](https://github.com/sul-dlss/blacklight-oembed) Embedding oEmbed resources in search results
+* [Blacklight Hierarchy](https://github.com/sul-dlss/blacklight-hierarchy) Hierarchical facets for Blacklight
 
 ## In development
-* [Blacklight Maps](https://github.com/sul-dlss/blacklight-maps)
-* [blacklight-oembed](https://github.com/sul-dlss/blacklight-oembed) Embedding oEmbed resources in search results
 * [blacklight rtl](https://github.com/mottiok/blacklight_rtl)
+* [Blacklight Dynamic Sitemaps](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
+
 
 ## Unstable, Experimental, or Unsupported
 
@@ -23,6 +27,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [[Blacklight User Generated Content|https://github.com/cbeer/blacklight_user_generated_content]]: Adds user generated content to SolrDocument objects using acts_as_commentable, acts_as_taggable and acts_as_rateable directly against a SolrDocument object. 
 * [[Blacklight oEmbed|https://github.com/cbeer/blacklight_oembed]]: [[oEmbed|http://oembed.com]] endpoint that provides framework for allowing third-party sites (Wordpress, Facebook, etc) to embed content given a URL. 
 * [[Blacklight Google Analytics|https://github.com/jronallo/blacklight_google_analytics]]: Quick start for setting up Google Analytics for a Blacklight site, including Event Tracking of Blacklight-specific page elements like facets.
+* [Blacklight Vue](https://github.com/projectblacklight/blacklight-vue)
 
 ## Custom functionality in Blacklight applications
 
