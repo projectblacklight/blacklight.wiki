@@ -9,6 +9,8 @@ The idea of this wiki page is to promote and share contributions from the commun
 
 * [Upgrading from Solr 4 to Solr 7 (Brown University Libraries)](https://library.brown.edu/DigitalTechnologies/upgrading-from-solr-4-to-solr-7/) - 01/31/2020
 * [Sitemaps that scale (Jack Reed)](https://www.jack-reed.com/2020/01/10/sitemaps-that-scale.html) - 01/10/2020
+* [Learning to (Hathi) Trust the data, with csvkit](https://chads.space/words/libraries/2020/04/27/temple-libraries-hathi-trust.html) - 04/27/2020
+* [Adding HathiTrust Emergency Access Links](http://blogs.cornell.edu/discoveryandaccess/2020/04/01/adding-hathitrust-emergency-access-links/) - 04/1/2020
 
 ## Slides and Talks
 
