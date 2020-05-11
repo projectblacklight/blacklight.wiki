@@ -7,7 +7,7 @@ If you would like to remove bookmarks from your index view add the following to 
   config.index.document_actions.delete(:bookmark)
   ```
 
-If you would like to remove bookmarks from your show page add the following to your blacklight configuration:
+If you would like to remove bookmarks from your show page add the following line to your blacklight configuration:
 
   ```
   config.show.document_actions.delete(:bookmark)
