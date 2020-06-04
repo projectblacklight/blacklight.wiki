@@ -105,7 +105,7 @@ When you run the Rails generator for a new application, you can pass in the name
     $ bundle install
     ```
 
-3. Install blacklight using Devise for user authentication:
+3. Install Blacklight using Devise for user authentication:
 
     If you want to use devise you need to install the appropriate dependencies
 
