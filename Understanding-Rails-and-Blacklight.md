@@ -59,13 +59,32 @@ The layout should also provide a Bootstrap container and row wrapper:
 
 ## Routes
 
-Many Rails engines are "mounted" and are entirely isolated from the main application's routes. Blacklight routes, however, are injected directly into your application. Blacklight routes are added by a generator, and add this line to your `config/routes.rb`.
+The Blacklight application is mounted to `/` on downstream applications and uses resourceful routing and ["routing concerns"](https://guides.rubyonrails.org/routing.html#routing-concerns). These applications can easily use Rails routing to configure their routes, e.g.:
 
-```ruby
-blacklight_for :catalog
+```rb
+  resource :catalog, only: [:index], path: '/view' do
+    concerns :searchable
+  end
+
+   # search_catalog GET|POST /view(.:format)                   catalogs#index
+   # track_catalog POST     /view/:id/track(.:format)         catalogs#track
+   # opensearch_catalog GET      /view/opensearch(.:format)        catalogs#opensearch
+   # facet_catalog GET      /view/facet/:id(.:format)         catalogs#facet
 ```
 
-Mostly legacy. Allows for some greater flexibility.
+or easily have multiple Blacklight catalog controllers:
+
+```rb
+  resource :image_catalog do
+    concerns :searchable
+  end
+
+  resource :video_catalog do
+    concerns :searchable
+  end
+```
+
+[source](https://github.com/projectblacklight/blacklight/pull/1277#issue-49697919)
 
 ## Assets
 
