@@ -86,6 +86,8 @@ or easily have multiple Blacklight catalog controllers:
 
 [source](https://github.com/projectblacklight/blacklight/pull/1277#issue-49697919)
 
+See also [Configuring Rails Routes](https://github.com/projectblacklight/blacklight/wiki/Configuring-rails-routes)
+
 ## Assets
 
 Blacklight adds assets to your application. Pick-and-choose, or override. Javascript is implemented using a pluggable approach, which we hope provides an easy way to customize behavior.
