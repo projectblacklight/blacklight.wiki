@@ -15,7 +15,7 @@ Let us know you're interested in working on a feature by filing a ticket in our 
 * Start a feature/bugfix branch
 * Commit and push until you are happy with your contribution
 * Make sure to add tests for it. This is important so we don't break it in a future version unintentionally.
-* After making your changes, be sure to run the [[Blacklight tests|Testing]] to make sure everything works. 
+* After making your changes, be sure to run the [Blacklight tests](https://github.com/projectblacklight/blacklight/wiki/Testing-and-Developing-Blacklight) to make sure everything works. 
 * Submit your change as a [[Pull Request|http://help.github.com/pull-requests/]].
 
 ## Support
