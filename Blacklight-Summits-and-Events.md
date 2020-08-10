@@ -1,6 +1,6 @@
 # 2020
 
-* [Virtual Blacklight Summit, 7-9, October](https://trln.org/event/blacklight-summit/)
+* [Blacklight Summit, 7-9, October, Virtual](https://trln.org/event/blacklight-summit/)
 * [Blacklight/DevOps Summit, 6-8 May, Virtual](https://library.princeton.edu/blacklight-devops)
 
 # 2019
