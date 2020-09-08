@@ -64,7 +64,9 @@ http://findingaids.library.northwestern.edu
 http://nrmonline.nrm.gov.au/
 
 ### The Pennsylvania State University (Penn State)
-https://scholarsphere.psu.edu/
+
+* https://scholarsphere.psu.edu/
+* https://catalog.libraries.psu.edu/
 
 ### Rock & Roll Hall of Fame
 http://catalog.rockhall.com/
