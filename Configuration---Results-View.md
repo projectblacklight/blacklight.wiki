@@ -90,15 +90,15 @@ By default, Blacklight will render these three basic partials when displaying a 
 
 For example, using the default values and a document without a `format` field, these partials will be rendered:
 
- * `index_header_default.html.erb`: The document title and document actions
- * `thumbnail_default.html.erb`: A representative thumbnail (from the `thumbnail_field` configuration below)
- * `index_default.html.erb`: A list of document fields
+ * `_index_header.html.erb`: The document title and document actions
+ * `_thumbnail.html.erb`: A representative thumbnail (from the `thumbnail_field` configuration below)
+ * `_index.html.erb`: A list of document fields
 
 However, if the document had a format field with the value `book`, Blacklight would attempt to render these partials:
 
-* `index_header_book.html.erb`; if that doesn't exist, it will fall back to `index_header_default.html.erb`
-* `thumbnail_book.html.erb`; fall back to `thumbnail_default.html.erb`
-* `index_book.html.erb`; fall back to `index_default.html.erb`
+* `_index_header_book.html.erb`; if that doesn't exist, it will fall back to `_index_header.html.erb`
+* `_thumbnail_book.html.erb`; fall back to `_thumbnail.html.erb`
+* `_index_book.html.erb`; fall back to `_index.html.erb`
 
 Blacklight only provides default partials for these three base partials. If you were to provide an `app/views/catalog/_index_book.html.erb` partial, Blacklight would render that partial instead of the default.
 
@@ -140,7 +140,7 @@ Options include:
 
 ### Fields
 
-The fields the `index_default` template uses to render fields are configured using `add_index_field`:
+The fields the `index` default template uses to render fields are configured using `add_index_field`:
 
 ```
 config.add_index_field 'title_display'
