@@ -11,7 +11,7 @@ Here's what to do:
 1. Install [nodejs and npm](https://nodejs.org/en/) (they are packaged together)
 1. Install [yarn](https://yarnpkg.com/en/docs/install)
 1. Add `gem 'webpacker', '~> 5.2'` to your `Gemfile`
-1. Run `bundle install` (add `--without production test` to set development mode and not install production/test gems like `mysql2`)
+1. Run `bundle install`
 1. Run `bundle exec rails webpacker:install`
 1. Run:
 ```
