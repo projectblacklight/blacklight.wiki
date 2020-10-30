@@ -12,30 +12,14 @@ Here's what to do:
 1. Install [yarn](https://yarnpkg.com/en/docs/install)
 1. Add `gem 'webpacker', '~> 3.5'` to your `Gemfile`
 1. Run `bundle install` (add `--without production test` to set development mode and not install production/test gems like `mysql2`)
-
-Then, make `package.json` look like this:
-
-```js
-{
-  "name": "<name of your app here>",
-  "private": true,
-  "dependencies": {
-    "@rails/webpacker": "3.5",
-    "blacklight-frontend": "https://github.com/projectblacklight/blacklight#c435caddf14af6aa36c1428995b8cc52d76d4bf2",
-    "caniuse-lite": "^1.0.30000697",
-    "popper.js": "^1.14.3",
-    "twitter-typeahead-rails": "https://github.com/yourabi/twitter-typeahead-rails.git#v0.11.1.pre.corejavascript"
-  },
-  "devDependencies": {
-    "webpack-dev-server": "2.11.2",
-    "webpack": "^3.0.0"
-  }
-}
-```
-
-1. Run `yarn install`
 1. Run `bundle exec rails webpacker:install`
-1. Run `bundle exec rails webpacker:compile`
+1. Run:
+```
+yarn add blacklight-frontend
+yarn add popper.js
+yarn add @rails/ujs
+yarn add jquery
+```
 
 Next, change `config/webpack/environment.js` as per https://getbootstrap.com/docs/4.0/getting-started/webpack/
 and https://github.com/rails/webpacker/blob/master/docs/webpack.md#plugins to this:
@@ -52,6 +36,7 @@ environment.plugins.prepend(
         jquery: 'jquery',
         'window.jQuery': 'jquery',
         Popper: ['popper.js', 'default'],
+        Rails: ['@rails/ujs'],
     })
 )
 
@@ -59,35 +44,18 @@ environment.plugins.prepend(
 module.exports = environment
 ```
 
-In your pack file (`app/javascript/packs/application.js`), require blacklight, popper, typeahead, bootstrap and an in-lined block of JS from a erb file:
+In your pack file (`app/javascript/packs/application.js`), require blacklight, popper, bootstrap and an in-lined block of JS from a erb file:
 
 ```js
 // Vendor
-require('twitter-typeahead-rails/vendor/assets/javascripts/twitter/typeahead/typeahead.bundle');
-require('popper.js/dist/umd/popper');
-require('bootstrap/dist/js/bootstrap');
+require('@rails/ujs').start()
+global.Rails = Rails
 
-// Local
-require('blacklight-frontend/app/javascript/blacklight/core')
-require('blacklight-frontend/app/javascript/blacklight/autocomplete')
-require('blacklight-frontend/app/javascript/blacklight/checkbox_submit')
-require('blacklight-frontend/app/javascript/blacklight/modal')
-require('blacklight-frontend/app/javascript/blacklight/bookmark_toggle')
-require('blacklight-frontend/app/javascript/blacklight/collapsable')
-require('blacklight-frontend/app/javascript/blacklight/facet_load')
-require('blacklight-frontend/app/javascript/blacklight/search_context')
-// doing the above rather than require('blacklight-frontend/app/assets/javascripts/blacklight/blacklight')
-// each script may have an import it's doing
-
-// Removed from _home_text.html.erb
-Blacklight.onLoad(function() {
-    $('#about .card-header').one('click', function() {
-        $($(this).data('target')).load($(this).find('a').attr('href'));
-    });
-});
+import "bootstrap/dist/js/bootstrap"
+import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'
 ```
 
-Delete the contents of `app/assets/javascripts`.
+You may delete the contents of `app/assets/javascripts` as these are no longer being used.
 
 ## Using Webpacker in Blacklight Development
 
