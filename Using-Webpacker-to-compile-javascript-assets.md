@@ -4,13 +4,13 @@ This is a work in progress. And should be considered experimental.
 
 **This requires Blacklight 7 or higher.**
 
-These instructions will show you how to use Webpacker with Blacklight in development mode. They have been tested on a Mac 10.12.6 as of August 28, 2018. The Webpacker gem will replace the entire asset pipeline for you. You won't need sprockets or the Action Cable any more. 
+These instructions will show you how to use Webpacker with Blacklight in development mode. They have been tested on as of October 2020. The Webpacker gem will replace the entire sprockets based asset pipeline. 
 
 Here's what to do:
 
 1. Install [nodejs and npm](https://nodejs.org/en/) (they are packaged together)
 1. Install [yarn](https://yarnpkg.com/en/docs/install)
-1. Add `gem 'webpacker', '~> 3.5'` to your `Gemfile`
+1. Add `gem 'webpacker', '~> 5.2'` to your `Gemfile`
 1. Run `bundle install` (add `--without production test` to set development mode and not install production/test gems like `mysql2`)
 1. Run `bundle exec rails webpacker:install`
 1. Run:
