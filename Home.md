@@ -21,7 +21,7 @@ This wiki assumes you have prior experience with Ruby and Ruby on Rails. If you 
 
 - [Mr. Neighborly's Humble Little Ruby Book](https://archive.org/details/ost-computer-science-humble-little-ruby-book/page/n1)
 - [Programming Ruby](http://ruby-doc.com/docs/ProgrammingRuby/)
-- [Why's (Poignant) Guide to Ruby](http://mislav.uniqpath.com/poignant-guide/)
+- [Why's (Poignant) Guide to Ruby](https://poignant.guide/)
 
 And resources for learning Rails, including:
 
