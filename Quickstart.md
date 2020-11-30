@@ -39,6 +39,27 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
 
 The output will vary, but you need to make sure you have version 1.8 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
+Blacklight is built on top of Rails, which is undergoing a transition in how it handles assets. That means there is more than one "right way". If you are not familiarized with different javascript runtimes or don't have an opinion about the different Rails asset pipelines options, installing nodejs and yarn, as shown below, will make your Blacklight installation easier. However, Blacklight allows other choices, like using sprockets and nodejs.
+
+### Got nodejs?
+
+```console
+$ node --version
+v10.21.0
+$ nodejs --version
+v10.21.0
+```
+
+You may install node, a Javascript runtime library,  from your OS packaging system, if available, or following the https://nodejs.org/  instructions. Node and Nodejs are synonyms and often one symlinks the other.
+
+### Got yarn?
+
+```console
+$ yarn --version
+1.22.5
+```
+
+Yarn is needed to install Javascript packages and its dependencies, as part of the Rails Webpacker gem.  Please follow the https://yarnpkg.com/en/docs/install instructions.  Yarn is very sensible to being up to date, so unless your OS package is the same than upstream, you'll get errors.  To avoid them, better use upstream version.
 ## Creating a new application the easy way
 
 Install the solr_wrapper gem, a dependency of the quickstart template. (Note: if you use `rbenv`, you may need to run `rbenv rehash` afterwards for the Ruby environment to find the `solr_wrapper` executable.)
@@ -104,6 +125,9 @@ When you run the Rails generator for a new application, you can pass in the name
     ```bash
     $ bundle install
     ```
+
+    In case you get an error (Your ExecJS runtime therubyracer (V8) isn't supported by autoprefixer-rails), change `therubyracer` for `mini_racer`.
+
 
 3. Install Blacklight using Devise for user authentication:
 
