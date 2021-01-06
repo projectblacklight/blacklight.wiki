@@ -147,20 +147,20 @@ Underlying metadata formats, or other alternative document views, are linked to 
 
 The built-in Blacklight controllers all by default use a Rails view layout called "blacklight", that lives in the Blacklight source. This ends up being a bit confusing, but is the best way we have at present to have out of the box default using a layout with full functionality, without stepping on a possibly existing local 'application' layout. 
 
-To change what layout the Blacklight controllers use, simply implement a method #layout_name in your local application_controller.rb that returns the name of the layout you'd like them to use. 
+To change what layout the Blacklight controllers use, simply implement a method #determine_layout in your local application_controller.rb that returns the name of the layout you'd like them to use. 
 
 ```ruby
 # [from app/controllers/application_controller.rb]
 class ApplicationController < ActionController::Base
   ...
-    def layout_name
+    def determine_layout
        "application"
     end
   ...
 end
 ```
 
-When implementing your own layout instead of using the stock one, you may want to look at the Blacklight [app/views/layouts/blacklight.html.erb](https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight.html.erb) file to see what helper methods are called there, to maintain full Blacklight functionality you may want to call these same helper methods. 
+When implementing your own layout instead of using the stock one, you may want to look at the Blacklight [app/views/layouts/blacklight.html.erb](https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight.html.erb) and [app/views/layouts/blacklight/base.html.erb](https://github.com/projectblacklight/blacklight/blob/master/app/views/layouts/blacklight/base.html.erb) files to see what helper methods are called there, to maintain full Blacklight functionality you may want to call these same helper methods. 
 
 * `render_head_content` renders content within the
   html `<head>` tag, which includes document-specific alternative
