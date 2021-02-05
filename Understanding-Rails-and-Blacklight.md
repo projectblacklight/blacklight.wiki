@@ -1,96 +1,154 @@
-# Understanding Rails
+# Understanding how Blacklight fits within a Ruby on Rails application
 
-In order to understand how Blacklight works, you should have a basic knowledge about how Rails works. In the previous section, we offered resources to develop a general understanding of Rails. In this section, we'll look at the most important concepts that contribute to the way Blacklight functions.
+In order to understand how Blacklight works, you should have some basic knowledge about how Ruby and Ruby on Rails works. In this section, we'll highlight the most important concepts for working with Blacklight.
 
-Blacklight is packaged as a [Rails Engine](http://guides.rubyonrails.org/engines.html), which means it is a Ruby gem that provides functionality to a Rails application, including functionality, javascript and css assets, etc. Installing Blacklight is as simple as adding the Blacklight gem to your Rails application's gemfile, and running the included `blacklight:install` generator (see Installing).
+## Architecture
 
-## Controllers
+Blacklight is packaged as a [Rails Engine](http://guides.rubyonrails.org/engines.html), which means it is distributed as a Ruby gem that provides functionality to a host application; in Blacklight's case, this includes the controllers, helpers, views, and assets to provide a basic search experience. This also means that the host application takes precedence over behavior provided by engines, and it is the application that is ultimately responsible for all the user interactions presented and can override or change that behavior as appropriate to the application.
 
-Blacklight generates a `CatalogController` into your application. This controller adds discovery and single-item "show" actions. This controller is where you can perform the majority of your Blacklight configuration and customization. The configuration options are discussed in future chapters. 
 
-Blacklight also provides several controllers to the host application. These controllers respect the `CatalogController` configurations.
+## Controllers, helpers and views
 
-> Engine model and controller classes can be extended by open classing them in the main Rails application (since model and controller classes are just Ruby classes that inherit Rails specific functionality). 
+As part of the install generator, Blacklight adds a `CatalogController` into your application and looks something like this:
 
+```ruby
+class CatalogController < ApplicationController
+
+  include Blacklight::Catalog
+
+  configure_blacklight do |config|
+    ...
+  end
+end
+```
+
+`Blacklight::Catalog` is a controller "concern" that provides some endpoints and useful out-of-the-box behavior for search and discovery, as well as viewing a single item.
+
+`Blacklight::Catalog` (through `Blacklight::Configurable`) provides the `configure_blacklight` method which allows you to specify and customize many aspects of how the catalog behaviors work, including:
+
+- what search views are available
+- which fields to show
+- how to connect to the Solr index
+
+> Note: Information about the Blacklight configuration is provided elsewhere in this wiki.
+
+Although the Blacklight configuration is done at the class level (and, is exposed as `CatalogController.blacklight_config`), a separate copy of the configuration is also made available within the controller instance (as `CatalogController#blacklight_config`). This allows you to also configure the Blacklight behaviors at request time (e.g. using Rails' `.before_action` hook) to modify the user experience based on parameters from the request (say, from parameters or using information about the user)
+
+If some functionality is not exposed through a configuration seam, by the nature of this architecture, your application's controller can further customize behavior by overriding specific parts of what Blacklight provides, including replacing controller actions, helper methods, view partials, etc.
+
+Finally, note that, although Blacklight provides this `CatalogController` from its install generator (and seems to be appropriate for many use cases), you are free to rename it, have multiple such controllers, subclass the controller for special use cases, etc. 
 
 ## Models
 
-As with the `CatalogController` above, Blacklight generates a `SolrDocument` model into your application. This model is used to translate Solr response documents into Rails models. Unlike many Rails models, the `SolrDocument` is not backed by an ActiveRecord row, but is merely a read-only, Ruby-friendly  representation of Solr's response.
+As with the `CatalogController` above, Blacklight generates a `SolrDocument` model into your application. This model is used to translate a document from a Solr index into something that approximates a Rails models (although, unlike most Rails models, the `SolrDocument` is not backed by an ActiveRecord row, but accomplishes many of the same, desirable features).
 
-Within the `SolrDocument` model, you can provide custom model methods, accessors, and behaviors to the documents returned from Solr.
+You are encouraged to provide custom model methods, accessors, and behaviors within the `SolrDocument` method to make working with it within the blacklight configuration (or other consumers) easy and pleasant.
 
-The `SolrDocument` also provides an extension framework for conditionally adding additional behavior to documents. The extension framework is discussed in greater detail later.
+By convention, Blacklight expects that the Solr document has a unique id in the `id` field, but this can be configured using the `unique_key` class attribute:
 
+```ruby
+class SolrDocument
+  self.unique_key = 'url'
+  ...
+```
+
+Blacklight uses the value of the unique key field to provide appropriate Rails routing behavior, as well as using it to look up additional information from the solr response not contained by the document hash (e.g. Solr highlighting).
+
+Blacklight provides a default implementation of some ActiveModel behavior to make it easy to work with these models within Rails. This includes features like:
+
+- [`#to_partial_path`](https://api.rubyonrails.org/classes/ActiveModel/Conversion.html#method-i-to_partial_path)
+- [`#to_model`](https://api.rubyonrails.org/classes/ActiveModel/Conversion.html#method-i-to_model)
 
 ## Views
 
-Blacklight views can be customized by simply creating a new view within your application with the same name as the Blacklight view you want to override. If you wanted to override the view provided by the Blacklight `app/views/catalog/_per_page_widget.html.erb` partial, you could create the file `app/views/catalog/_per_page_widget.html.erb` in your own application. 
+Your application can override any view provided  by Blacklight by creating a new view within your application with the same name as the Blacklight view you want to override. E.g., if you wanted to override the view provided by the Blacklight `app/views/catalog/_per_page_widget.html.erb` partial, you could create the file `app/views/catalog/_per_page_widget.html.erb` in your own application. When Rails looks for a view to render, it will first look in the app/views directory of the application. If it cannot find the view there, then it will check in the app/views directories of all engines which have this directory.
 
-> When Rails looks for a view to render, it will first look in the app/views directory of the application. If it cannot find the view there, then it will check in the app/views directories of all engines which have this directory.
+> Note: View overriding in Rails also respects the controller inheritance; if you added another controller (say, `AnotherController`) that inherited from your `CatalogController`, you could override partials just for the other controller using the path `app/views/another/_per_page_widget.html.erb`.
+
+Overriding views is a very powerful way to completely change the look and feel of what Blacklight provides. That said, because views lack a strong contract between the the rendering context and your partial, overriding views in this way can be very brittle and liable to change unexpectedly. Although Blacklight maintainers try to limit breaking changes to major releases, you are strongly advised to write good integration tests to ensure your changes continue to function across releases.  
 
 ## Layout
 
-Blacklight provides a generic layout to the application. 
+Blacklight provides a generic layout to the application. This layout is often overridden by applications to provide institutional branding and styles.
 
-If you're integrating Blacklight into an existing Rails application, 
-Blacklight also expects the host application's layout to be responsible for rendering Rails flash messages and a shared Bootstrap modal. In addition, the layout should include:
+If you're integrating Blacklight into an existing Rails application, note that Blacklight expects the layout to provide a some key content areas:
 
-A place for Blacklight views (and, mainly, plugins) to inject content into the <head>:
-
-```erb
-<head>
-...
-<%= content_for(:head) %>
-...
-</head>
-```
-
-The layout should also provide a Bootstrap container and row wrapper:
-
-```erb
-<div class="container">
-...
-<div class="row">
-<%= yield %>
-</div>
-</div>
-```
-
+- flash messages
+- modal
+- `content_for(:head)`
+- `content_for(:container_header)`
+- `yield(:content)`
 
 ## Routes
 
-The Blacklight application is mounted to `/` on downstream applications and uses resourceful routing and ["routing concerns"](https://guides.rubyonrails.org/routing.html#routing-concerns). These applications can easily use Rails routing to configure their routes, e.g.:
+Blacklight provides a small number of application-wide routes that are mounted into the application by the install generator:
 
-```rb
-  resource :catalog, only: [:index], path: '/view' do
-    concerns :searchable
-  end
-
-   # search_catalog GET|POST /view(.:format)                   catalogs#index
-   # track_catalog POST     /view/:id/track(.:format)         catalogs#track
-   # opensearch_catalog GET      /view/opensearch(.:format)        catalogs#opensearch
-   # facet_catalog GET      /view/facet/:id(.:format)         catalogs#facet
+```ruby
+mount Blacklight::Engine => '/'
 ```
 
-or easily have multiple Blacklight catalog controllers:
+produces:
 
-```rb
-  resource :image_catalog do
+```
+Routes for Blacklight::Engine:
+      search_history GET    /search_history(.:format)       search_history#index
+clear_search_history DELETE /search_history/clear(.:format) search_history#clear
+```
+
+The install generator also hooks up Rails routing for the `CatalogController`:
+
+```ruby
+  # as on Blacklight 7:
+  # Search behaviors
+  resource :catalog, only: [:index], as: 'catalog', path: '/catalog', controller: 'catalog' do
     concerns :searchable
   end
 
-  resource :video_catalog do
-    concerns :searchable
+  # Single item behavior
+  resources :solr_documents, only: [:show], path: '/catalog', controller: 'catalog' do
+    concerns :exportable
   end
 ```
 
-[source](https://github.com/projectblacklight/blacklight/pull/1277#issue-49697919)
+The `searchable` concern adds some routes that the default Blacklight views will use for searching:
 
-See also [Configuring Rails Routes](https://github.com/projectblacklight/blacklight/wiki/Configuring-rails-routes)
+```
+search_catalog GET|POST /catalog(.:format)                                                                                catalog#index
+advanced_search_catalog GET      /catalog/advanced(.:format)                                                                       catalog#advanced_search
+ track_catalog POST     /catalog/:id/track(.:format)                                                                      catalog#track
+   raw_catalog GET      /catalog/:id/raw(.:format)                                                                        catalog#raw {:format=>"json"}
+opensearch_catalog GET      /catalog/opensearch(.:format)                                                                     catalog#opensearch
+suggest_index_catalog GET      /catalog/suggest(.:format)                                                                        catalog#suggest {:format=>"json"}
+ facet_catalog GET      /catalog/facet/:id(.:format)                                                                      catalog#facet
+```
+
+while the `exportable` concern adds some actions for working with individual documents:
+
+```
+email_solr_document GET|POST /catalog/:id/email(.:format)                                                                      catalog#email
+  sms_solr_document GET|POST /catalog/:id/sms(.:format)                                                                        catalog#sms
+citation_solr_document GET      /catalog/:id/citation(.:format)                                                                   catalog#citation
+email_solr_documents GET|POST /catalog/email(.:format)                                                                          catalog#email
+ sms_solr_documents GET|POST /catalog/sms(.:format)                                                                            catalog#sms
+citation_solr_documents GET      /catalog/citation(.:format)                                                                       catalog#citation
+```
+
+> Note: Blacklight uses Rails' polymorphic URL helpers extensively to map a Blacklight document instance (by default, called `SolrDocument`) to the appropriate route (hence the `solr_document` routes). Given the proper configuration, this makes it possible to express many different search behaviors within an application (multiple search controllers providing access to documents at a consistent URL, multiple search controllers with their own document endpoints, or a single search controller that links to documents at different endpoints depending on the type of document)
+
+More information about Blacklight routing and some common application-specific routing needs is available in the [Configuring rails routes](https://github.com/projectblacklight/blacklight/wiki/Configuring-rails-routes) section of the wiki.
 
 ## Assets
 
-Blacklight adds assets to your application. Pick-and-choose, or override. Javascript is implemented using a pluggable approach, which we hope provides an easy way to customize behavior.
+Blacklight adds javascript and stylesheet assets to your application. 
+
+Stylesheets are provided using SCSS, and can be modified by overriding Bootstrap's SCSS variables.
+
+Javascript is implemented using a pluggable approach, which we hope provides an easy way to customize behavior.
 
 
-## Locales and i18n
+## Locales and internationalization
+
+Blacklight uses i18n (internationalization) extensively to both:
+
+- translate the Blacklight-provided strings into other languages (with 10+ out-of-the-box translations), and
+- allow applications to customize and override those strings with language more appropriate to the application's audience.
