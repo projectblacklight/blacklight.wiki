@@ -1,23 +1,18 @@
-> NOTE: This wiki provides developer documentation for the latest Blacklight release. For documentation of older releases, see the end of this page.
+> NOTE: This wiki provides developer documentation for the latest Blacklight release. For documentation of older releases, please see the end of this page.
 
-Blacklight is an open source, Ruby on Rails Engine that provides a basic discovery interface for searching an [Apache Solr](http://lucene.apache.org/solr) index, and provides search box, facet constraints, stable document urls, etc., all of which is customizable via Rails (templating) mechanisms. Blacklight accommodates heterogeneous data, allowing different information displays for different types of objects. 
+Blacklight is an open source Ruby on Rails "engine" that provides a basic discovery interface for searching an [Apache Solr](http://lucene.apache.org/solr) index, including fielded searching, applying and removing facet constraints, sorting and paginating through search results, and more. As an engine, Blacklight components are customizable via Rails (templating) mechanisms to meet the search and discovery needs of heterogeneous data, allowing different information displays for different types of objects.
 
-Some other features include:
+Other out-of-the-box features include:
 
 * Stable URLs for search and record pages allow users to bookmark, share, and save search queries for later access
-* Every Blacklight search provides JSON, RSS, and Atom Responses of search results
-* For certain types of solr documents, an OpenURL/Z39.88 COinS object is embedded in each document, which allows plugins like Zotero to easily extract data from the page.
-* Blacklight supports OpenSearch, a collection of simple formats for the sharing of search results.
-* Faceted searching
-* Search queries can be targeted at specific sets of fields
-* Results sorting
-* Tools for exporting records to Refworks or Endnote, sending records via Email or SMS, or as a formatted citation.
+* A JSON API For searching and retrieving records
+* RSS and Atom feeds of search results
+* OpenURL/Z39.88 COinS support, allowing plugins like Zotero to easily extract data from the page.
+* OpenSearch and schema.org, a collection of simple formats for the sharing of search results.
 
 ## About this guide
 
-This wiki provides high-level documentation of Blacklight and supplements the low-level [RubyDocs](https://www.rubydoc.info/github/projectblacklight/blacklight). It is structured to address a broad spectrum of needs, ranging from new developers getting started to well-experienced developers extending their application or troubleshooting. It should be of use at any point in the application life cycle.
-
-This wiki assumes you have prior experience with Ruby and Ruby on Rails. If you have no prior experience with either, you will find a very steep learning curve diving straight into Blacklight. There are some good free resources on the internet for learning Ruby, including:
+This wiki provides high-level documentation of Blacklight and supplements the inline code documentation (also available from [RubyDocs](https://www.rubydoc.info/github/projectblacklight/blacklight)). This wiki assumes you have prior experience with Ruby and Ruby on Rails. If you have no prior experience with either, there are some good free resources on the internet for learning Ruby, including:
 
 - [Mr. Neighborly's Humble Little Ruby Book](https://archive.org/details/ost-computer-science-humble-little-ruby-book/page/n1)
 - [Programming Ruby](http://ruby-doc.com/docs/ProgrammingRuby/)
@@ -28,35 +23,47 @@ And resources for learning Rails, including:
 - [Rails tutorial](http://ruby.railstutorial.org/)
 - [Railsbridge](http://docs.railsbridge.org/docs/)
 
-In order to fully understand this guide, you should also familiarize yourself with Apache Solr, ways to index data into Solr, how to configure request handlers, and the Solr schema format. Those topics are covered in the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html).
+Additionally, you may want to review the official [Apache Solr Tutorial](http://lucene.apache.org/solr/tutorial.html), as the underlying search index and configuration provides and powers much of the Blacklight user experience but are outside the scope of this guide. This includes topics like how to index data into Solr, how to configure Solr request handlers, and the Solr schema format.
 
-## Blacklight features
-* [[Basic features|Blacklight out-of-the-box]]
-* [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
-* APIs: [[Atom Responses]], [[JSON API]], [[Legacy-JSON-API]]
-* [[Directory of Blacklight Plugins, Add-ons, and Customizations|Blacklight-Add-ons]]
-* [[Did you mean]]
+## Requirements
 
-## Blacklight Configuration
+Each version of Blacklight may have specific requirements for underlying technologies and inherits some requirements from upstream software (like Rails, Solr, etc). As of Blacklight 7, these requirements are:
 
-Blacklight tries to address the "80% use case" out of the box and through some simple configuration can be adapted to work with your data. The available Blacklight configuration, and their default values, is shown in
-[`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/master/lib/blacklight/configuration.rb).
+- Ruby 2.5 or greater, including Ruby 3.0.
+- Rails 5.2 or greater, including Rails 6.0 and 6.1 (note that Rails has [additional prerequisites](https://guides.rubyonrails.org/getting_started.html#creating-a-new-rails-project-installing-rails), including Node.js, SQLite3, and Yarn)
+- Solr (which again has [its own system requirements](https://lucene.apache.org/solr/guide/8_8/solr-system-requirements.html), including Java 1.8 or greater)
 
-The Blacklight configuration is an `OpenStruct`; in addition to the Blacklight-defined configuration discussed in the sections below, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
+In general, Blacklight provides support for currently supported version of Ruby, Ruby on Rails, and related components, and is known to work with versions of Solr all the way back to Solr 1.4 (although some Blacklight features and functionality may require more recent versions)
 
-* [[Solr Configuration]]
-* [[Discovery|Configuration - Solr fields]]
-* [[Results view|Configuration - Results View]]
-* [[Facets|Configuration - Facet Fields]]
+## Getting started
 
-## Blacklight Customization
+The [[quickstart guide||Quickstart] will walk you through running Solr, building a new Rails application with Blacklight, and indexing a sample set of records. You can also start from a [pre-generated Blacklight application](https://github.com/projectblacklight/intro-to-blacklight-2020). 
 
-There are many ways to override specific behaviors and views in Blacklight. Because Blacklight is distributed as a Rails engine-based gem, all customization of Blacklight behavior should be done within your application by overriding Blacklight-provided behaviors with your own.
+Additional [workshop materials](http://workshop.projectblacklight.org) are available for learning how to customize and extend the application. 
 
-* [[Understanding Rails and Blacklight]] How the Blacklight engine integrates with your application
-* [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
-* [[Adding new document actions]] How to extend the document actions with application-specific behavior
-* Customizing [[value rendering]] 
+## Features and configuration
+
+Blacklight provides out-of-the-box support for many types of search interactions through configuration, and with additional customization can be adapted to work with many types of data and user experience needs.
+
+- [[Connecting to a Solr index|Solr Configuration]]
+
+### Configuring fields
+- [[Discovery|Configuration - Solr fields]]
+- [[Results view|Configuration - Results View]]
+- [[Facets|Configuration - Facet Fields]]
+
+A list of available Blacklight configuration options, and their default values, is available at
+[`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/master/lib/blacklight/configuration.rb). In addition to the Blacklight-defined configuration discussed here, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
+
+### Customizing behavior
+
+There are many ways to override Blacklight's out-of-the-box user experience and search interactions because Blacklight is distributed as a Rails engine that resides within your own application. This means that most any customization can be done within your application by overriding Blacklight-provided behaviors without needing Blacklight to support specific configuration for less common or application-specific use cases. That said, this wiki has a [[directory of Blacklight plugins|Blacklight-Add-ons]] that has some types of functionality that is not in core Blacklight but is easily shared across multiple applications.
+
+- [[Understanding Rails and Blacklight]] How the Blacklight engine integrates with your application
+- [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
+- [[Adding new document actions]] How to extend the document actions with application-specific behavior
+- Customizing [[value rendering]] 
+- [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 
 ### Customizing the UI
 
@@ -69,6 +76,11 @@ There are many ways to override specific behaviors and views in Blacklight. Beca
 * [[Configuring Rails Routes]]
 * [[Indexing your data into Solr]]
 * [[Additional Blacklight-specific Solr documentation|README_SOLR]]
+
+### API documentation
+- [[Atom Responses]]
+- [[JSON API]]
+- [["raw" JSON API|Legacy-JSON-API]]
 
 ## Support
 Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
