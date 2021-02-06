@@ -4,7 +4,7 @@ The example Blacklight configuration is a simple application for displaying libr
 
 ## Connecting to Solr
 
-The Solr connection parameters are configured globally in `config/blacklight.yml`. It looks something like this:
+Blacklight's default Solr connection parameters are configured globally in `config/blacklight.yml`. It looks something like other Rails YAML configurations:
 
 ```yaml
 # config/blacklight.yml
@@ -16,7 +16,7 @@ test: &test
   url: <%= "http://127.0.0.1:#{ENV['TEST_JETTY_PORT'] || 8888}/solr" %>
 ```
 
-When using the `solr` adapter, the other keys are used to configure [RSolr::Client](https://github.com/rsolr/rsolr/blob/master/lib/rsolr/client.rb). Available options include:
+When using the `solr` adapter, additional parameters are passed through to configure the [RSolr::Client](https://github.com/rsolr/rsolr/blob/master/lib/rsolr/client.rb), including:
 
 * url
 * proxy
@@ -25,57 +25,76 @@ When using the `solr` adapter, the other keys are used to configure [RSolr::Clie
 * retry_503
 * retry_after_limit
 
-### Dynamic configuration
-
-
-Blacklight pre-parses the YAML file using ERB, which means you can use environment variables to configure the Solr location. With the default configuration, this means you can start Blacklight and point it at an external solr index without changing the `blacklight.yml` file:
-
-```console
-$ SOLR_URL="http://my.production.server/solr/core/" rails server
-```
+> Note that Blacklight pre-parses the YAML file using ERB, which means you can use environment variables to configure the Solr location. With the default configuration above, this means you can start Blacklight and point it at an external solr index without changing the `blacklight.yml` file: `$ SOLR_URL="http://my.production.server/solr/core/" rails server`
 
 ### Run-time configuration
 
-The `blacklight.yml` configuration is applied globally to all Solr connections from your application. If you need to configure dynamic (e.g. per-user or per-controller) connections, Blacklight provides and uses instance-level accessor methods. Applications can override these accessors in By overriding these accessors, applications can provide either custom RSolr clients (e.g. [rsolr-async](https://github.com/mwmitchell/rsolr-async)) or per-user or per-controller solr connections:
+The `blacklight.yml` configuration is applied globally to all Solr connections from your application. If you need to configure dynamic (e.g. per-user or per-controller) connections, the Blacklight::Configuration object provides accessor methods that can be set using `configure_blacklight` or directly on the `blacklight_config` object:
 
 ```ruby
 class CatalogController < ApplicationController
   include Blacklight::Catalog
+
+  configure_blacklight do |config|
+    config.connection_config = { url: 'https://...' }
+  end
+end
+```
+
+More sophisticated configuration is also possible by setting the `blacklight_config.repository_class` to a locally defined implementation:
+
+```ruby
+class CatalogController < ApplicationController
+  include Blacklight::Catalog
+
   configure_blacklight do |config|
     config.repository_class = MyCustomSolrRepository
-    # config.connection_config = ..
+  end
+end
+
+class MyCustomSolrRepository < Blacklight::Solr::Repository
+  def build_connection
+    RSolr::Custom::Client.new(connection_config.merge())
   end
 end
 ```
-
-or
-
-```ruby
-class CatalogController < ApplicationController
-  include Blacklight::Catalog
-  include MyApplicationRuntimeConfiguration
-end
-
-module MyApplicationRuntimeConfiguration
-  def solr_repository
-    @solr_repository ||= MyCustomSolrRepository.new(blacklight_config)
-  end
-end
-
-class MyCustomSolrRepository < Blacklight::SolrRepository
-  def blacklight_solr
-    @blacklight_solr ||= RSolr::Custom::Client.new :user => current_user.id
-  end
-end
-```
-
 
 ## Solr Configuration
 
-### Schema
+Blacklight is compatible with and should work with any Solr configuration, and the out-of-the-box defaults work with most typical configurations.
 
+A typical Solr request handler configuration for search likely includes:
 
-#### Solr Unique Key
+- `defType` should be `edismax` or `dismax`. These query parsers are designed to handle arbitrary user input in reasonable ways, and are usually a reasonable choice for Blacklight applications.
+- `q.alt` should be `*:*`. In the absence of a user-provided search parameter (and for a reasonably sized data set), you should probably select all documents by default. This will allow Blacklight to populate the default home page with a list of facet, and allow your users to get an overview of the contents of your data without needing a search query.
+- `facet.mincount` should be set to `1`. If it is set to `0`, every facet will appear in your UI, regardless of whether it matches any documents or not.
+
+By default, Blacklight uses Solr's [Real-Time Get](https://cwiki.apache.org/confluence/display/solr/RealTime+Get) request handler at `/get` to retrieve individual documents.
+
+Blacklight provides some additional configuration options to change what parameters are sent and to which Solr API endpoints requests are made:
+
+```
+          # === Search request configuration
+          # HTTP method to use when making requests to solr; valid
+          # values are :get and :post.
+          http_method: :get,
+          # The path to send requests to solr.
+          solr_path: 'select',
+          # Default values of parameters to send with every search request
+          default_solr_params: {},
+          # === Single document request configuration
+          # The solr request handler to use when requesting only a single document
+          document_solr_request_handler: nil,
+          # The path to send single document requests to solr
+          document_solr_path: 'get',
+          document_unique_id_param: :ids,
+          # Default values of parameters to send when requesting a single document
+          default_document_solr_params: {},
+          fetch_many_document_params: {},
+          document_pagination_params: {},
+```
+
+### Schema: Solr Unique Key
 
 If your solr configuration uses a unique field other than `id`, you must configure your `SolrDocument` (in app/models/solr_document.rb) to set the unique key:
 
@@ -90,25 +109,6 @@ class SolrDocument
   ...
 end
 ```
-
-### Blacklight search requests
-
-[Search Handler](http://wiki.apache.org/solr/SearchHandler)
-
-Blacklight configuration parameters to directly add solr request parameters:
-* default_solr_params
-* qt
-* solr_path
-* document_solr_request_handler
-* document_solr_path
-* document_unique_id_param
-* default_document_solr_params
-
-In order to offer a reasonable search experience to your users, your Solr request handler configuration likely includes:
-
-- `defType` should be `edismax` or `dismax`. These query parsers are designed to handle arbitrary user input in reasonable ways, and are usually a reasonable choice for Blacklight applications.
-- `q.alt` should be `*:*`. In the absence of a user-provided search parameter (and for a reasonably sized data set), you should probably select all documents by default. This will allow Blacklight to populate the default home page with a list of facet, and allow your users to get an overview of the contents of your data without needing a search query.
-- `facet.mincount` should be set to `1`. If it is set to `0`, every facet will appear in your UI, regardless of whether it matches any documents or not.
 
 ### Request handlers
 
@@ -145,7 +145,19 @@ Here is an example request handler demonstrating all types of configuration:
 
 #### Document request handler
 
-In addition to the search request handler, we strongly encourage you to configure a request handler for retrieving single documents. This request handler can be highly optimized to remove unnecessary parameters and processing, makes it easier to understand the Solr request log, and allows you to easily change request parameters for search and single-item behaviors separately.
+Similar to the search request handler, we strongly encourage you to configure a request handler for retrieving single documents. By default, Blacklight uses the [Solr Real-Time Get](https://cwiki.apache.org/confluence/display/solr/RealTime+Get) request handler:
+
+```xml
+<requestHandler name="/get" class="solr.RealTimeGetHandler">
+  <lst name="defaults">
+    <str name="omitHeader">true</str>
+    <str name="wt">json</str>
+    <str name="indent">true</str>
+  </lst>
+</requestHandler>
+```
+
+You can also define a separate request handler, makes it easier to understand the Solr request log, and allows you to easily change request parameters for search and single-item behaviors separately.
 
 The blacklight document request handler looks like this:
 
@@ -161,14 +173,16 @@ The blacklight document request handler looks like this:
 </requestHandler>
 ```
 
-If you're using Solr 4.0+, you may also consider using the [Solr Real-Time Get](https://cwiki.apache.org/confluence/display/solr/RealTime+Get) request handler.
+And you can configure Blacklight to use that endpoint with:
 
-```xml
-<requestHandler name="/get" class="solr.RealTimeGetHandler">
-  <lst name="defaults">
-    <str name="omitHeader">true</str>
-    <str name="wt">json</str>
-    <str name="indent">true</str>
-  </lst>
-</requestHandler>
+```ruby
+class CatalogController < ApplicationController
+  include Blacklight::Catalog
+
+  configure_blacklight do |config|
+    config.document_solr_request_handler = 'document'
+    config.document_solr_path = 'select'
+    config.document_unique_id_param = 'id'
+  end
+end
 ```
