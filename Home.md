@@ -46,36 +46,41 @@ Additional [workshop materials](http://workshop.projectblacklight.org) are avail
 Blacklight provides out-of-the-box support for many types of search interactions through configuration, and with additional customization can be adapted to work with many types of data and user experience needs.
 
 - [[Connecting to a Solr index|Solr Configuration]]
+- [[Indexing your data into Solr]]
+- [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
 
-### Configuring fields
-- [[Discovery|Configuration - Solr fields]]
-- [[Results view|Configuration - Results View]]
-- [[Facets|Configuration - Facet Fields]]
+### Blacklight configuration
 
 A list of available Blacklight configuration options, and their default values, is available at
 [`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/master/lib/blacklight/configuration.rb). In addition to the Blacklight-defined configuration discussed here, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
+
+#### General configuration
+- [[Results views]]
+- [[Models]]
+- [[Discovery settings|Configuration - Solr fields]]
+- [[Other configuration]]
+
+#### Fields
+- [[Results view|Configuration - Results View]]
+- [[Facets|Configuration - Facet Fields]]
 
 ### Customizing behavior
 
 There are many ways to override Blacklight's out-of-the-box user experience and search interactions because Blacklight is distributed as a Rails engine that resides within your own application. This means that most any customization can be done within your application by overriding Blacklight-provided behaviors without needing Blacklight to support specific configuration for less common or application-specific use cases. That said, this wiki has a [[directory of Blacklight plugins|Blacklight-Add-ons]] that has some types of functionality that is not in core Blacklight but is easily shared across multiple applications.
 
 - [[Understanding Rails and Blacklight]] How the Blacklight engine integrates with your application
-- [[Extending or Modifying Blacklight Search Behavior]] How to change the way the Blacklight discovery feature works.
-- [[Adding new document actions]] How to extend the document actions with application-specific behavior
-- Customizing [[value rendering]] 
-- [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
+* [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
+* [[Configuring Rails Routes]]
 
 ### Customizing the UI
 
 * [[Theming]]: Overriding the Blacklight CSS
-* [[Providing your own view templates]]: Overriding the out-of-the-box Blacklight templates the Rails way.
 * [[Pagination]]: Advice on how to customize pagination with Kaminari
+- [[Adding new document actions]] How to extend the document actions with application-specific behavior
+- [[Internationalization]]: Translating (or simply customizing) the Blacklight copy
 
 ### Other Customizations
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
-* [[Configuring Rails Routes]]
-* [[Indexing your data into Solr]]
-* [[Additional Blacklight-specific Solr documentation|README_SOLR]]
 
 ### API documentation
 - [[Atom Responses]]
