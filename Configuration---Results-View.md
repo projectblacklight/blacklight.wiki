@@ -82,7 +82,35 @@ class CatalogController < ApplicationController
 end
 ```
 
+#### Using document_component
+(Starting in Blacklight 7.11)
+
+Blacklight uses [View Components](http://viewcomponent.org) to display a search result. This largely replaces the previous practice of overriding Blacklight's partials or providing format-specific partials (documented below). In this case, view components provide a clear(er) API for changing what displays while still allowing downstream applications to take advantage of some of Blacklight's default behaviors.
+
+```
+# app/controllers/catalog_controller.rb
+class CatalogController < ApplicationController
+  ...
+  configure_blacklight do |config|
+    ...
+    config.index.document_component = MyDocumentComponent
+    ...
+  end
+  ...
+end
+
+# app/components/my_document_component.rb
+class MyDocumentComponent < Blacklight::DocumentComponent
+end
+
+# app/components/my_document_component.html.erb
+<div>...</div>
+```
+
+The component will receive the document and its presenter (as `presenter`) and can render whatever content makes sense for the document in that context.
+
 #### Partials and display_type_field
+(Discouraged after Blacklight 7.11 in favor of view components)
 
 You can configure the partials that Blacklight will assemble to display a search result.
 
@@ -197,6 +225,16 @@ Solr supports query hit-highlighting. Blacklight can display the highlighted ver
 ```ruby
 config.add_index_field 'my_highlighted_field', highlight: true
 ```
+
+#### Component
+
+Blacklight can be configured to render your field using a custom ViewComponent.
+
+```ruby
+config.add_index_field 'some_field', component: MyCustomMetadataFieldComponent
+```
+
+The component will receive the Blacklight::FieldPresenter instance for that field (among other attributes) and can render the field data in whatever manner is appropriate.
 
 #### Helper Method
 
