@@ -4,8 +4,9 @@ In order to understand how Blacklight works, you should have some basic knowledg
 
 ## Architecture
 
-Blacklight is packaged as a [Rails Engine](http://guides.rubyonrails.org/engines.html), which means it is distributed as a Ruby gem that provides functionality to a host application; in Blacklight's case, this includes the controllers, helpers, views, and assets to provide a basic search experience. This also means that the host application takes precedence over behavior provided by engines, and it is the application that is ultimately responsible for all the user interactions presented and can override or change that behavior as appropriate to the application.
+Blacklight is packaged as a [Rails Engine](http://guides.rubyonrails.org/engines.html), which means it is distributed as a Ruby gem that provides functionality to the host application; in Blacklight's case, this includes the controllers, helpers, views, and assets to provide a basic search experience.
 
+This means Blacklight can provide its core functionality, but the application is ultimately responsible for all the user interactions presented and will always take precedence over behavior provided by engines. This allows the application to override or change that behavior as appropriate to the application.
 
 ## Controllers, helpers and views
 
@@ -24,7 +25,7 @@ end
 
 `Blacklight::Catalog` is a controller "concern" that provides some endpoints and useful out-of-the-box behavior for search and discovery, as well as viewing a single item.
 
-`Blacklight::Catalog` (through `Blacklight::Configurable`) provides the `configure_blacklight` method which allows you to specify and customize many aspects of how the catalog behaviors work, including:
+`Blacklight::Catalog` provides the `configure_blacklight` method which allows you to specify and customize many aspects of how the catalog behaviors work using some configuration. You can use this configuration to manage:
 
 - what search views are available
 - which fields to show
@@ -32,9 +33,9 @@ end
 
 > Note: Information about the Blacklight configuration is provided elsewhere in this wiki.
 
-Although the Blacklight configuration is done at the class level (and, is exposed as `CatalogController.blacklight_config`), a separate copy of the configuration is also made available within the controller instance (as `CatalogController#blacklight_config`). This allows you to also configure the Blacklight behaviors at request time (e.g. using Rails' `.before_action` hook) to modify the user experience based on parameters from the request (say, from parameters or using information about the user)
+This Blacklight configuration is done at the class-level, but a separate copy of the configuration is also made available within the controller instance (as `CatalogController#blacklight_config`) at request time. This allows you to also modify the Blacklight behaviors (e.g. using Rails' `.before_action` hook) based on parameters from the request (say, from parameters or using information about the user)
 
-If some functionality is not exposed through a configuration seam, by the nature of this architecture, your application's controller can further customize behavior by overriding specific parts of what Blacklight provides, including replacing controller actions, helper methods, view partials, etc.
+The Blacklight configuration allows you to make significant changes to what Blacklight displays on the page and how it interacts with parameters sent to and received from your search index. However, your application's controller can further customize behavior by overriding specific parts of what Blacklight provides, including replacing controller actions, helper methods, view partials, etc.
 
 Finally, note that, although Blacklight provides this `CatalogController` from its install generator (and seems to be appropriate for many use cases), you are free to rename it, have multiple such controllers, subclass the controller for special use cases, etc. 
 
