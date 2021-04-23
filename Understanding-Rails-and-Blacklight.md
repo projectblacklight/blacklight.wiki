@@ -8,7 +8,7 @@ Blacklight is packaged as a [Rails Engine](http://guides.rubyonrails.org/engines
 
 This means Blacklight can provide its core functionality, but the application is ultimately responsible for all the user interactions presented and will always take precedence over behavior provided by engines. This allows the application to override or change that behavior as appropriate to the application.
 
-## Controllers, helpers and views
+## Controllers
 
 As part of the install generator, Blacklight adds a `CatalogController` into your application and looks something like this:
 
@@ -41,11 +41,11 @@ Finally, note that, although Blacklight provides this `CatalogController` from i
 
 ## Models
 
-As with the `CatalogController` above, Blacklight generates a `SolrDocument` model into your application. This model is used to translate a document from a Solr index into something that approximates a Rails models (although, unlike most Rails models, the `SolrDocument` is not backed by an ActiveRecord row, but accomplishes many of the same, desirable features).
+As with the `CatalogController` above, Blacklight generates a `SolrDocument` model into your application. The `SolrDocument` provides a way to access data as a hash, and it is often useful to add model methods, accessors, and behaviors within the `SolrDocument` method to make working with the data easy and pleasant.
 
-You are encouraged to provide custom model methods, accessors, and behaviors within the `SolrDocument` method to make working with it within the blacklight configuration (or other consumers) easy and pleasant.
+This model is also key for translating a document from Solr's representation into something that approximates a Rails model in order to provide some of the same conventional behavior one might expect from any other Rails model.
 
-By convention, Blacklight expects that the Solr document has a unique id in the `id` field, but this can be configured using the `unique_key` class attribute:
+In order to provide some of this magic, Blacklight expects that the Solr document has a unique id (by default, in the `id` field), but this can be changed by setting the `unique_key` class attribute:
 
 ```ruby
 class SolrDocument
@@ -60,7 +60,7 @@ Blacklight provides a default implementation of some ActiveModel behavior to mak
 - [`#to_partial_path`](https://api.rubyonrails.org/classes/ActiveModel/Conversion.html#method-i-to_partial_path)
 - [`#to_model`](https://api.rubyonrails.org/classes/ActiveModel/Conversion.html#method-i-to_model)
 
-## Views
+## Views, helpers, and components
 
 Your application can override any view provided  by Blacklight by creating a new view within your application with the same name as the Blacklight view you want to override. E.g., if you wanted to override the view provided by the Blacklight `app/views/catalog/_per_page_widget.html.erb` partial, you could create the file `app/views/catalog/_per_page_widget.html.erb` in your own application. When Rails looks for a view to render, it will first look in the app/views directory of the application. If it cannot find the view there, then it will check in the app/views directories of all engines which have this directory.
 
