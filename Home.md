@@ -94,8 +94,6 @@ In order to reduce spam, the first time you post your email will be held in a mo
 
 In addition, we have a `#blacklight` channel in the [Code4Lib Slack team](http://code4lib.slack.com). If you're not on Code4Lib Slack, you can [request an invitation](http://code4lib.org/slack).
 
-Some Blacklight developers also hang out on our IRC channel, usually during North American office hours. On `chat.freenode.net`, channel `#blacklight`. Stop in and say hi, we're happy to help with questions when we have time. [[http://freenode.net/faq.shtml]].
-
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
 * [![Build Status](https://travis-ci.org/projectblacklight/blacklight.png?branch=master)](https://travis-ci.org/projectblacklight/blacklight)
