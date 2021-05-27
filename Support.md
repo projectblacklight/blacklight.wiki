@@ -24,10 +24,6 @@ Don't be scared to ask a question on the list. We appreciate you checking the do
 
 In order to reduce spam, the first time you post your email will be held in a moderation queue, but as soon as your first message is approved your posts won't be held for moderation any longer. (Is this really true on the google groups hosted list? Not sure.)
 
-## IRC channel
-
-Some Blacklight developers hang out on  our IRC channel, usually during North American office hours. On chat.freenode.net, channel #blacklight.  Stop in and say hi, we're happy to help with questions when we have time.
-
 ## The Code
 
 Blacklight code is hosted on GitHub, which provides a pretty impressive web GUI for browsing the code and revision history. 
