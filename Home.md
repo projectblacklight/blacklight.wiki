@@ -37,7 +37,7 @@ In general, Blacklight provides support for currently supported version of Ruby,
 
 ## Getting started
 
-The [[quickstart guide||Quickstart] will walk you through running Solr, building a new Rails application with Blacklight, and indexing a sample set of records. You can also start from a [pre-generated Blacklight application](https://github.com/projectblacklight/intro-to-blacklight-2020). 
+The [[quickstart guide|Quickstart]] will walk you through running Solr, building a new Rails application with Blacklight, and indexing a sample set of records. You can also start from a [pre-generated Blacklight application](https://github.com/projectblacklight/intro-to-blacklight-2020). 
 
 Additional [workshop materials](http://workshop.projectblacklight.org) are available for learning how to customize and extend the application. 
 
