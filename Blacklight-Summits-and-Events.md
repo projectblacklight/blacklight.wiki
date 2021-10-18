@@ -1,3 +1,7 @@
+# 2021
+
+* [Blacklight Summit, 8-10 November, Virtual](https://trln.org/event/blacklight-summit-2/)
+
 # 2020
 
 * [Blacklight Summit, 7-9 October, Virtual](https://trln.org/event/blacklight-summit/)
