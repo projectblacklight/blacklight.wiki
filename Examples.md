@@ -91,6 +91,11 @@ https://library.miami.edu/udvd
   * https://github.com/UMNLibraries/cdmbl (CDMBL: CONTENTdm on Blacklight Gem - under active development)
   * https://github.com/UMNLibraries/mdl_search (CDMBL Implementation)
 
+### University of Pennsylvania Libraries
+* [Franklin - Library Catalog](https://franklin.library.upenn.edu/)
+* [Schoenberg Database of Manuscripts](https://sdbm.library.upenn.edu/)
+* [Colenda Digital Repository](https://colenda.library.upenn.edu/)
+
 ### University of Victoria
 http://exhibits2.library.uvic.ca/
 
