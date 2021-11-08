@@ -71,6 +71,9 @@ http://nrmonline.nrm.gov.au/
 ### Rock & Roll Hall of Fame
 http://catalog.rockhall.com/
 
+### Science History Institute
+* https://digital.sciencehistory.org
+
 ### Stanford University
 
 * http://searchworks.stanford.edu (catalog) / https://github.com/sul-dlss/SearchWorks
