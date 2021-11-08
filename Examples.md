@@ -68,6 +68,16 @@ http://nrmonline.nrm.gov.au/
 * https://scholarsphere.psu.edu/
 * https://catalog.libraries.psu.edu/
 
+### Princeton University Library
+* [Catalog](https://catalog.princeton.edu/)
+* [Maps portal](https://maps.princeton.edu/) (GeoBlacklight)
+* [Figgy](https://figgy.princeton.edu/)
+* [PULFAlight](https://findingaids.princeton.edu/) (ArcLight)
+* [Digital PUL](https://dpul.princeton.edu/) (Spotlight)
+* [Cicognara](https://cicognara.org/)
+* [Latin American Ephemera](https://lae.princeton.edu/)
+* [Data and Statistical Services](https://dss.princeton.edu/)
+
 ### Rock & Roll Hall of Fame
 http://catalog.rockhall.com/
 
