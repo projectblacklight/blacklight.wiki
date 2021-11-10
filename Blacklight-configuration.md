@@ -49,7 +49,7 @@ You can use [foreman](http://blog.daviddollar.org/2011/05/06/introducing-foreman
 
 ## Blacklight Configuration
 
-Now that you've connected to Solr, you probably want to configure Blacklight to display your Solr fields in the search results and facets, and also use your fields for search fields, sort options. This configuration goes in your CatalogController.  By convention, this is in your Rails application, and is located at [```app/controllers/catalog_controller.rb```](https://github.com/projectblacklight/blacklight/blob/master/lib/generators/blacklight/templates/catalog_controller.rb).
+Now that you've connected to Solr, you probably want to configure Blacklight to display your Solr fields in the search results and facets, and also use your fields for search fields, sort options. This configuration goes in your CatalogController.  By convention, this is in your Rails application, and is located at [```app/controllers/catalog_controller.rb```](https://github.com/projectblacklight/blacklight/blob/main/lib/generators/blacklight/templates/catalog_controller.rb).
 
 The CatalogController includes functionality and templates for searching and displaying documents. The CatalogController needs to be configured so it knows about your Solr fields.
 
@@ -131,7 +131,7 @@ There's a separate section for the additional fields to display:
     config.add_show_field 'subtitle_display', :label => 'Subtitle:'
 ```
 
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/index_fields.png|frame|alt=Index Fields]]
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/main/images/index_fields.png|frame|alt=Index Fields]]
 
 #### Linking a value to a facet search
 
@@ -195,7 +195,7 @@ This will enable the highlighting component and send 'hl.fl' parameters for the 
 ### Facet fields
 
 Faceted search allows users to constrain searches by controlled vocabulary items
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_facets.png|frame|alt=Search facets in action]]
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/main/images/search_facets.png|frame|alt=Search facets in action]]
 Note that these must be INDEXED fields in the Solr index, and are generally a single token (e.g. a string).
 
 ```ruby
@@ -228,7 +228,7 @@ end
 ### Facet Queries
 Blacklight also supports Solr facet queries:
 
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/query_facets.png|frame|alt=Query facets in action]]
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/main/images/query_facets.png|frame|alt=Query facets in action]]
 
 ```ruby
     config.add_facet_field 'pub_date_query', :label => 'Publication Year', :query => {
@@ -295,7 +295,7 @@ To configure this behavior in Blacklight,
 ### search fields
 
 Search queries can be targeted at configurable fields (or sets of fields) to return precise search results. Advanced search capabilities are provided through the [[Advanced Search Add-On|https://github.com/projectblacklight/blacklight_advanced_search]] 
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/search_fields.png|frame|alt=Search fields in action]]
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/main/images/search_fields.png|frame|alt=Search fields in action]]
 
 ```ruby
     # [from app/controllers/catalog_controller.rb]
@@ -327,7 +327,7 @@ Search queries can be targeted at configurable fields (or sets of fields) to ret
     config.add_sort_field 'title_sort asc, pub_date_sort desc', :label => 'title'
 ```
 
-[[https://github.com/projectblacklight/projectblacklight.github.com/raw/master/images/sort_fields.png|frame|alt=Sort fields in action]]
+[[https://github.com/projectblacklight/projectblacklight.github.com/raw/main/images/sort_fields.png|frame|alt=Sort fields in action]]
 
 > TODO
 
