@@ -52,7 +52,7 @@ Blacklight provides out-of-the-box support for many types of search interactions
 ### Blacklight configuration
 
 A list of available Blacklight configuration options, and their default values, is available at
-[`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/master/lib/blacklight/configuration.rb). In addition to the Blacklight-defined configuration discussed here, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
+[`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/main/lib/blacklight/configuration.rb). In addition to the Blacklight-defined configuration discussed here, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
 
 #### General configuration
 - [[Results views]]
@@ -96,7 +96,7 @@ In addition, we have a `#blacklight` channel in the [Code4Lib Slack team](http:/
 
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
-* [![Build Status](https://travis-ci.org/projectblacklight/blacklight.png?branch=master)](https://travis-ci.org/projectblacklight/blacklight)
+* [![Build Status](https://travis-ci.org/projectblacklight/blacklight.png?branch=main)](https://travis-ci.org/projectblacklight/blacklight)
 
 ## Contributing to Blacklight
 
@@ -105,7 +105,7 @@ In addition, we have a `#blacklight` channel in the [Code4Lib Slack team](http:/
 * [[Testing and Developing Blacklight]]
 
 ### Older Documentation
-This wiki provides developer documentation for the ```master``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
+This wiki provides developer documentation for the ```main``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
 * [[Home]]
 * [[Blacklight 5.9|https://github.com/projectblacklight/blacklight/tree/release-5.9/doc]]
