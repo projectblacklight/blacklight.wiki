@@ -12,13 +12,13 @@ If you want to start off clean, make sure you have removed artifacts from prior 
 
 Also, you may also want to pull the latest Blacklight commits.
 
-    $ git pull origin master
+    $ git pull origin main
 
 Update the Solr docker containers. This will provide you the latest Solr image as specified by `SOLR_VERSION` in the `.env` file, which you are free to customize for your needs.
 
     $ docker-compose pull 
 
-Decide what versions of Ruby and Rails you will test with locally. Make sure the `RAILS_VERSION` environment variable is set appropriately. (To see what versions are already being tested with Blacklight, check out `.travis.yml`.)
+Decide what versions of Ruby and Rails you will test with locally. Make sure the `RAILS_VERSION` environment variable is set appropriately. (To see what versions are already being tested with Blacklight, check out `.github/workflows/ruby.yml`.)
 
     $ export RAILS_VERSION=5.2.4.1
 
