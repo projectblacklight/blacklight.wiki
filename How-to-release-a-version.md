@@ -1,7 +1,4 @@
-Before releasing, ensure that you're on the master branch.  Run all  tests and ensure that they pass. Also check the [[continuous integration server|https://travis-ci.org/projectblacklight/blacklight]] to make sure tests are passing.
-    ```bash
-    $ bundle exec rake
-    ```
+Before releasing, ensure that you're on the main branch.
 
 **New in Blacklight > 7**: Make sure that the JavaScript package was successfully built when updates were contributed. 
 
