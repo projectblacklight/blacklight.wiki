@@ -80,4 +80,4 @@ The JSON serialization can be overridden in a local application by providing alt
 
 in your CatalogController.
 
-See: https://github.com/projectblacklight/blacklight/blob/master/lib/blacklight/catalog.rb#L175-L191
+See: https://github.com/projectblacklight/blacklight/blob/main/lib/blacklight/catalog.rb#L175-L191
