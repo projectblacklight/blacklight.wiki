@@ -10,4 +10,7 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 -----------
 
 ## NOTES
+
+`@document_list` is no longer provided by Blacklight. 
+
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
