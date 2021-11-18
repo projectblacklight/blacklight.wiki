@@ -7,6 +7,16 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 2. Take note of any deprecation warnings originating from Blacklight in the logs and attempt to make the suggested changes.
 
 
+## Plugins tested against Blacklight 8
+
+### Tested and known to work
+1. [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy)
+1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
+
+### Tested and in need of upgrade
+
+### Not yet tested
+
 -----------
 
 ## NOTES
