@@ -23,7 +23,7 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 
 ## NOTES
 
-1. `@document_list` is no longer provided by Blacklight. Because Blacklight::SearchService now returns a single value rather than a tuple: https://github.com/projectblacklight/blacklight/blob/2430033de0f8c54ef7407e28228b3702f1fd3e0a/app/services/blacklight/search_service.rb#L24
+1. `@document_list` is no longer provided by Blacklight, because Blacklight::SearchService now returns a single value rather than a tuple: https://github.com/projectblacklight/blacklight/blob/2430033de0f8c54ef7407e28228b3702f1fd3e0a/app/services/blacklight/search_service.rb#L24 This instance variable was previously a `ActiveSupport::Deprecation::DeprecatedObjectProxy`
 2. Explicitly pass the documents to the render_document_index method: 
   * Deprecation warning: https://github.com/projectblacklight/blacklight/pull/2530/files
 
