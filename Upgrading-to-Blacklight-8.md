@@ -28,6 +28,7 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 1. Remove `component: true` configuration from `add_facet_field` in `CatalogController`
 1. If you previously used a partials configuration in `CatalogController` like this: ```config.show.partials = [:index_header, :thumbnail, :index]``` and some of the partials were provided by Blacklight, this may no longer work as the partials have been replaced by the `DocumentComponent` (https://github.com/projectblacklight/blacklight/blob/main/app/components/blacklight/document_component.rb)  You can replace the `DocumentComponent` by setting `config.show.document_component = MyDocumentComponent`. You could also copy the partials from the release-7.x branch into your local application.
 1. If you override `app/views/catalog/_show_main_content.html.erb`, please note that it has changed significantly.  Notably, it now renders the `DocumentComponent` and no longer calls `render_document_partials`
+1. If you override `app/views/catalog/facet.html.erb`, please note that it has changed significantly.  Notably, it now renders the `Blacklight::FacetComponent` and no longer calls `render_facet_limit`
 1. `app/views/catalog/_constraints_element.html.erb` is no longer present. Overriding it has no effect.
 1. Explicitly pass the documents to the render_document_index method: 
   * Deprecation warning: https://github.com/projectblacklight/blacklight/pull/2530/files
