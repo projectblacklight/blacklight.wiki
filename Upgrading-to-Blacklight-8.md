@@ -32,3 +32,36 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
   * Deprecation warning: https://github.com/projectblacklight/blacklight/pull/2530/files
 
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
+
+
+## Scenarios
+
+### Adding elements to "constraints" 
+* "constraints" is what Blacklight calls the area above search results that tells you all the queries/limits/filters at play in your search, and lets you remove them individually. Sometimes called a kind of "breadcrumbs". 
+* Plugins often want to add elements to this "constraints" area. 
+  * They have traditionally done this by over-riding helper methods either `render_constraints` or `render_constraints_filters` to call `super` and concatenate their own additional content. 
+  * Multiple different plugins can and have done this simultaneously without stepping on each others toes, each adding something to `super`. 
+  * **This will no longer work in Blacklight 8**, those methods are not available for over-riding. 
+  * Additionally, when a plugin wants to supply it's own "constraint", it has often traditionaly called the `render_constraint_element` helper method, to say "render this constraint in whatever the application style is, even if it's been customized". That method is also no longer available. 
+* Examples:
+  * [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit/blob/8738c83edda0e339ea1e69ec8df69396e85ee041/lib/blacklight_range_limit/view_helper_override.rb#L31-L41)
+  * [geoblacklight](https://github.com/geoblacklight/geoblacklight/blob/3e56551bfa7c98efd70ff62d5ba0f8aa729b1cec/lib/geoblacklight/view_helper_override.rb#L28-L39)
+  * [blacklight_maps](https://github.com/projectblacklight/blacklight-maps/blob/f72df933b623f6b887616c5571308e82fb1dc053/lib/blacklight/maps/render_constraints_override.rb#L26-L33)
+* Upgrade Path: **??**
+
+### Change the way the "query" constraint is rendered
+* Unlike "adding element to constraints" above, only one thing at a time can do this, there's only one "query" constraint. But plugins have 
+sometimes done this, and so have local apps. 
+* By over-riding the `render_constraints_query` helper method -- this is no longer available. 
+* Examples:
+  * [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search/blob/master/lib/blacklight_advanced_search/render_constraints_override.rb#L15-L38)
+* Upgrade Path: **??**
+
+### Render Constraints in a new page in plugin or app
+* A plugin or app may want to render search constraints on it's _own new_ page. 
+* Previously, it could _call_ the helper method `render_constraints` to render the constraints _including_ any customizations added by plugins or local app, as above. 
+* This is no longer available as a method. 
+* Examples:
+  * [spotlight](https://github.com/projectblacklight/spotlight/blob/7debb58fbb2f6db91bceb8f403a784eacef10c53/app/views/spotlight/searches/_form.html.erb#L51)
+* Upgrade Path: **??**
+
