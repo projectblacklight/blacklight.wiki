@@ -49,7 +49,12 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
   * [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit/blob/8738c83edda0e339ea1e69ec8df69396e85ee041/lib/blacklight_range_limit/view_helper_override.rb#L31-L41)
   * [geoblacklight](https://github.com/geoblacklight/geoblacklight/blob/3e56551bfa7c98efd70ff62d5ba0f8aa729b1cec/lib/geoblacklight/view_helper_override.rb#L28-L39)
   * [blacklight_maps](https://github.com/projectblacklight/blacklight-maps/blob/f72df933b623f6b887616c5571308e82fb1dc053/lib/blacklight/maps/render_constraints_override.rb#L26-L33)
-* Upgrade Path: **??**
+* Upgrade Path:
+  * Currently all the constraints are rendered by app/view/catalog/_constraints.html.erb That renders the following components:
+  *   `Blacklight::ConstraintsComponent` this used to be `render_constraints`
+  *   `Blacklight::ConstraintLayoutComponent` this used to be `render_constraints_element`
+  *   We could override the view partial to render a new subclass of `Blacklight::ConstraintsComponent`
+  *   Another possibility is to move the `ConstraintsComponent` class to a configuration variable and have the partial use that variable.
 
 ### Change the way the "query" constraint is rendered
 * Unlike "adding element to constraints" above, only one thing at a time can do this, there's only one "query" constraint. But plugins have 
