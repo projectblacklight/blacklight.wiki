@@ -50,7 +50,7 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
   * [geoblacklight](https://github.com/geoblacklight/geoblacklight/blob/3e56551bfa7c98efd70ff62d5ba0f8aa729b1cec/lib/geoblacklight/view_helper_override.rb#L28-L39)
   * [blacklight_maps](https://github.com/projectblacklight/blacklight-maps/blob/f72df933b623f6b887616c5571308e82fb1dc053/lib/blacklight/maps/render_constraints_override.rb#L26-L33)
 * Upgrade Path:
-  * Currently all the constraints are rendered by app/view/catalog/_constraints.html.erb That renders the following components:
+  * In BL 8 all the constraints are rendered by app/view/catalog/_constraints.html.erb That renders the following components:
   *   `Blacklight::ConstraintsComponent` this used to be `render_constraints`
   *   `Blacklight::ConstraintLayoutComponent` this used to be `render_constraints_element`
   *   We could override the view partial to render a new subclass of `Blacklight::ConstraintsComponent`
@@ -62,7 +62,8 @@ sometimes done this, and so have local apps.
 * By over-riding the `render_constraints_query` helper method -- this is no longer available. 
 * Examples:
   * [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search/blob/master/lib/blacklight_advanced_search/render_constraints_override.rb#L15-L38)
-* Upgrade Path: **??**
+* Upgrade Path:
+  * In BL 8 the constraints query is rendered by the query_constraint_component argument (default `Blacklight::ConstraintLayoutComponent`), which is passed into the Blacklight::Constrains component: https://github.com/projectblacklight/blacklight/blob/fd33c74a378d164a571174fa0054c25b70ef09d1/app/components/blacklight/constraints_component.rb#L11 . To customize, provide a different component.
 
 ### Render Constraints in a new page in plugin or app
 * A plugin or app may want to render search constraints on it's _own new_ page. 
