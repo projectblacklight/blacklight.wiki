@@ -71,5 +71,6 @@ sometimes done this, and so have local apps.
 * This is no longer available as a method. 
 * Examples:
   * [spotlight](https://github.com/projectblacklight/spotlight/blob/7debb58fbb2f6db91bceb8f403a784eacef10c53/app/views/spotlight/searches/_form.html.erb#L51)
-* Upgrade Path: **??**
+* Upgrade Path:
+  * In BL 8. Render `Blacklight::ConstraintsComponent`.  
 
