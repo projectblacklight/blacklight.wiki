@@ -111,11 +111,10 @@ When you run the Rails generator for a new application, you can pass in the name
     ...
    ```
 
-2. Append these lines to your application's `Gemfile`
+2. Append this lines to your application's `Gemfile`
 
     ```ruby
     gem 'blacklight', ">= 6.1"
-    gem 'solr_wrapper'
     ```
 
     Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
