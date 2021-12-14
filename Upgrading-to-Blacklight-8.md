@@ -1,5 +1,6 @@
 # Upgrade Notes for Blacklight 7 to 8
 
+
 Blacklight 8 includes some backwards-incompatible changes. Follow this guide to upgrade a Blacklight 7 application to Blacklight 8.
 
 1. Ensure your local application has a passing test suite. If needed, add automated tests for any important functionality, to make it obvious when something is broken.
@@ -51,11 +52,11 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
   * [blacklight_maps](https://github.com/projectblacklight/blacklight-maps/blob/f72df933b623f6b887616c5571308e82fb1dc053/lib/blacklight/maps/render_constraints_override.rb#L26-L33)
 * Upgrade Path:
   * In BL 8 all the constraints are rendered by app/view/catalog/_constraints.html.erb That renders the following components:
-  *   `Blacklight::ConstraintsComponent` this used to be `render_constraints`
-  *   `Blacklight::ConstraintLayoutComponent` this used to be `render_constraints_element`
-  *   We could override the view partial to render a new subclass of `Blacklight::ConstraintsComponent`
-     * How? I think it requires overriding a chain "up to the top" at present
-  *   Another possibility is to move the `ConstraintsComponent` class to a configuration variable and have the partial use that variable.
+    * `Blacklight::ConstraintsComponent` this used to be `render_constraints`
+    * `Blacklight::ConstraintLayoutComponent` this used to be `render_constraints_element`
+    * We could override the view partial to render a new subclass of `Blacklight::ConstraintsComponent`
+      * **Q:** How? I think it requires overriding a chain "up to the top" at present
+  * Another possibility is to move the `ConstraintsComponent` class to a configuration variable and have the partial use that variable.
      * I am intrigued by this
 
 ### Change the way the "query" constraint is rendered
@@ -65,8 +66,8 @@ sometimes done this, and so have local apps.
 * Examples:
   * [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search/blob/master/lib/blacklight_advanced_search/render_constraints_override.rb#L15-L38)
 * Upgrade Path:
-  * In BL 8 the constraints query is rendered by the query_constraint_component argument (default `Blacklight::ConstraintLayoutComponent`), which is passed into the Blacklight::Constrains component: https://github.com/projectblacklight/blacklight/blob/fd33c74a378d164a571174fa0054c25b70ef09d1/app/components/blacklight/constraints_component.rb#L11 . To customize, provide a different component.
-     * The challenge for me is "how". I think it may require over-riding a chain of parent components which we aren't actually interested in customizing, to get to the point where a different component can be provided here. 
+  * In BL 8 the constraints query is rendered by the query_constraint_component argument (default `Blacklight::ConstraintLayoutComponent`), which is passed into the Blacklight::Constrains component: https://github.com/projectblacklight/blacklight/blob/fd33c74a378d164a571174fa0054c25b70ef09d1/app/components/blacklight/constraints_component.rb#L11 ; To customize, provide a different component.
+     * **Q**: The challenge for me is "how". I think it may require over-riding a chain of parent components which we aren't actually interested in customizing, to get to the point where a different component can be provided here. 
 
 ### Render Constraints in a new page in plugin or app
 * A plugin or app may want to render search constraints on it's _own new_ page. 
@@ -76,5 +77,5 @@ sometimes done this, and so have local apps.
   * [spotlight](https://github.com/projectblacklight/spotlight/blob/7debb58fbb2f6db91bceb8f403a784eacef10c53/app/views/spotlight/searches/_form.html.erb#L51)
 * Upgrade Path:
   * In BL 8. Render `Blacklight::ConstraintsComponent`.  
-    * The challenge for me is how this interacts with above scenarios -- right now, a plugin wants to render search constraints 'however it may have been customized by the app and it's plugins', and can do so by calling the helper method (which may have been customized with overrides).  But in the new scenario, if a plugin renders `Blacklight::ConstraintsComponent` -- this does not get customizations made by above suggestions to "provide a different component" for `Blacklight::ConstraintsComponent`
+    * **Q**: The challenge for me is how this interacts with above scenarios -- right now, a plugin wants to render search constraints 'however it may have been customized by the app and it's plugins', and can do so by calling the helper method (which may have been customized with overrides).  But in the new scenario, if a plugin renders `Blacklight::ConstraintsComponent` -- this does not get customizations made by above suggestions to "provide a different component" for `Blacklight::ConstraintsComponent`
 
