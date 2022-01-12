@@ -6,8 +6,8 @@ Blacklight committer's calls are the second Wednesday of every month from 11:00 
 
 ## 01/12/22
 
-- Discussion on the purpose of this call.
 - Where should we store notes?
+- Discussion on the purpose of this call.
 - 
 
 ### possible future/example topics? or if we have time?
