@@ -30,3 +30,30 @@ to
 ```ruby
   config.assets.js_compressor = Uglifier.new(harmony: true)
 ```
+
+## Customization Options
+
+Blacklight 7 provides a pre-compiled JavaScript at (`/app/assets/javascripts/blacklight/blacklight.js`), which is compiled from the source files in `app/javascript/blacklight`. If you need fine-grained control over this process, you can override it for Sprockets by adding the "source path" to your application's asset path, and creating a custom `app/assets/javascripts/blacklight/blacklight.js`.
+
+for example, in `config/initializers/assets.rb` you can put
+
+```ruby
+bl_dir = Bundler.rubygems.find_name('blacklight').first.full_gem_path
+assets_path = File.join(bl_dir, 'app', 'javascript')
+Rails.application.config.assets.paths << assets_path
+```
+
+And, as an example, if you wanted to remove the 'autocomplete.js' from the compilation, your `app/assets/javascripts/blacklight/blacklight.js` could look like this:
+
+```javascript
+
+//= require 'blacklight/core.js'
+//= require 'blacklight/bookmark_toggle.js'
+//= require 'blacklight/button_focus.js'
+//= require 'blacklight/checkbox_submit.js'
+//= require 'blacklight/facet_load.js'
+//= require 'blacklight/modal.js'
+//= require 'blacklight/search_context.js'
+```
+
+Note that, when you update Blacklight versions, the available source files may change, so you might need to revisit this file from time to time.
