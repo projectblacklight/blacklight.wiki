@@ -1,4 +1,4 @@
-## Why don't you have a separate front-end/back-end architecture.
+## Why don't you have a separate front-end/back-end architecture?
 
 Blacklight was written using Ruby on Rails.  The typical Rails project has a server, which renders HTML views and delivers them to the users browser.  However, Blacklight also has an API, which you could use to write your own front end, for example: https://github.com/projectblacklight/blacklight-vue-demo
 
