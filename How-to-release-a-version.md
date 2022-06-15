@@ -33,7 +33,12 @@ If this produces changes, make sure to follow the pull request contribution work
       ### Upgrade Notes
 
       (anything special that needs to be called out)
+
+      ### Tested dependencies
+      
+      This version of Blacklight works on Ruby on Rails 6.1 - 7.0. (This can be found in https://github.com/projectblacklight/blacklight/blob/main/.github/workflows/ruby.yml)
       ```
+      
 
 1. Prepare announcement
     * Include URL to GitHub closed issues for version 
