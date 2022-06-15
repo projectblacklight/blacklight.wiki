@@ -104,6 +104,9 @@ In addition, we have a `#blacklight` channel in the [Code4Lib Slack team](http:/
 * [[How to release a version]]
 * [[Testing and Developing Blacklight]]
 
+## Frequently asked Questions
+* [[FAQ]]
+
 ### Older Documentation
 This wiki provides developer documentation for the ```main``` branch of Blacklight, which may include documentation of features not present in every Blacklight version. For documentation of specific Blacklight releases, see also:
 
