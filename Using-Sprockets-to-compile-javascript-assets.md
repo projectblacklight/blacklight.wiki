@@ -57,3 +57,6 @@ And, as an example, if you wanted to remove the 'autocomplete.js' from the compi
 ```
 
 Note that, when you update Blacklight versions, the available source files may change, so you might need to revisit this file from time to time.
+
+Also note that the most recent Blacklight versions include ES2020 features. If you are customizing the javascript functionality, you may see errors like ``Uglifier::Error: Unexpected token: punc (.)`` and need to consider [migrating from uglifier to terser](https://github.com/lautis/uglifier/issues/174#issuecomment-1054463562).
+
