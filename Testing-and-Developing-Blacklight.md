@@ -20,7 +20,7 @@ Update the Solr docker containers. This will provide you the latest Solr image a
 
 Decide what versions of Ruby and Rails you will test with locally. Make sure the `RAILS_VERSION` environment variable is set appropriately. (To see what versions are already being tested with Blacklight, check out `.github/workflows/ruby.yml`.)
 
-    $ export RAILS_VERSION=6.1.4.6
+    $ export RAILS_VERSION=7.0.3.1
 
 And then install gem dependencies.
 
