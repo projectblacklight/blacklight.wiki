@@ -3,7 +3,7 @@ Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small applica
 This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
 
 ## Dependencies
-To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#ruby) and [install Rails](https://gorails.com/setup/#rails), if you don't have it installed already. You'll need Ruby 2.5 or higher (with 2.7 you can avoid mysterious thor bugs regarding _superclass mismatch for class Command_), and Rails 5.1 or higher.
+To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#ruby) and [install Rails](https://gorails.com/setup/#rails), if you don't have it installed already. You'll need Ruby 3.0 or higher, and Rails 6.1 or higher.
 
 To run Solr, you'll also need Java installed.
 
@@ -11,20 +11,20 @@ If you are installing/developing on Linux, you will also need a JavaScript runti
 
 ### Got Ruby?
 
-You should have Ruby 2.5 or greater installed.
+You should have Ruby 3.0 or greater installed.
 
 ```console
 $ ruby --version
-ruby 2.6.4p104 (2019-08-28 revision 67798) [x86_64-darwin18]
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-darwin21]
 ```
 
 ### Got Rails?
 
-Blacklight works with Rails 5.1+
+Blacklight works with Rails 6.1+
 
 ```console
 $ rails --version
-  Rails 5.2.3
+Rails 7.0.4
 ```
 
 ### Got Java?
@@ -45,18 +45,16 @@ Blacklight is built on top of Rails, which is undergoing a transition in how it 
 
 ```console
 $ node --version
-v10.21.0
-$ nodejs --version
-v10.21.0
+v18.4.0
 ```
 
-You may install node, a Javascript runtime library,  from your OS packaging system, if available, or following the https://nodejs.org/  instructions. Node and Nodejs are synonyms and often one symlinks the other.
+You may install node, a Javascript runtime library, from your OS packaging system if available, or following the https://nodejs.org/  instructions.
 
 ### Got yarn?
 
 ```console
 $ yarn --version
-1.22.5
+1.22.19
 ```
 
 Yarn is needed to install Javascript packages and its dependencies, as part of the Rails Webpacker gem.  Please follow the https://yarnpkg.com/en/docs/install instructions.  Yarn is very sensible to being up to date, so unless your OS package is the same than upstream, you'll get errors.  To avoid them, better use upstream version.
@@ -117,16 +115,11 @@ When you run the Rails generator for a new application, you can pass in the name
     gem 'blacklight', ">= 6.1"
     ```
 
-    Especially if you are running on Linux, you may have to add `gem 'therubyracer'` to your gemfile, to get a Javascript runtime needed by the asset pipeline. 
-
     then, update the bundle
 
     ```bash
     $ bundle install
     ```
-
-    In case you get an error (Your ExecJS runtime therubyracer (V8) isn't supported by autoprefixer-rails), change `therubyracer` for `mini_racer`.
-
 
 3. Install Blacklight using Devise for user authentication:
 
