@@ -1,3 +1,7 @@
+# 2022
+
+* [Blacklight Summit, 3-5 October, Virtual](https://blogs.cornell.edu/blacklightsummit/)
+
 # 2021
 
 * [Blacklight Summit, 8-10 November, Virtual](https://trln.org/event/blacklight-summit-2/)
