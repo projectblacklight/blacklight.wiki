@@ -14,6 +14,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [blacklight-oembed](https://github.com/sul-dlss/blacklight-oembed) Embedding oEmbed resources in search results
 * [Blacklight Hierarchy](https://github.com/sul-dlss/blacklight-hierarchy) Hierarchical facets for Blacklight
 * [blacklight-dynamic-sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap) Fast, automatic generation of sitemaps for your Blacklight application
+* [blacklight-iiif-search](https://github.com/boston-library/blacklight_iiif_search) provides IIIF Content Search functionality for [Blacklight](https://github.com/projectblacklight/blacklight)-based applications
 
 ## In development
 * [blacklight rtl](https://github.com/mottiok/blacklight_rtl)
