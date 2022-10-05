@@ -82,6 +82,9 @@ There are many ways to override Blacklight's out-of-the-box user experience and 
 ### Other Customizations
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
 
+### Other Plugins
+* There are lots of plugins and add-ons, documented [here](https://github.com/projectblacklight/blacklight/wiki/Blacklight-Add-ons).
+
 ### API documentation
 - [[Atom Responses]]
 - [[JSON API]]
