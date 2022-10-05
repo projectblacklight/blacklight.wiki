@@ -13,6 +13,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [Blacklight Heatmaps](https://github.com/sul-dlss/blacklight_heatmaps)
 * [blacklight-oembed](https://github.com/sul-dlss/blacklight-oembed) Embedding oEmbed resources in search results
 * [Blacklight Hierarchy](https://github.com/sul-dlss/blacklight-hierarchy) Hierarchical facets for Blacklight
+* [blacklight-dynamic-sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap) Fast, automatic generation of sitemaps for your Blacklight application
 
 ## In development
 * [blacklight rtl](https://github.com/mottiok/blacklight_rtl)
