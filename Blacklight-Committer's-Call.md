@@ -11,7 +11,7 @@ Click the "pin" in the channel as in this image:
 
 Provide a space for the community to connect with the committers to discuss things they might like to contribute, ask questions, and discuss code. It also provides an opportunity for the committers to propose and discuss technical topics relating to the codebase. All are welcome!
 
-[More about contributing and becoming a committer](https://github.com/projectblacklight/blacklight/wiki/Contributing-to-Blacklight)
+[More about contributing and becoming a committer](https://github.com/projectblacklight/blacklight/wiki/Contributing-to-Blacklight).
 
 # Agendas
 
