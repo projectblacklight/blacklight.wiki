@@ -12,6 +12,9 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 
 ## Plugins tested against Blacklight 8
 
+**To test a plugin and validate it** Run the plugin with the latest version of blacklight/main.
+
+
 ### Tested and known to work
 1. [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy)
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
