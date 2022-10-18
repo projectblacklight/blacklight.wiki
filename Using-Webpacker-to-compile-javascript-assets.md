@@ -57,6 +57,23 @@ import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'
 
 You may delete the contents of `app/assets/javascripts` as these are no longer being used.
 
+## Using just some portions of Blacklight JS
+
+The above example, with `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, will import ALL of the Blacklight JS, in one aggregated file. If you'd like to choose just portions of Blacklight JS for local customizations reasons, individual files are also available, beginning with a base `core` file, eg:
+
+```js
+import 'blacklight-frontend/app/javascript/blacklight/core';
+import 'blacklight-frontend/app/javascript/blacklight/autocomplete';
+import 'blacklight-frontend/app/javascript/blacklight/bookmark_toggle';
+import 'blacklight-frontend/app/javascript/blacklight/checkbox_submit';
+import 'blacklight-frontend/app/javascript/blacklight/modal';
+import 'blacklight-frontend/app/javascript/blacklight/button_focus';
+import 'blacklight-frontend/app/javascript/blacklight/facet_load';
+import 'blacklight-frontend/app/javascript/blacklight/search_context';
+```
+
+You could leave out individual imports you do not want/need. One risk with this approach is that future versions of Blacklight may introduce additional individual files that you may not be including, but need/want. 
+
 ## Using Webpacker in Blacklight Development
 
 Run `bin/webpack-dev-server` to have webpacker compile new JavaScript packs (and other assets) on change. Webpacker will also refresh your browser page when this dev server is running.
