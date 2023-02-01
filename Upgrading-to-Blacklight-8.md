@@ -1,6 +1,5 @@
 # Upgrade Notes for Blacklight 7 to 8
 
-
 Blacklight 8 includes some backwards-incompatible changes. Follow this guide to upgrade a Blacklight 7 application to Blacklight 8.
 
 1. Ensure your local application has a passing test suite. If needed, add automated tests for any important functionality, to make it obvious when something is broken.
@@ -9,29 +8,29 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 
 2. Take note of any deprecation warnings originating from Blacklight in the logs and make the suggested changes.
 
+1. Upgrade to Blacklight 8 and follow notes below.
 
-## Plugins tested against Blacklight 8
+## Plugin status against Blacklight 8
 
 **To test a plugin and validate it** Run the plugin with the latest version of blacklight/main.
 
-
 ### Tested and known to work
-TODO: Add to this list the version of gem compatible with BL8
+TODO: Add to this list the release of gem compatible with BL8
 1. [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy)
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
-1. arclight - but still needs a release
+1. [arclight](https://github.com/projectblacklight/arclight/) - but still needs a release
 
 ### Tested and in need of upgrade
-1. blacklight_range_limit - the javascript for the histogram does not work, needs attention. Note that Bootstrap slider claims to only work with bootstrap 4, although it seems to work with Bootstrap 5.
-1. blacklight-gallery - needs a release, otherwise functions pretty well but currently only serves javascript via sprockets.
+1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - the javascript for the histogram does not work, needs attention. Note that Bootstrap slider claims to only work with bootstrap 4, although it seems to work with Bootstrap 5.
+1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery) - needs a release, otherwise functions pretty well but currently only serves javascript via sprockets.
 
 ### Testing in progress
-1. blacklight advanced search - no big errors are filling the screen
-1. spotlight - there's an open PR
-1. blacklight marc - there's an open PR
+1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - no big errors are filling the screen
+1. [spotlight](https://github.com/projectblacklight/spotlight) - there's an open PR
+1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc) - there's an open PR
 
 ### Not yet tested
-1. geoblacklight
+1. [geoblacklight](https://github.com/geoblacklight/geoblacklight)
 
 -----------
 
@@ -46,6 +45,7 @@ TODO: Add to this list the version of gem compatible with BL8
 1. `app/views/catalog/_constraints_element.html.erb` is no longer present. Overriding it has no effect.
 1. Explicitly pass the documents to the render_document_index method: 
   * Deprecation warning: https://github.com/projectblacklight/blacklight/pull/2530/files
+1. Add `config.bootstrap_version = 4` to `app/controllers/catalog_controller.rb` in the `configure_blacklight do |config|` block to ensure the close button works for flash messages with Bootstrap 4
 
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
 
@@ -117,5 +117,3 @@ This plan does have some complexity downsides. And I guess the exact initializat
 
 But this is the only reasonable way I've been able to come up with to support these use cases no worse than previous Blacklight.  It is eg a very popular use case for plugins to want to add an element to the "constraints" area, and you might have multiple plugins all wanting to add their own element. 
 
-### Close button for flash messages with Bootstrap 4
-- Add `config.bootstrap_version = 4` to `app/controllers/catalog_controller.rb` in the `configure_blacklight do |config|` block
