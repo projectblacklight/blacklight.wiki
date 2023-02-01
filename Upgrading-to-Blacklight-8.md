@@ -1,4 +1,3 @@
-# Upgrade Notes for Blacklight 7 to 8
 
 Blacklight 8 includes some backwards-incompatible changes. Follow this guide to upgrade a Blacklight 7 application to Blacklight 8.
 
