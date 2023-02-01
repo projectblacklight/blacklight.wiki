@@ -117,5 +117,5 @@ This plan does have some complexity downsides. And I guess the exact initializat
 
 But this is the only reasonable way I've been able to come up with to support these use cases no worse than previous Blacklight.  It is eg a very popular use case for plugins to want to add an element to the "constraints" area, and you might have multiple plugins all wanting to add their own element. 
 
-### Close button for facets with Bootstrap 4
+### Close button for flash messages with Bootstrap 4
 - Add `config.bootstrap_version = 4` to `app/controllers/catalog_controller.rb` in the `configure_blacklight do |config|` block
