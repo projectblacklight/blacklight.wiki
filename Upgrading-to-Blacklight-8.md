@@ -16,12 +16,22 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 
 
 ### Tested and known to work
+TODO: Add to this list the version of gem compatible with BL8
 1. [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy)
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
+1. arclight - but still needs a release
 
 ### Tested and in need of upgrade
+1. blacklight_range_limit - the javascript for the histogram does not work, needs attention. Note that Bootstrap slider claims to only work with bootstrap 4, although it seems to work with Bootstrap 5.
+1. blacklight-gallery - needs a release, otherwise functions pretty well but currently only serves javascript via sprockets.
+
+### Testing in progress
+1. blacklight advanced search - no big errors are filling the screen
+1. spotlight - there's an open PR
+1. blacklight marc - there's an open PR
 
 ### Not yet tested
+1. geoblacklight
 
 -----------
 
