@@ -14,7 +14,9 @@ If you're overriding a deprecated partial, and want to migrate it to a ViewCompo
 1. Edit the newly generated app/components/your_namespace/search/sidebar_component.rb to inherit from `Blacklight::Search::SidebarComponent`.
 1. Write your test and make your changes. 😀
 
-## In configuration
+## Overriding the upstream Blacklight component
+
+### In configuration
 
 Several components can be configured in the `CatalogController`.  For example, if you want to override Blacklight's search bar with your own, you can specify it in your catalog controller:
 
@@ -34,7 +36,7 @@ Or for a particular display field:
 config.add_show_field 'author_tsim', label: 'Author', component: MyAuthorComponent
 ```
 
-## By editing the component or partial that renders the component in question
+### By editing the component or partial that renders the component in question
 
 For example, if you want to create a custom advanced search form, you could change your app/views/catalog/_advanced_search_form.html.erb from this:
 
@@ -53,7 +55,7 @@ To this:
 <%= render(MyOwnComponent.new(my_params: params[...])) %>
 ```
 
-## By placing your custom component in the same path as the Blacklight-provided component
+### By placing your custom component in the same path as the Blacklight-provided component
 
 For example, if you wanted to override `Blacklight::System::ModalComponent` everywhere it is called,
 you could:
@@ -62,7 +64,7 @@ you could:
 1. In your app, create your desired ruby code at app/components/blacklight/system/modal_component.rb
 1. In your app, create your desired template at app/components/blacklight/system/modal_component.html.erb
 
-## By placing only an `.erb` in the same path as the Blacklight-provided `.erb`
+### By placing only an `.erb` in the same path as the Blacklight-provided `.erb`
 
 If you only want to override the .html.erb in the example above, and you are using Blacklight 7.25 or higher, you can follow these steps.  However, note that by doing this, you are essentially overriding a private method.  If the upstream component changes substantially, your partial override would be quite a bit more fragile than a full, cohesive component.
 
