@@ -56,8 +56,9 @@ TODO: Add to this list the release of gem compatible with BL8
 In pre-8 Blacklight they did this by over-riding helper methods either `render_constraints` or `render_constraints_filters` to call `super` and concatenate their own additional content.
 
 In BL 8 all the constraints are rendered by `app/view/catalog/_constraints.html.erb`, which renders the following components:
-    * `Blacklight::ConstraintsComponent` this used to be `render_constraints`
-    * `Blacklight::ConstraintLayoutComponent` this used to be `render_constraints_element`
+
+* `Blacklight::ConstraintsComponent` this used to be `render_constraints`
+* `Blacklight::ConstraintLayoutComponent` this used to be `render_constraints_element`
 
 In Blacklight 8 plugins should provide custom facet behavior through the
 `add_facet_field` config option. The `label` and `item_presenter` will be used to
@@ -73,7 +74,7 @@ Unlike "adding element to constraints" above, only one thing at a time can do th
 
 In pre-8 Blacklight they did this by over-riding the `render_constraints_query` helper method.
 
-In Blacklight 8 the constraints query is rendered by the query_constraint_component argument (default `Blacklight::ConstraintLayoutComponent`), which is passed into the [Blacklight::Constraints component](https://github.com/projectblacklight/blacklight/blob/fd33c74a378d164a571174fa0054c25b70ef09d1/app/components/blacklight/constraints_component.rb#L11). To customize, provide a different component by overriding [app/views/catalog/_constraints.html.erb]. Hhave it render a `Blacklight::ConstraintsComponent` [initialized with your custonm query constraint component](https://github.com/projectblacklight/blacklight/blob/7d3cc58ca0862a8e015cfdd795bdd40051daf72e/app/components/blacklight/constraints_component.rb#L24)
+In Blacklight 8 the constraints query is rendered by the query_constraint_component argument (default `Blacklight::ConstraintLayoutComponent`), which is passed into the [Blacklight::Constraints component](https://github.com/projectblacklight/blacklight/blob/fd33c74a378d164a571174fa0054c25b70ef09d1/app/components/blacklight/constraints_component.rb#L11). To customize, provide a different component by overriding `app/views/catalog/_constraints.html.erb`. Have it render a `Blacklight::ConstraintsComponent` [initialized with your custonm query constraint component](https://github.com/projectblacklight/blacklight/blob/7d3cc58ca0862a8e015cfdd795bdd40051daf72e/app/components/blacklight/constraints_component.rb#L24)
 
 ### Render Constraints in a new page in plugin or app
 A plugin or app may want to render search constraints on it's own new page. 
