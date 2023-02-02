@@ -7,7 +7,7 @@ Blacklight 8 includes some backwards-incompatible changes. Follow this guide to 
 
 2. Take note of any deprecation warnings originating from Blacklight in the logs and make the suggested changes.
 
-1. Upgrade to Blacklight 8 and follow notes below.
+1. Upgrade to Blacklight 8 and follow the Upgrade Notes below.
 
 ## Plugin status against Blacklight 8
 
@@ -33,10 +33,10 @@ TODO: Add to this list the release of gem compatible with BL8
 
 -----------
 
-## NOTES
+## Upgrade Notes
 
-1. `@document_list` is no longer provided by Blacklight, because `Blacklight::SearchService#search_results` now returns a single value rather than a tuple: https://github.com/projectblacklight/blacklight/blob/2430033de0f8c54ef7407e28228b3702f1fd3e0a/app/services/blacklight/search_service.rb#L24 This instance variable was previously a `ActiveSupport::Deprecation::DeprecatedObjectProxy`
-1. `Blacklight::SearchService#fetch` now returns a single value rather than two values.
+1. `@document_list` is no longer provided by Blacklight, because `Blacklight::SearchService#search_results` now returns a single value rather than a tuple: https://github.com/projectblacklight/blacklight/blob/2430033de0f8c54ef7407e28228b3702f1fd3e0a/app/services/blacklight/search_service.rb#L24 This instance variable was previously a `ActiveSupport::Deprecation::DeprecatedObjectProxy`. For the documents use `response.documents`.
+1. `Blacklight::SearchService#fetch` now returns just the document/s, rather than the solr response and the document/s.
 1. Remove `component: true` configuration from `add_facet_field` in `CatalogController`
 1. Remove `//= require blacklight/blacklight` from your sprockets javascript manifest (`app/assets/javascripts/application.js`). It is now included by the [base layout](https://github.com/projectblacklight/blacklight/blob/b6f0024fce804f34f00082e86353b12b9eaa16f3/app/views/layouts/blacklight/base.html.erb#L24).
 1. If you previously used a partials configuration in `CatalogController` like this: ```config.show.partials = [:index_header, :thumbnail, :index]``` and some of the partials were provided by Blacklight, this may no longer work as the partials have been replaced by the `DocumentComponent` (https://github.com/projectblacklight/blacklight/blob/main/app/components/blacklight/document_component.rb)  You can replace the `DocumentComponent` by setting `config.show.document_component = MyDocumentComponent`. You could also copy the partials from the release-7.x branch into your local application.
