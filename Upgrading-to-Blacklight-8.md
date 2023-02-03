@@ -45,6 +45,14 @@ TODO: Add to this list the release of gem compatible with BL8
 1. `app/views/catalog/_constraints_element.html.erb` is no longer present. Overriding it has no effect.
 1. Explicitly pass the documents to the render_document_index method. See https://github.com/projectblacklight/blacklight/pull/2530/files for an example.
 1. Add `config.bootstrap_version = 4` to `app/controllers/catalog_controller.rb` in the `configure_blacklight do |config|` block to ensure the close button works for flash messages with Bootstrap 4
+1. remove the lines below from your SolrDocument
+```
+ # Email uses the semantic field mappings below to generate the body of an email.
+  SolrDocument.use_extension(Blacklight::Document::Email)
+
+  # SMS uses the semantic field mappings below to generate the body of an SMS email.
+  SolrDocument.use_extension(Blacklight::Document::Sms)
+```
 
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
 
