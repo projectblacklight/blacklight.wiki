@@ -28,9 +28,10 @@ TODO: Add to this list the release of gem compatible with BL8
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - no big errors are filling the screen
 1. [spotlight](https://github.com/projectblacklight/spotlight) - there's an open PR
 1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc) - there's an open PR
+1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
 
 ### Not yet tested
-1. [geoblacklight](https://github.com/geoblacklight/geoblacklight)
+
 
 -----------
 
