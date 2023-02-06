@@ -91,7 +91,7 @@ A plugin or app may want to render search constraints on it's own new page.
 
 In pre-8 Blacklight it called the helper method `render_constraints` to render the constraints _including_ any customizations added by plugins or local app, as above.
 
-In Blacklight 8 it should render `Blacklight::ConstraintsComponent` (the same way it's called in `app/view/catalog/_constraints.html.erb`), which will behave according to catalog controller configuration.
+In Blacklight 8 a location wanting to render constraints should render a constraints component, which ordinarily behaves according to current catalog configuration. By default this is `Blacklight::ConstraintsComponent`, but the component can be configured by a local app.  See `app/view/catalog/_constraints.html.erb` for how to look up currently configured constraints component and what arguments to call it with. 
 
 ### Constraints discussion
 Discussion and alternate proposals formerly on this wiki page have been moved to https://github.com/projectblacklight/blacklight/issues/2977.
