@@ -61,7 +61,7 @@ For example, if you wanted to override `Blacklight::System::ModalComponent` ever
 you could:
 
 1. Confirm that, in the blacklight release your app is using, `Blacklight::System::ModalComponent` is defined at [blacklight_path]/app/components/blacklight/system/modal_component.rb
-1. In your app, create your desired ruby code at app/components/blacklight/system/modal_component.rb
+1. In your app, create your desired ruby code at app/components/blacklight/system/modal_component.rb.  Note that, if you choose this option, you will have to implement the entire component class; you can't just override a single method using this strategy.
 1. In your app, create your desired template at app/components/blacklight/system/modal_component.html.erb
 
 ### By placing only an `.erb` in the same path as the Blacklight-provided `.erb`
