@@ -17,6 +17,15 @@ If this produces changes, make sure to follow the pull request contribution work
       * Move any open tickets for released version to the next version.
       * Mark the milestone as closed.
 
+1. Release the gem 
+      ```bash
+      $ rake release
+      ```
+1. Release the npm package 
+      ```bash
+      $ npm publish
+      ```
+
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
 
       ```code
@@ -44,12 +53,3 @@ If this produces changes, make sure to follow the pull request contribution work
     * Include URL to GitHub closed issues for version 
     * Include URL to github commits between tags. github can show all commits between two versions with a URL of this form: [[http://github.com/projectblacklight/blacklight/compare/v2.5.0...v2.6.0]]  Replace with previous version and current release version tags. 
     * Include URL to the Github release notes
-
-1. Release the gem 
-      ```bash
-      $ rake release
-      ```
-1. Release the npm package 
-      ```bash
-      $ npm publish
-      ```
