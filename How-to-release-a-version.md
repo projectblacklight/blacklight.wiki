@@ -17,13 +17,9 @@ If this produces changes, make sure to follow the pull request contribution work
       * Move any open tickets for released version to the next version.
       * Mark the milestone as closed.
 
-1. Release the gem 
+1. Release the gem and npm package
       ```bash
       $ rake release
-      ```
-1. Release the npm package 
-      ```bash
-      $ npm publish
       ```
 
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
