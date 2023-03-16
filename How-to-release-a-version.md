@@ -1,12 +1,19 @@
 Before releasing, ensure that you're on the main branch.
 
-**New in Blacklight > 7**: Make sure that the JavaScript package was successfully built when updates were contributed. 
+## Ensure that the JavaScript package was successfully built when updates were contributed. 
 
+### Blacklight 7
    ```sh
    $ npm run js-compile-bundle
    ```
+
+### Blacklight 8
+   ```sh
+   $ rake build:npm
+   ```
 If this produces changes, make sure to follow the pull request contribution workflow to submit these changes.
 
+## Release it 
 1. Update the version number in `./VERSION` and `./package.json`
     ```
     {major}.{minor}.{patch}
