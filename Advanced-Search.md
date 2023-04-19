@@ -9,3 +9,5 @@ This feature allows you to construct more complex queries by combining condition
 TODO
 
 ## Comparison to blacklight_advanced_search
+
+The [blacklight_advanced_search plugin](https://github.com/projectblacklight/blacklight_advanced_search) provides even more capability for composing complex queries.
