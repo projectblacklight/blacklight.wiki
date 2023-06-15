@@ -226,6 +226,14 @@ Solr supports query hit-highlighting. Blacklight can display the highlighted ver
 config.add_index_field 'my_highlighted_field', highlight: true
 ```
 
+To make it work out of the box Blacklight can send the most basic highlighting parameters if you set:
+
+```ruby
+  config.add_field_configuration_to_solr_request!
+```
+
+This will enable the highlighting component and send 'hl.fl' parameters for the fields you wanted highlighted, but you will likely want to tweak this behavior further.
+
 #### Component
 
 Blacklight can be configured to render your field using a custom ViewComponent.
