@@ -26,7 +26,7 @@ config.add_search_field('title') do |field|
         pf: '${title_pf}'
       }
       field.clause_params = {
-        edismax: {}
+        edismax: field.solr_parameters.dup # use the same title fields for advanced title search as for regular title search
       }
 end
 ```
