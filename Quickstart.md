@@ -1,11 +1,11 @@
-Blacklight is a Ruby on Rails Engine plugin, meaning it provides a small application that runs inside an existing Ruby on Rails project.
+Blacklight is a [Ruby on Rails Engine](https://guides.rubyonrails.org/engines.html), meaning it provides a small application that runs inside an existing Ruby on Rails project.
 
 This Quickstart will walk you through installing Blacklight and Solr, and indexing a sample set of records. If you want information about configuring Blacklight to use an existing Solr index with your data in it, see the [Developing Your Application](https://github.com/projectblacklight/blacklight/wiki#wiki-blacklight-configuration) section of the wiki.
 
 ## Dependencies
 To get started with Blacklight, first [install Ruby](https://gorails.com/setup/#ruby) and [install Rails](https://gorails.com/setup/#rails), if you don't have it installed already. You'll need Ruby 3.0 or higher, and Rails 6.1 or higher.
 
-To run Solr, you'll also need Java installed.
+To run Solr, you'll also need Java installed. If you have Solr running already or your system or in a Docker container, you can skip the Java setup. 
 
 If you are installing/developing on Linux, you will also need a JavaScript runtime installed, e.g. nodejs.
 
@@ -39,7 +39,13 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
 
 The output will vary, but you need to make sure you have version 1.8 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
+### Assets (Stylesheets and Javascript)
+
 Blacklight is built on top of Rails, which is undergoing a transition in how it handles assets. That means there is more than one "right way". If you are not familiarized with different javascript runtimes or don't have an opinion about the different Rails asset pipelines options, installing nodejs and yarn, as shown below, will make your Blacklight installation easier. However, Blacklight allows other choices, like using sprockets and nodejs.
+
+#### Importmaps
+
+Rails 7 ships with support for importmaps. If this seems like a good fit for your needs, you can avoid installation of `nodejs` and `yarn`. For more, see the documentation on [`importmap-rails`](https://github.com/rails/importmap-rails).
 
 ### Got nodejs?
 
@@ -58,6 +64,7 @@ $ yarn --version
 ```
 
 Yarn is needed to install Javascript packages and its dependencies, as part of the Rails Webpacker gem.  Please follow the https://yarnpkg.com/en/docs/install instructions.  Yarn is very sensible to being up to date, so unless your OS package is the same than upstream, you'll get errors.  To avoid them, better use upstream version.
+
 ## Creating a new application the easy way
 
 Install the solr_wrapper gem, a dependency of the quickstart template. (Note: if you use `rbenv`, you may need to run `rbenv rehash` afterwards for the Ruby environment to find the `solr_wrapper` executable.)
@@ -109,7 +116,7 @@ When you run the Rails generator for a new application, you can pass in the name
     ...
    ```
 
-2. Append this lines to your application's `Gemfile`
+2. Append this line to your application's `Gemfile`
 
     ```ruby
     gem 'blacklight', ">= 6.1"
@@ -132,9 +139,15 @@ When you run the Rails generator for a new application, you can pass in the name
     ```bash
     $ rails generate blacklight:install --devise --marc --solr_version=latest
     ```
-    Including `--devise` will also generate devise-based Users into your application. If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
+#### Options during Blacklight installation
+- Including `--devise` will also generate devise-based Users into your application. If you would prefer to integrate with an alternative user authentication provider, see the [[User Authentication]] documentation.
+- Including `--marc` will also generate `blacklight-marc` into your application, which adds library-specific functionality out-of-the-box. 
+- Including `--solr_version=x.x.x` will tell `solr_wrapper` to use a specific [Solr version](https://solr.apache.org/downloads.html).
+- Including `--bootstrap-version=(4 or 5)` will tell Blacklight to use a specific version of Bootstrap (version 4 or 5 are supported as of Blacklight 8)
+- Including `--skip-assets` can be used to skip installation of Style and Javascript assets. This is desirable if you are intending to use Blacklight solely as an API.
+- Including `--skip-solr` to skip installation of `solr-wrapper` and Solr. Use this if you're using the included Dockerfile or already have a Solr index.
 
-   Including `--marc` will also generate `blacklight-marc` into your application, which adds library-specific functionality out-of-the-box. 
+See the [install generator file](https://github.com/projectblacklight/blacklight/blob/main/lib/generators/blacklight/install_generator.rb) to deduce any additional available parameters.
 
 4. Run your database migrations to create Blacklight's database tables:
 
