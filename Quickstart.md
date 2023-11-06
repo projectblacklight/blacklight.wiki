@@ -43,10 +43,6 @@ The output will vary, but you need to make sure you have version 1.8 or higher. 
 
 Blacklight is built on top of Rails, which is undergoing a transition in how it handles assets. That means there is more than one "right way". If you are not familiarized with different javascript runtimes or don't have an opinion about the different Rails asset pipelines options, installing nodejs and yarn, as shown below, will make your Blacklight installation easier. However, Blacklight allows other choices, like using sprockets and nodejs.
 
-#### Importmaps
-
-Rails 7 ships with support for importmaps. If this seems like a good fit for your needs, you can avoid installation of `nodejs` and `yarn`. For more, see the documentation on [`importmap-rails`](https://github.com/rails/importmap-rails).
-
 ### Got nodejs?
 
 ```console
@@ -64,6 +60,10 @@ $ yarn --version
 ```
 
 Yarn is needed to install Javascript packages and its dependencies, as part of the Rails Webpacker gem.  Please follow the https://yarnpkg.com/en/docs/install instructions.  Yarn is very sensible to being up to date, so unless your OS package is the same than upstream, you'll get errors.  To avoid them, better use upstream version.
+
+#### Importmaps
+
+Rails 7 ships with support for importmaps. If this seems like a good fit for your needs, you can avoid installation of `yarn`. For more, see the documentation on [`importmap-rails`](https://github.com/rails/importmap-rails). You'll sill need `node` as a JS runtime for use with `sprockets`, part of Rails' asset management system.
 
 ## Creating a new application the easy way
 
