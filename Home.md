@@ -91,11 +91,12 @@ There are many ways to override Blacklight's out-of-the-box user experience and 
 - [["raw" JSON API|Legacy-JSON-API]]
 
 ## Support
-Don't be scared to ask a question on the [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
+Don't be scared to ask a question on the `#blacklight` channel in the [Code4Lib Slack team](http://code4lib.slack.com). If you're not on Code4Lib Slack, you can [request an invitation](http://code4lib.org/slack). This is the primary place where conversation takes place.
 
+We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
+
+There is also a [[Blacklight mailing list|http://groups.google.com/group/blacklight-development]]. 
 In order to reduce spam, the first time you post your email will be held in a moderation queue, but as soon as your first message is approved your posts won’t be held for moderation any longer. 
-
-In addition, we have a `#blacklight` channel in the [Code4Lib Slack team](http://code4lib.slack.com). If you're not on Code4Lib Slack, you can [request an invitation](http://code4lib.org/slack).
 
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
