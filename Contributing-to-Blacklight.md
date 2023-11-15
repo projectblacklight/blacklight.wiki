@@ -25,7 +25,7 @@ If you are interested in working on the Blacklight plugin, but want guidance or 
 
 Anyone can contribute to Blacklight using pull requests, the issue tracker, and being active on the mailing list and IRC channels. Being a contributor means that you take an active interest in the project and contribute regularly in some way, ranging from asking sensible questions (which documents the project and provides feedback to developers) to providing new features as patches. 
 
-If you become a valuable contributor to the project you may be invited to become a committer.  Blacklight code contributors become committers after being sponsored by one of the [current active committers](https://github.com/orgs/projectblacklight/teams/contributors-committers/members).  The committers will take an Apache-style (+1/0/-1) vote to elevate them, and then a formal invitation will be extended to the contributor.
+If you become an active contributor to the project you may be invited to become a committer.  Blacklight code contributors become committers after being sponsored by one of the [current active committers](https://github.com/orgs/projectblacklight/teams/contributors-committers/members).  The committers will take an Apache-style (+1/0/-1) vote to elevate them, and then a formal invitation will be extended to the contributor.
 
 Committers should be:
 
