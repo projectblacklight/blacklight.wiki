@@ -1,6 +1,6 @@
 # Time
 
-Blacklight committer's calls are the third Wednesday of every month from 11:00 to 11:50 Pacific. Connection information can be found in the #blacklight channel in [code4lib slack](https://code4lib.org/irc/) as a pinned message.
+Blacklight community calls are the third Wednesday of every month from 11:00 to 11:50 Pacific. Connection information can be found in the #blacklight channel in [code4lib slack](https://code4lib.org/irc/) as a pinned message.
 
 Click the "pin" in the channel as in this image:
 
@@ -9,9 +9,9 @@ Click the "pin" in the channel as in this image:
 
 # Goal
 
-Provide a space for the community to connect with the committers to discuss things they might like to contribute, ask questions, and discuss code. It also provides an opportunity for the committers to propose and discuss technical topics relating to the codebase. All are welcome!
+Provide a space for the community to connect to discuss things they might like to contribute, ask questions, and discuss code. It also provides an opportunity for code maintainers to propose and discuss technical topics relating to the codebase. All are welcome!
 
-[More about contributing and becoming a committer](https://github.com/projectblacklight/blacklight/wiki/Contributing-to-Blacklight).
+[More about contributing](https://github.com/projectblacklight/blacklight/wiki/Contributing-to-Blacklight).
 
 # Agendas
 
