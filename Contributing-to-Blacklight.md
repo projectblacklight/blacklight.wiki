@@ -40,4 +40,4 @@ You're expected to:
 - answer user support questions via the various channels
 - review pull requests from fellow committers and the community
 - test-drive new release candidates against your own institution's Blacklight applications
-- participate in the [Blacklight Committers Call](https://github.com/projectblacklight/blacklight/wiki/Blacklight-Committer's-Call) to coordinate development & direction
+- participate in the [Blacklight Community Call](https://github.com/projectblacklight/blacklight/wiki/Blacklight-Committer's-Call) to coordinate development & direction
