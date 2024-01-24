@@ -56,6 +56,7 @@ There are none
       # SMS uses the semantic field mappings below to generate the body of an SMS email.
       SolrDocument.use_extension(Blacklight::Document::Sms) 
    ```
+1. `render_hash_as_hidden_fields` has been replaced by `Blacklight::HiddenSearchStateComponent`
 
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
 
