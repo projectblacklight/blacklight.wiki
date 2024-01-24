@@ -57,6 +57,9 @@ There are none
       SolrDocument.use_extension(Blacklight::Document::Sms) 
    ```
 1. `render_hash_as_hidden_fields` has been replaced by `Blacklight::HiddenSearchStateComponent`
+1. `convert_to_search_state` has been removed. Just use `search_state`
+1. `start_over_path` is no longer a helper. It has been moved to `Blacklight::StartOverButtonComponent`
+
 
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
 
