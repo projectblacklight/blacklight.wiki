@@ -59,6 +59,7 @@ There are none
 1. `render_hash_as_hidden_fields` has been replaced by `Blacklight::HiddenSearchStateComponent`
 1. `convert_to_search_state` has been removed. Just use `search_state`
 1. `start_over_path` is no longer a helper. It has been moved to `Blacklight::StartOverButtonComponent`
+1. if you customized `app/view/catalog/_index_header_default.html.erb` it must move into a custom component. This component should then be set in the index config. `config.
 
 
 **Accumulate backwards breaking changes here so they can be turned into upgrade path steps in the document above**
