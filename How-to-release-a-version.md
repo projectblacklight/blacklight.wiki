@@ -26,7 +26,7 @@ If this produces changes, make sure to follow the pull request contribution work
 
 1. Release the gem and npm package
       ```bash
-      $ rake release
+      $ bundle exec rake release
       ```
 
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
