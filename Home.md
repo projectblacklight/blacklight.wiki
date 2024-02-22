@@ -100,7 +100,6 @@ In order to reduce spam, the first time you post your email will be held in a mo
 
 * [[Bug Tracker|https://github.com/projectblacklight/blacklight/issues/]]
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
-* [![Build Status](https://travis-ci.org/projectblacklight/blacklight.png?branch=main)](https://travis-ci.org/projectblacklight/blacklight)
 
 ## Contributing to Blacklight
 
