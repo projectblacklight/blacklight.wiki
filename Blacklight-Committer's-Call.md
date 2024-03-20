@@ -1,0 +1,1 @@
+This call has been re-named to the [[Blacklight community call|https://github.com/projectblacklight/blacklight/wiki/Blacklight-Community-Call]] to make it clear that one need not be a code committer to attend. All are welcome! 
