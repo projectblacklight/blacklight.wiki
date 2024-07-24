@@ -1,3 +1,7 @@
+# 2024
+
+* [Blacklight Summit, October 18, Princeton/Virtual](https://pul-confluence.atlassian.net/wiki/spaces/IT/pages/99844495/Samvera+Northeast+Regional+Meeting+Fall+2024)
+
 # 2022
 
 * [Blacklight Summit, 3-5 October, Virtual](https://blogs.cornell.edu/blacklightsummit/)
