@@ -27,10 +27,10 @@ Additionally, you may want to review the official [Apache Solr Tutorial](http://
 
 ## Requirements
 
-Each version of Blacklight may have specific requirements for underlying technologies and inherits some requirements from upstream software (like Rails, Solr, etc). As of Blacklight 7, these requirements are:
+Each version of Blacklight may have specific requirements for underlying technologies and inherits some requirements from upstream software (like Rails, Solr, etc). As of Blacklight 8, these requirements are:
 
-- Ruby 2.5 or greater, including Ruby 3.0.
-- Rails 5.2 or greater, including Rails 6.0 and 6.1 (note that Rails has [additional prerequisites](https://guides.rubyonrails.org/getting_started.html#creating-a-new-rails-project-installing-rails), including Node.js, SQLite3, and Yarn)
+- Ruby 3.1 or greater
+- Rails 6.1 or greater (note that Rails has [additional prerequisites](https://guides.rubyonrails.org/getting_started.html#creating-a-new-rails-project-installing-rails), including SQLite3)
 - Solr 8 or greater (which again has [its own system requirements](https://lucene.apache.org/solr/guide/8_8/solr-system-requirements.html), including Java 1.8 or greater)
 
 In general, Blacklight provides support for currently supported version of Ruby, Ruby on Rails, and related components, and is known to work with versions of Solr all the way back to Solr 1.4 (although some Blacklight features and functionality may require more recent versions)
