@@ -20,12 +20,14 @@ mindmap
       DocumentComponent configurable - called for each result
         DocumentTitleComponent
         DocumentMetadataComponent
+          MetadataFieldComponent
         Document::ThumbnailComponent
     Show
       Document::SidebarComponent configurable
       DocumentComponent configurable
         DocumentTitleComponent
         DocumentMetadataComponent
+          MetadataFieldComponent
         Document::ThumbnailComponent
 
 ```
