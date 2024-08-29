@@ -55,7 +55,7 @@ A list of available Blacklight configuration options, and their default values, 
 [`blacklight/configuration.rb`](https://github.com/projectblacklight/blacklight/tree/main/lib/blacklight/configuration.rb). In addition to the Blacklight-defined configuration discussed here, you may also add application-specific configuration (e.g. for controlling behavior in overridden partials) or plugin-specific configuration.
 
 #### General configuration
-- [[Results views]]
+- [[Results views|Results-views-in-Blacklight-8]]
 - [[Models]]
 - [[Discovery settings|Configuration - Solr fields]]
 - [[Other configuration]]
