@@ -22,7 +22,7 @@ mindmap
         DocumentMetadataComponent
         Document::ThumbnailComponent
     Show
-      Blacklight::Document::SidebarComponent configurable
+      Document::SidebarComponent configurable
       DocumentComponent configurable
         DocumentTitleComponent
         DocumentMetadataComponent
