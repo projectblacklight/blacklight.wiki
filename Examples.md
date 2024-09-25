@@ -26,7 +26,7 @@ http://aew.orbiscascade.org
 * Special Collection Site - Lindquist - http://lindquist.cul.columbia.edu
 
 ### Cornell University 
-http://newcatalog.library.cornell.edu/
+http://catalog.library.cornell.edu/
 
 ### Danmarks Tekniske Universitet (Technical University of Denmark)
 DTU Findit - http://findit.dtu.dk
