@@ -18,8 +18,6 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 
 ## In development
 * [blacklight rtl](https://github.com/mottiok/blacklight_rtl)
-* [Blacklight Dynamic Sitemaps](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
-
 
 ## Unstable, Experimental, or Unsupported
 
