@@ -48,7 +48,7 @@ There are none
 1. `app/views/catalog/_constraints_element.html.erb` is no longer present. Overriding it has no effect.
 1. Explicitly pass the documents to the render_document_index method. See https://github.com/projectblacklight/blacklight/pull/2530/files for an example.
 1. Add `config.bootstrap_version = 4` to `app/controllers/catalog_controller.rb` in the `configure_blacklight do |config|` block to ensure the close button works for flash messages with Bootstrap 4
-1. remove the lines below from your SolrDocument
+1. remove the lines below from your SolrDocument.  If you have customized the emails or sms that you send to users, you can recreate those customizations by updating `email_fields` or `sms_fields` configurations in your catalog controller and/or subclassing `MetadataFieldPlainTextLayoutComponent`.  See [PR #2803](https://github.com/projectblacklight/blacklight/pull/2803/files) for more details.
    ```
       # Email uses the semantic field mappings below to generate the body of an email.
       SolrDocument.use_extension(Blacklight::Document::Email)
