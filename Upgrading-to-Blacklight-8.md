@@ -21,10 +21,10 @@ TODO: Add to this list the release of gem compatible with BL8
 1. [spotlight](https://github.com/projectblacklight/spotlight)
 1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery)
 1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
+1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
 
 ### Tested and in need of upgrade
 1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - the javascript for the histogram does not work, needs attention. Note that Bootstrap slider claims to only work with bootstrap 4, although it seems to work with Bootstrap 5.
-1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search) - owned by boston-library, has a dependency on Blacklight 7
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 
 ### Testing in progress
