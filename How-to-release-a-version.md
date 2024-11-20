@@ -1,19 +1,8 @@
 Before releasing, ensure that you're on the main branch.
 
-## Ensure that the JavaScript package was successfully built when updates were contributed. 
-
-### Blacklight 7
-   ```sh
-   $ npm run js-compile-bundle
-   ```
-
-### Blacklight 8
-   ```sh
-   $ rake build:npm
-   ```
-If this produces changes, make sure to follow the pull request contribution workflow to submit these changes.
 
 ## Release it 
+
 1. Update the version number in `./VERSION` and `./package.json`
     ```
     {major}.{minor}.{patch}
@@ -27,7 +16,16 @@ If this produces changes, make sure to follow the pull request contribution work
 1. Release the gem and npm package
       ```bash
       $ bundle exec rake release
+      $ bundle exec rake build:npm
+      $ npm publish
       ```
+The npm build step is necessary before publishing, because it creates some artifacts that are required. (For Blacklight 7, it may be `npm run js-compile-bundle` instead of `bundle exec rake build:npm`
+
+If you are a blacklight committer who does not privileges to release ruby gem or npm package, ask someone else who does to add you!
+
+https://rubygems.org/gems/blacklight/
+
+https://www.npmjs.com/package/blacklight-frontend
 
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
 
