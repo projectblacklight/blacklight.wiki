@@ -8,7 +8,7 @@ Before releasing, ensure that you're on the main branch.
     {major}.{minor}.{patch}
     ```
 
-For pre-releases, rubygems versions look like eg `3.0.0.beta1`, but npm package versions (which don't allow a fourth period) look like `3.0.0-beta1`. 
+     For pre-releases, rubygems versions look like eg `3.0.0.beta1`, but npm package versions (which don't allow a fourth period) look like `3.0.0-beta1`. 
 
 1. Fix GitHub issue tracker to know about the release
       * Create a milestone in GitHub for the NEXT version.
