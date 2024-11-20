@@ -21,13 +21,13 @@ Before releasing, ensure that you're on the main branch.
       $ bundle exec rake build:npm
       $ npm publish
       ```
-The npm build step is necessary before publishing, because it creates some artifacts that are required. (For Blacklight 7, it may be `npm run js-compile-bundle` instead of `bundle exec rake build:npm`
+    The npm build step is necessary before publishing, because it creates some artifacts that are required. (For Blacklight 7, it may be `npm run js-compile-bundle` instead of `bundle exec rake build:npm`
 
-If you are a blacklight committer who does not privileges to release ruby gem or npm package, ask someone else who does to add you!
+    If you are a blacklight committer who does not privileges to release ruby gem or npm package, ask someone else who does to add you!
 
-https://rubygems.org/gems/blacklight/
+    https://rubygems.org/gems/blacklight/
 
-https://www.npmjs.com/package/blacklight-frontend
+    https://www.npmjs.com/package/blacklight-frontend
 
 1. Write Github [release notes](https://github.com/projectblacklight/blacklight/tags) for the tag, using this template:
 
