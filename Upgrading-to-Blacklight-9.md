@@ -16,7 +16,7 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 ### Tested and known to work
 TODO: Add to this list the release of gem compatible with BL9
 
-None yet
+1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - Tested and working in 9.x, currently available as 9.0.0.beta1. 
 
 ### Tested and in need of upgrade
 
@@ -35,7 +35,6 @@ None yet
 1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery)
 1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
 1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
-1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - the javascript for the histogram does not work, needs attention. Note that Bootstrap slider claims to only work with bootstrap 4, although it seems to work with Bootstrap 5.
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
 
