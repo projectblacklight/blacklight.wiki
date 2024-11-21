@@ -44,3 +44,5 @@ None yet
 ## Upgrade Notes
 
 1. The `shared/header_navbar` partial no longer exists.  If you used this in your application, then `render blacklight_config.header_component.new(blacklight_config: blacklight_config)` instead.
+
+1. If you use importmap-rails to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
