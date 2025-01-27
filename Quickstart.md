@@ -11,20 +11,20 @@ If you are installing/developing on Linux, you will also need a JavaScript runti
 
 ### Got Ruby?
 
-You should have Ruby 3.0 or greater installed.
+You should have Ruby 3.2 or greater installed.
 
 ```console
 $ ruby --version
-ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-darwin21]
+ruby 3.3.6 (2024-11-05 revision 75015d4c1f) [arm64-darwin24]
 ```
 
 ### Got Rails?
 
-Blacklight works with Rails 6.1+
+Blacklight works with Rails 7.1+
 
 ```console
 $ rails --version
-Rails 7.0.4
+Rails 8.0.1
 ```
 
 ### Got Java?
@@ -32,12 +32,12 @@ Rails 7.0.4
 ```console
 $ java -version
 
-java version "1.8.0_77"
-Java(TM) SE Runtime Environment (build 1.8.0_77-b03)
-Java HotSpot(TM) 64-Bit Server VM (build 25.77-b03, mixed mode)
+openjdk version "21.0.5" 2024-10-15
+OpenJDK Runtime Environment Homebrew (build 21.0.5)
+OpenJDK 64-Bit Server VM Homebrew (build 21.0.5, mixed mode, sharing)
 ```
 
-The output will vary, but you need to make sure you have version 1.8 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
+The output will vary, but you need to make sure you have version 17 or higher. If you don't have the required version, or if the java command is not found, download and install the latest version of the JDK from Oracle at http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
 ### Assets (Stylesheets and Javascript)
 
@@ -47,7 +47,7 @@ Blacklight is built on top of Rails, which is undergoing a transition in how it 
 
 ```console
 $ node --version
-v18.4.0
+v23.6.0
 ```
 
 You may install node, a Javascript runtime library, from your OS packaging system if available, or following the https://nodejs.org/  instructions.
@@ -56,14 +56,14 @@ You may install node, a Javascript runtime library, from your OS packaging syste
 
 ```console
 $ yarn --version
-1.22.19
+1.22.22
 ```
 
-Yarn is needed to install Javascript packages and its dependencies, as part of the Rails Webpacker gem.  Please follow the https://yarnpkg.com/en/docs/install instructions.  Yarn is very sensible to being up to date, so unless your OS package is the same than upstream, you'll get errors.  To avoid them, better use upstream version.
+Yarn is needed to install Javascript packages and its dependencies.  Please follow the https://yarnpkg.com/en/docs/install instructions.  Yarn is very sensible to being up to date, so unless your OS package is the same than upstream, you'll get errors.  To avoid them, better use upstream version.
 
 #### Importmaps
 
-Rails 7 ships with support for importmaps. If this seems like a good fit for your needs, you can avoid installation of `yarn`. For more, see the documentation on [`importmap-rails`](https://github.com/rails/importmap-rails). You'll sill need `node` as a JS runtime for use with `sprockets`, part of Rails' asset management system.
+Rails 7 & 8 ships with support for importmaps. If this seems like a good fit for your needs, you can avoid installation of `yarn`. For more, see the documentation on [`importmap-rails`](https://github.com/rails/importmap-rails). You'll sill need `node` as a JS runtime for use with `sprockets`, part of Rails' asset management system.
 
 ## Creating a new application the easy way
 
@@ -78,23 +78,34 @@ After you've installed `solr_wrapper`, run the quickstart install template:
 ```console
 $ mkdir projects
 $ cd projects
-$ rails new search_app -m https://raw.github.com/projectblacklight/blacklight/main/template.demo.rb
-      create  
-      create  README.rdoc
+$ rails new search_app --css bootstrap -m https://raw.github.com/projectblacklight/blacklight/main/template.demo.rb
+      create
+      create  README.md
       create  Rakefile
+      create  .node-version
+      create  .ruby-version
       create  config.ru
       create  .gitignore
+      create  .gitattributes
       create  Gemfile
+         run  git init from "."
+Initialized empty Git repository in /Users/jcoyne85/workspace/sul-dlss/search_app/.git/
       create  app
-      create  app/assets/javascripts/application.js
       create  app/assets/stylesheets/application.css
       create  app/controllers/application_controller.rb
       create  app/helpers/application_helper.rb
+      create  app/jobs/application_job.rb
+      create  app/mailers/application_mailer.rb
+      create  app/models/application_record.rb
       create  app/views/layouts/application.html.erb
+      create  app/views/layouts/mailer.html.erb
+      create  app/views/layouts/mailer.text.erb
+      create  app/views/pwa/manifest.json.erb
+      create  app/views/pwa/service-worker.js
+      create  app/assets/images
       create  app/assets/images/.keep
-      create  app/mailers/.keep
-      create  app/models/.keep
       create  app/controllers/concerns/.keep
+      create  app/models/concerns/.keep
   
 .
 .
@@ -111,7 +122,7 @@ When you run the Rails generator for a new application, you can pass in the name
 1. Create a new, blank Rails application
 
    ```console
-   $ rails new my_new_blacklightapp
+   $ rails new my_new_blacklightapp --css bootstrap
    $ cd my_new_blacklightapp
     ...
    ```
@@ -119,7 +130,7 @@ When you run the Rails generator for a new application, you can pass in the name
 2. Append this line to your application's `Gemfile`
 
     ```ruby
-    gem 'blacklight', ">= 6.1"
+    gem 'blacklight', ">= 7.1"
     ```
 
     then, update the bundle
