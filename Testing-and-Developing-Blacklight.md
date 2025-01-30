@@ -16,7 +16,7 @@ Also, you may also want to pull the latest Blacklight commits.
 
 Update the Solr docker containers. This will provide you the latest Solr image as specified by `SOLR_VERSION` in the `.env` file, which you are free to customize for your needs.
 
-    $ docker-compose pull 
+    $ docker compose pull 
 
 Decide what versions of Ruby and Rails you will test with locally. Make sure the `RAILS_VERSION` environment variable is set appropriately. (To see what versions are already being tested with Blacklight, check out `.github/workflows/ruby.yml`.)
 
@@ -44,7 +44,7 @@ The default `rake` task will re-index test data in solr and re-build the test ap
 
 To spin up Solr in the background:
 
-    $ docker-compose up -d solr
+    $ docker compose up -d solr
 
 To create the dummy test app (in the `.internal_test_app` directory):
 
