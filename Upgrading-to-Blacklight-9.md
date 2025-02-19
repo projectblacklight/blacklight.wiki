@@ -16,7 +16,7 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 ### Tested and known to work
 TODO: Add to this list the release of gem compatible with BL9
 
-1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - Tested and working in 9.x, currently available as 9.0.0.beta1. 
+1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - Tested and working in 9.x as of blacklight_range_limit 9.0
 
 ### Tested and in need of upgrade
 
