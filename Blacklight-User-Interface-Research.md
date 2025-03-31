@@ -1,5 +1,8 @@
 This page is a collection of known reports evaluating aspects of Blacklight’s user interface. Reports using various research methods are appropriate to include here (e.g., usability tests, accessibility evaluations, heuristic inspections, surveys, web analytics, etc.).
 
+> Have reports to share? Please add them here directly if you're able. Else, reach out on [Code4Lib Slack #blacklight channel](https://code4lib.slack.com/archives/C54TB5WDQ) or the [blacklight-development listserv](https://groups.google.com/g/blacklight-development). 
+
+***
 
 ## Study: Blacklight Search UX (2024)
 **https://crkn-rcdr.gitbook.io/user-centered-design/study-blacklight-search-ux**
