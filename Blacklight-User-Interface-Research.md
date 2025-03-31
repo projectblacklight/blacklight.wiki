@@ -33,6 +33,7 @@ This page is a collection of known reports evaluating aspects of Blacklight’s 
 * **Authors**: Candice Wang, Anh Nguyen, Joyce Chapman (Duke)
 * **Methods**: Usability Testing (10 remote/moderated tests); Questionnaire
 * **Platform**: ArcLight 0.x with custom layout / [Duke University Archives & Manuscripts](https://archives.lib.duke.edu)
+* **Blacklight Version**: 7.5.0
 
 ### Aspects Evaluated
 * general page layout intuitiveness (search results, collection pages, component pages)
