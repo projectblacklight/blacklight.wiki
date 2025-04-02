@@ -29,6 +29,33 @@ Have reports to share? Please add them here directly if you're able. Else, reach
 * **Facet Labels**. Ensure facet labels are easy to understand and differentiate. A facet title like "Collections" may be unintuitive.
 * **Date Range Facet**. Place the date range inputs directly under the Date Range facet header.
 
+
+***
+## The American Congress Digital Archives Portal Project White Paper (2022)
+**https://researchrepository.wvu.edu/faculty_publications/3090/** ([Appendix D: usability report](https://researchrepository.wvu.edu/cgi/viewcontent.cgi?article=4026&context=faculty_publications#page=53))
+
+* **Author**: Danielle Emerling (West Virginia University)
+* **Methods**: Usability Testing (20 remote/moderated tests); Questionnaires
+* **Platform**: [American Congress Digital Archives Portal](https://congressarchives.org/) / custom Samvera/non-Hyrax 
+
+### Aspects Evaluated
+* usability of the web interface design, information flow, and information architecture
+* finding a document about a particular organization
+* finding files created by or about a particular person
+* finding files related to a particular subject
+
+### Key Findings / Recommendations
+* **Overall.** Most participants found the site clean, well organized, and intuitive; search limiters (facets) and search bar most
+valuable features. Overall satisfaction rating of 87%. The three tasks had 85%, 95%, 100% success rate.
+* **Search Box & Facets.** Some users didn't realize that the facets and search bar could be used together to refine their search results.
+* **Sort Options**. Participants noted being able to sort results by date or media type would be useful.
+* **Advanced Search**. Several users felt it would be useful to add (not present at time of testing).
+* **Search with Quotation Marks**. Some users attempted searching using quotations, which yielded zero results. Recommended supporting phrase searching using quotes.
+* **Stacking Facets**. Some users found the ability to stack search limiters to be useful, whereas others found this feature to be cumbersome.
+Some suggested that search limiters should refresh for new searches.
+* **Metadata on Search Results**. Some users felt there was too much metadata shown for each search result, decreasing scanablility. Others felt it was adequate.
+* **Facet Label Jargon**. Several users were confused by the naming conventions of search limiters (e.g., coverage, spatial). Review labels for clarity.
+
 ***
 ## ArcLight remote usability test (2020)
 **https://dukespace.lib.duke.edu/items/ce8380b4-757c-4df6-8383-15ce64e6efdc**
