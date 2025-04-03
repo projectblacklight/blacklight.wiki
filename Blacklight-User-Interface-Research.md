@@ -36,7 +36,8 @@ Have reports to share? Please add them here directly if you're able. Else, reach
 
 * **Author**: Danielle Emerling (West Virginia University)
 * **Methods**: Usability Testing (20 remote/moderated tests); Questionnaires
-* **Platform**: [American Congress Digital Archives Portal](https://congressarchives.org/) / custom Samvera/non-Hyrax 
+* **Platform**: [American Congress Digital Archives Portal](https://congressarchives.org/) / custom Samvera/non-Hyrax
+* **Blacklight Version**: 6.x 
 
 ### Aspects Evaluated
 * usability of the web interface design, information flow, and information architecture
