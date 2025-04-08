@@ -37,6 +37,7 @@ None yet
 1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
+1. [blacklight_dynamic_sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
 
 -----------
 
