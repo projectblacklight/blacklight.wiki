@@ -14,9 +14,9 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 **To test a plugin and validate it** Run the plugin with the latest version of blacklight/main.
 
 ### Tested and known to work
-TODO: Add to this list the release of gem compatible with BL9
-
+1. [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy)
 1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - Tested and working in blacklight 9.x pre-releases as of blacklight_range_limit 9.0
+1. [blacklight_dynamic_sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
 
 ### Tested and in need of upgrade
 
@@ -28,7 +28,6 @@ None yet
 
 ### Not yet tested
 
-1. [blacklight-hierarchy](https://github.com/sul-dlss/blacklight-hierarchy)
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
 1. [arclight](https://github.com/projectblacklight/arclight/)
 1. [spotlight](https://github.com/projectblacklight/spotlight)
@@ -37,7 +36,7 @@ None yet
 1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
-1. [blacklight_dynamic_sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
+
 
 -----------
 
