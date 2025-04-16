@@ -19,18 +19,15 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. [blacklight_dynamic_sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
 
 ### Tested and in need of upgrade
-
-None yet
+1. [spotlight](https://github.com/projectblacklight/spotlight) Due to: https://github.com/projectblacklight/spotlight/pull/3429
 
 ### Testing in progress
 
-None yet
+1. [arclight](https://github.com/projectblacklight/arclight/)
 
 ### Not yet tested
 
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
-1. [arclight](https://github.com/projectblacklight/arclight/)
-1. [spotlight](https://github.com/projectblacklight/spotlight)
 1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery)
 1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
 1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
