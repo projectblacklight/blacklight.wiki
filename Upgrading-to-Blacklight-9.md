@@ -23,7 +23,7 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 
 ### Testing in progress
 
-1. [arclight](https://github.com/projectblacklight/arclight/)
+1. [arclight](https://github.com/projectblacklight/arclight/) https://github.com/projectblacklight/arclight/pull/1596
 
 ### Not yet tested
 
