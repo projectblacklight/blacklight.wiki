@@ -25,13 +25,11 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 
 ### Testing in progress
 
-None
+1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
 
 ### Not yet tested
 
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
-
-1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
 1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
