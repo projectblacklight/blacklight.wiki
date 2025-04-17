@@ -18,7 +18,7 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - Tested and working in blacklight 9.x pre-releases as of blacklight_range_limit 9.0
 1. [blacklight_dynamic_sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
 1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery)
-1. [arclight](https://github.com/projectblacklight/arclight/) https://github.com/projectblacklight/arclight/pull/1596
+1. [arclight](https://github.com/projectblacklight/arclight/) https://github.com/projectblacklight/arclight/pull/1596 (needs a release cut)
 
 ### Tested and in need of upgrade
 1. [spotlight](https://github.com/projectblacklight/spotlight) Due to: https://github.com/projectblacklight/spotlight/pull/3429
