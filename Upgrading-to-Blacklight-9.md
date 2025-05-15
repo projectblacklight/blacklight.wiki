@@ -44,3 +44,5 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. The 'catalog/constraints` partial no longer exists.  If you call this in your application, instead `render blacklight_config.view_config(document_index_view_type).constraints_component.new(search_state: search_state)`
 
 1. If you use importmap-rails to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
+
+1. If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
