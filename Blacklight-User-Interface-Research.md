@@ -58,7 +58,46 @@ Some suggested that search limiters should refresh for new searches.
 * **Facet Label Jargon**. Several users were confused by the naming conventions of search limiters (e.g., coverage, spatial). Review labels for clarity.
 
 ***
-## ArcLight remote usability test (2020)
+
+## ArcLight
+
+### Finding Aid Presentation Usability Insights (2023)
+
+* **Authors**: Meg McMahon, Harvard University
+* **Methods**: Remote Moderated Usability Testing (n=14)
+* **Platform**: Duke University and University of Michigan ArcLight Instances 1.x
+
+#### Aspects Evaluated
+* default presentation of search results
+* collection-level metadata and content pages
+* digital material identification and iconography
+* navigation (side and main)
+* restriction messaging
+* box/folder visibility
+* special collections request workflows
+* PDF finding aid usage
+
+#### Key Findings / Recommendations
+* **Grouped by Collection (Search Results)** Participants across institutions preferred the “Grouped by Collection” default for search results. Although it took a moment to interpret, it aligned with the researcher's expectations and improved content scannability.
+    * Recommendation: Use "Grouped by Collection" as the default results view.
+* **Collection Pages** Participants appreciated the breadth of information provided at the collection level, particularly summaries, citations, subject tags, library location, content warnings, and researcher guidance.
+    * Recommendation: Maintain a rich collection overview with citation and access context prominently featured.
+* **Identification of Digital Materials** Participants welcomed digital content but struggled to identify it when iconography was unclear, particularly when icons overlapped (e.g., “digital” + “restricted”) or terms like “selected digital content” were used.
+    * Recommendation: Use clear, distinct labeling for digital content. Avoid ambiguous phrases and conflicting icons.
+* **Iconography Confusion** The use of icons (especially restriction icons) was consistently confusing across both implementations. Even with hover text, many icons are misinterpreted.
+    * Recommendation: Redesign icons with more apparent visual meaning and consider brief, inline text for critical labels, such as “Restricted.”
+* **Restriction Messaging** Messaging regarding restricted content, particularly digital items, was often vague or inconsistent. Participants were unsure what was restricted or how access worked.
+    * Recommendation: Clarify restriction messaging and show it clearly at both the collection and item levels.
+* **Box and Folder Visibility** Users expressed frustration when box/folder information was deeply buried within the interface. When this information was visible, it added valuable clarity.
+    * Recommendation: Prioritize box/folder data earlier in the finding aid experience to support better scannability and citation.
+* **Navigation Complexity** Layered navigation, mixed symbols, and inconsistent linking behavior caused confusion among users. Phrases like “four entries” were often misread as limiting rather than structural.
+    * Recommendation: Simplify navigation and align language with the archival hierarchy. Keep the side navigation and breadcrumbs, but clarify the levels and structure. “I thought there were only four items, not four subseries.” — UM Library Staff.
+* **Special Collections Request Workflow** Participants expected a request workflow similar to e-commerce experiences, with explicit confirmation, item-to-box mapping, and success states.
+    * Recommendation: Implement cart feedback to clarify what is being requested, especially when selecting individual items within a larger container.
+* **PDF Finding Aid Usage** Participants used PDF finding aids not as replacements, but as supplemental tools, particularly for offline use or personal note-taking.
+    * Recommendation: Offer downloadable PDFs where possible and recognize their value in user workflows.
+
+### ArcLight remote usability test (2020)
 **https://dukespace.lib.duke.edu/items/ce8380b4-757c-4df6-8383-15ce64e6efdc**
 
 * **Authors**: Candice Wang, Anh Nguyen, Joyce Chapman (Duke)
@@ -66,7 +105,7 @@ Some suggested that search limiters should refresh for new searches.
 * **Platform**: ArcLight 0.x with custom layout / [Duke University Archives & Manuscripts](https://archives.lib.duke.edu)
 * **Blacklight Version**: 7.5.0
 
-### Aspects Evaluated
+#### Aspects Evaluated
 * general page layout intuitiveness (search results, collection pages, component pages)
 * requesting materials from a specific box
 * “search within collection” vs. “search across collections” scopes
@@ -74,7 +113,7 @@ Some suggested that search limiters should refresh for new searches.
 * hierarchical nav tree vs. contents list
 * locating digital content
 
-### Key Findings / Recommendations
+#### Key Findings / Recommendations
 * **Page Layout**. Mostly intuitive in funneling users to what they need to see; appreciation for having multiple ways to search for and get to the same material. 100% success rate on task finding a given collection using main search box and locating relevant components in it.
 * **Requesting a Box**. Only 30% success rate overall. Counterintuitive and confusing workflow: see a container list in arclight UI > click `Request` (leave arclight UI for separate request system) > read list of collection's requestable containers and remember which one was relevant. Request action should lead directly to the relevant container, else the request system UI should list the contents.
 * **Search Box Scope**. Almost all users successfully changed the search scope dropdown from `this collection` to `all collections` when beginning on a component page and tasked with searching for materials in other collections.
