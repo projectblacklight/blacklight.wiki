@@ -61,7 +61,7 @@ Some suggested that search limiters should refresh for new searches.
 
 ## ArcLight
 
-### Finding Aid Presentation Usability Insights (2023)
+### Arclight Accessibility Usability Insights (2024)
 
 * **Authors**: Meg McMahon, Harvard University
 * **Methods**: Remote Moderated Usability Testing (n=1)
