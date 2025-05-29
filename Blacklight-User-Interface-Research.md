@@ -64,6 +64,40 @@ Some suggested that search limiters should refresh for new searches.
 ### Finding Aid Presentation Usability Insights (2023)
 
 * **Authors**: Meg McMahon, Harvard University
+* **Methods**: Remote Moderated Usability Testing (n=1)
+* **Platform**: University of Michigan ArcLight Instances 1.x
+
+#### Aspects Evaluated
+* screenreader evaluation of the platform
+
+#### Key Findings / Recommendations
+High-Priority Findings
+* Overall Accessibility and Structure. The participant found the Arclight system highly accessible and easy to navigate due to its strong heading structure and logical layout.
+    * Recommendation: Maintain and expand use of well-structured headings to support screenreader navigation.
+* Request Workflow. The process of locating and using the request button was clear and seamless for the participant.
+    * Recommendation: Retain current placement and labeling of request buttons.
+* Breadcrumb Navigation. Breadcrumbs proved essential for efficient navigation within deep collection structures.
+    * Recommendation: Continue use of breadcrumb navigation for orientation and wayfinding.
+* Online Content Identification. The participant was able to reliably identify and access online materials once familiar with the context.
+    * Recommendation: Retain clear markers for online content but address language inconsistencies (see Low-Priority findings).
+Medium-Priority Findings
+* Missing Status Updates After Filtering or Navigation. After applying filters or selecting series links, the participant expected a status announcement confirming their action—none was provided.
+    * Recommendation: Introduce ARIA live region announcements to confirm changes in filtered views or navigation states.
+* Focus Jumping to Bottom on Page Reloads. Selecting a series or item within a collection redirected focus to the bottom of the page rather than the top, disorienting the participant.
+    * Recommendation: Ensure page reloads land focus at the top of new content for screenreader users.
+Low-Priority Findings
+* Search Result Highlights Read Aloud. Screenreader announces highlight text in results, which was perceived as extraneous and unhelpful.
+    * Recommendation: Mark highlight elements as decorative using aria-hidden="true" or similar.
+* Redundant Dropdown Language. The first dropdown filter option (e.g., language) is read aloud multiple times unnecessarily.
+    * Recommendation: Streamline ARIA labels to prevent duplication.
+* Ambiguous Online Content Language. The term “graphic online” was confusing and inaccurate as a label for online availability
+    * Recommendation: Replace with more descriptive language like “Available Online” or “Digital Access.”
+* Confusion Around Online Access vs. Restrictions. Participant was unclear whether items labeled as online required librarian approval due to adjacent restriction messaging.
+    * Recommendation: Clarify when access is immediate versus restricted; align restriction messages with digital access status.
+
+### Finding Aid Presentation Usability Insights (2023)
+
+* **Authors**: Meg McMahon, Harvard University
 * **Methods**: Remote Moderated Usability Testing (n=14)
 * **Platform**: Duke University and University of Michigan ArcLight Instances 1.x
 
