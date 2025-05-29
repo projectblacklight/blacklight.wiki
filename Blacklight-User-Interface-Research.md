@@ -84,18 +84,41 @@ Some suggested that search limiters should refresh for new searches.
 
 ***
 
-## Usability Analysis of the Big Ten Academic Alliance Geoportal: Findings and Recommendations for Improvement of the User Experience (2017)
+## GeoBlacklight
+
+### GeoBlacklight Usability Insights (2023)
+* **Authors**: Meg McMahon, Harvard University
+* **Methods**: Remote Moderated Usability Testing (n=9)
+* **Platform**: GeoBlacklight 3.x, branded for [Harvard University](https://hgl.harvard.edu/)
+
+#### Aspects Evaluated
+* homepage design and data group selection
+* leaflet map on the search results page
+* resource metadata (e.g., dates and authority)
+
+#### Key Findings / Recommendations
+* **Homepage Data Grouping** Participants were confused by the four boxes used to pre-filter search results. They questioned why these groups were chosen and what the categories represented. It is recommended to add a brief explainer text describing the significance of the groups chosen.
+* **Leaflet Map** (Search Results): Initially confusing, the map proved helpful once explored. Participants weren’t sure how it contributed to their search. It is recommended to provide brief guidance text near the map, describing its functionality and how it can be used to navigate search results.
+* **Authority of Sources** Participants—especially advanced researchers—wanted more transparency around the origin of maps and datasets. This included who created them and any associated institutions. It is recommended to add citation trails or bibliographic metadata to convey provenance and reduce uncertainty about bias or credibility.
+    * “I'm not exactly sure who this George Long guy is... but I think, having a trail of bibliography would help me understand that a little bit better.” — Archaeology PhD Candidate.
+* **Grouping Similar Maps** Participants noticed that similar maps appeared multiple times in search results for different years. It is recommended to consider grouping identical maps across years under a single search result with a selectable year range to streamline browsing and improve search clarity.
+* **Date Field Metadata** Users were often unsure if the year shown referred to the map’s date of creation or its publication date. This caused hesitation in evaluating the map's relevance. It is recommended to be explicit about what the date represents. Consider adding tooltips or a label such as "Date Depicted" or “Date Published."
+    * “I guess one thing I'm confused about is that it says the publishing year but... maybe this map is from the thirties, but it wasn't published until the forties.” — Undergraduate Student in Economics.
+* **Date Filtering** Single-value date filters were limiting. Participants expressed interest in filtering results by a range of dates. It is recommended to implement a date range facet to support more flexible and meaningful exploration of time-sensitive materials.
+
+
+### Usability Analysis of the Big Ten Academic Alliance Geoportal: Findings and Recommendations for Improvement of the User Experience (2017)
 
 **https://journal.code4lib.org/articles/12932**
 * **Authors**: Mara Blake (Johns Hopkins), Karen Majewicz (Univ. of Minnesota), Amanda Tickner (Michigan State), Jason Lam (Univ. of Michigan)
 * **Methods**: Usability Testing (16 in-person/moderated); Heuristic Evaluation; Web Analytics
 * **Platform**: GeoBlacklight / [BTAA Geoportal](https://geo.btaa.org/)
 
-### Aspects Evaluated
+#### Aspects Evaluated
 * Search strategies: relative usage of main search box, facets, and map inset
 * Heuristic evaluation categories: features/functionality; homepage; navigation; search; content/text; help; performance
 
-### Key Findings / Recommendations
+#### Key Findings / Recommendations
 * **Keyword Search**. Most problematic feature as searches often did not return expected results (esp. after typing a place name or phrase that did not exist in any metadata records). Web analytics confirmed the vast majority of text searches were place name keywords. Normalize element values for keywords, place names, and authors/publishers. Add synonym files to Solr to facilitate discovery.
 * **Failed Search / No Results Page**. Add more info/suggestions for what else to try.
 * **Facet Order**. The first three facets were expanded by default; users rarely clicked on any others. They found `Institution` and `Collection` facet labels confusing. Emphasize the most useful facets (`Place`, `Data type`, `Subject`, and `Time period`) by putting them first, and set them to display as expanded by default.
