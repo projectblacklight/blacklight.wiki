@@ -61,7 +61,7 @@ Some suggested that search limiters should refresh for new searches.
 
 ## ArcLight
 
-### Arclight Accessibility Usability Insights (2024)
+### ArcLight Accessibility Usability Insights (2024)
 
 * **Authors**: Meg McMahon, Harvard University
 * **Methods**: Remote Moderated Usability Testing (n=1)
@@ -95,7 +95,7 @@ Low-Priority Findings
 * Confusion Around Online Access vs. Restrictions. Participant was unclear whether items labeled as online required librarian approval due to adjacent restriction messaging.
     * Recommendation: Clarify when access is immediate versus restricted; align restriction messages with digital access status.
 
-### Finding Aid Presentation Usability Insights (2023)
+### ArcLight Finding Aid Presentation Usability Insights (2023)
 
 * **Authors**: Meg McMahon, Harvard University
 * **Methods**: Remote Moderated Usability Testing (n=14)
