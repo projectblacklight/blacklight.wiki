@@ -1,10 +1,12 @@
 # Time
 
-Blacklight community calls are the third Wednesday of every month from 11:00 to 11:50 Pacific. Connection information can be found in the #blacklight channel in [code4lib slack](https://code4lib.org/irc/) as a pinned message.
+Blacklight community calls are the third Wednesday of every month from 10:00am to 10:50am Pacific / 1:00pm to 1:50pm Eastern. Connection information can be found in the `#blacklight` channel in [code4lib slack](https://code4lib.org/irc/#slack) as a pinned message.
 
 Click the "pin" in the channel as in this image:
 
-![Screen Shot 2022-02-15 at 12 30 13 PM](https://user-images.githubusercontent.com/2806645/154144100-6c084074-964c-4d98-927f-da11330b8b21.png)
+<img width="477" height="489" alt="Screenshot 2025-07-14 at 1 04 51 PM" src="https://github.com/user-attachments/assets/e1039325-8942-46b7-9473-48a1a5ebd1db" />
+
+
 
 
 # Goal
