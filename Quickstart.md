@@ -163,7 +163,7 @@ See the [install generator file](https://github.com/projectblacklight/blacklight
 4. Run your database migrations to create Blacklight's database tables:
 
     ```console
-    $ rake db:migrate
+    $ ./bin/rails db:migrate
     ```
 
 ## Easy or Hard: After creating your new application
@@ -177,7 +177,7 @@ See the [install generator file](https://github.com/projectblacklight/blacklight
 2. Index some data. You can index test the MARC records provided with Blacklight by running:
 
     ```console
-    $ rake solr:marc:index_test_data
+    $ bundle exec rake solr:marc:index_test_data
     ```
    Depending on the version of Solr you're using, you may see a warning that can be safely ignored:
 
@@ -199,7 +199,7 @@ Visit the catalog at [[http://localhost:3000/catalog]].
 You should see the Blacklight interface with 30 MARC records for testing. Additional MARC records are available from the [[blacklight-data|https://github.com/projectblacklight/blacklight-data]] repository. These can be ingested into Solr using SolrMarc, 
 
 ```console
-$ rake solr:marc:index MARC_FILE=(path to file)
+$ bundle exec rake solr:marc:index MARC_FILE=(path to file)
 ```
 
 Note: To view your newly indexed data in Solr, you must check the "edismax" option at the bottom of the query interface in the Solr Admin, or add the following to the query URL: &defType=edismax
