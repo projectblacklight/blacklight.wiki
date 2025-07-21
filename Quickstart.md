@@ -186,11 +186,11 @@ See the [install generator file](https://github.com/projectblacklight/blacklight
    ```
 3. Start up your application
 
-Since we are using `-css bootstrap` which uses `cssbundling-rails`, we need to start in a way that will start all processes in your `Procfile.dev`, including a CSS compiler. 
+    Since we are using `-css bootstrap` which uses `cssbundling-rails`, we need to start in a way that will start all processes in your `Procfile.dev`, including a CSS compiler. 
 
-```console
-$ ./bin/dev
-```
+    ```console
+    $ ./bin/dev
+    ```
 
 Visit the catalog at [[http://localhost:3000/catalog]]. 
 
