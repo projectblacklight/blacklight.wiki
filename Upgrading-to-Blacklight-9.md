@@ -46,3 +46,5 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. If you use importmap-rails to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
 
 1. If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
+
+1. `Blacklight::Document::Email` and `Blacklight::Document::Sms` have been removed. You may need to modify your `app/models/solr_document.rb` to remove the `use_extension` for these.
