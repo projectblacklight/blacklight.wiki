@@ -47,6 +47,8 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 
 1. If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
 
+1. For SCSS, if you used to `@import 'blacklight-frontend/app/assets/stylesheets/blacklight/blacklight';`, it should now be switched to `@import 'blacklight-frontend/stylesheets/blacklight';`.
+
 1. `Blacklight::Document::Email` and `Blacklight::Document::Sms` have been removed. You may need to modify your `app/models/solr_document.rb` to remove the `use_extension` for these.
 
 1. `Blacklight::ConstraintComponent` now accepts a `Blacklight::ClausePresenter`, rather than a `Blacklight::FacetItemPresenter`
