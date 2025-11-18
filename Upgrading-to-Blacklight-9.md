@@ -56,3 +56,7 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. `Blacklight::DocumentComponent`'s initializer no longer accepts a presenter parameter.  Instead, pass a `Blacklight::DocumentPresenter` to the document parameter.
 
 1. `Blacklight::DocumentTitleComponent`'s initializer no longer accepts a document parameter.  Instead, pass a `Blacklight::DocumentPresenter` to the presenter parameter.
+
+1. **Bootstrap 5** is now _required_. BL8 supported BS4 & BS5, but Bootstrap 4 reached EOL in Jan 2023. If you are upgrading from a Bootstrap 4 app, please consult [Bootstrap's Migrating to v5 docs](https://getbootstrap.com/docs/5.3/migration/#v500). Pay extra attention to all the changes there tagged as `breaking` (there are many).
+
+1. **Customizing CSS**. Following [Bootstrap's CSS evolution](https://getbootstrap.com/docs/5.3/customize/css-variables/), a Blacklight 9 application's styles can be customized without requiring Sass compilation. Previous BL8 Sass variables like `$logo-width` have now been moved to native CSS custom properties (variables) like `var(--bl-logo-width)`. See Blacklight's compiled [blacklight.css](https://github.com/projectblacklight/blacklight/blob/main/app/assets/builds/blacklight.css) file and Bootstrap's compiled [bootstrap.css](https://github.com/twbs/bootstrap/blob/main/dist/css/bootstrap.css) file to see available variables. Note that Bootstrap variables are prefixed with `bs-*` and Blacklight variables have `bl-*`. 
