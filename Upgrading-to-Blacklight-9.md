@@ -67,5 +67,4 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
   - In your facet field configuration, add `include_in_advanced_search: false` for any field that you don't want to appear in the advanced search form
   - If you had added `field.clause_params = { edismax: field.solr_parameters.dup }` to any facet field config to support advanced search in BL8, you can now remove it; the correct `clause_params` will now be automatically set correctly.
   - The default advanced search will display all facet fields, and all possible values for each (`limit: -1`). If any field has too many values for this to be practical, you might consider A) suppressing it with `include_in_advanced_search: false`; B) setting a specific `limit` using `config.advanced_search.form_solr_parameters`; C) [adding a custom view and JS](https://github.com/projectblacklight/blacklight/wiki/Custom-JS-Advanced-Search-Faceting) for multi-select facets. 
-  - See #3742 for more details.
-
+  - See [#3742](https://github.com/projectblacklight/blacklight/pull/3742) for more details.
