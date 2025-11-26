@@ -24,17 +24,17 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
   - The default advanced search will display all facet fields, and all possible values for each (`limit: -1`). If any field has too many values for this to be practical, you might consider A) suppressing it with `include_in_advanced_search: false`; B) setting a specific `limit` using `config.advanced_search.form_solr_parameters`; C) [adding a custom view and JS](https://github.com/projectblacklight/blacklight/wiki/Custom-JS-Advanced-Search-Faceting) for multi-select facets. 
   - See [#3742](https://github.com/projectblacklight/blacklight/pull/3742) for more details.
 
+1. CSS and JS asset names for import
+  - If you use `importmap-rails` to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
+
+  - If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
+
+  - For SCSS, if you used to `@import 'blacklight-frontend/app/assets/stylesheets/blacklight/blacklight';`, it should now be switched to `@import 'blacklight-frontend/stylesheets/blacklight';`.
 
 ### Other Changes
 1. The `shared/header_navbar` partial no longer exists.  If you used this in your application, then `render blacklight_config.header_component.new(blacklight_config: blacklight_config)` instead.
 
 1. The `catalog/constraints` partial no longer exists.  If you call this in your application, instead `render blacklight_config.view_config(document_index_view_type).constraints_component.new(search_state: search_state)`
-
-1. If you use importmap-rails to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
-
-1. If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
-
-1. For SCSS, if you used to `@import 'blacklight-frontend/app/assets/stylesheets/blacklight/blacklight';`, it should now be switched to `@import 'blacklight-frontend/stylesheets/blacklight';`.
 
 1. `Blacklight::Document::Email` and `Blacklight::Document::Sms` have been removed. You may need to modify your `app/models/solr_document.rb` to remove the `use_extension` for these.
 
