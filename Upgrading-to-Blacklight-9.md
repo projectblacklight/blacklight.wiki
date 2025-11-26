@@ -17,19 +17,17 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. **Customizing CSS**. Following [Bootstrap's CSS evolution](https://getbootstrap.com/docs/5.3/customize/css-variables/), a Blacklight 9 application's styles can be customized without requiring Sass compilation. Previous BL8 Sass variables like `$logo-width` have now been moved to native CSS custom properties (variables) like `var(--bl-logo-width)`. See Blacklight's compiled [blacklight.css](https://github.com/projectblacklight/blacklight/blob/main/app/assets/builds/blacklight.css) file and Bootstrap's compiled [bootstrap.css](https://github.com/twbs/bootstrap/blob/main/dist/css/bootstrap.css) file to see available variables. Note that Bootstrap variables are prefixed with `bs-*` and Blacklight variables have `bl-*`. 
 
 1. **Advanced Search**. Blacklight's native/built-in advanced search (available at `/catalog/advanced`) is now enabled by default in BL9. If you were using it in BL8, you may have had to [add some workarounds](https://github.com/projectblacklight/blacklight/wiki/Advanced-Search) to get it to work correctly with different versions of Solr. You can likely remove those workarounds in BL9. Update your `CatalogController` with the [advanced search changes made to BL9's catalog_controller.rb template](https://github.com/projectblacklight/blacklight/pull/3742/files#diff-55fee44cc1e913c0d2eecdc28977c56234b1004cf12012481a767275b1b89bc8) used in the generator.
-  - To turn off advanced search, set `config.advanced_search.enabled = false`
-  - If you had created a separate Solr `advanced` requestHandler for BL8, you can likely remove it and use the default `config.json_solr_path = 'select'`
-  - In your facet field configuration, add `include_in_advanced_search: false` for any field that you don't want to appear in the advanced search form
-  - If you had added `field.clause_params = { edismax: field.solr_parameters.dup }` to any facet field config to support advanced search in BL8, you can now remove it; the correct `clause_params` will now be automatically set correctly.
-  - The default advanced search will display all facet fields, and all possible values for each (`limit: -1`). If any field has too many values for this to be practical, you might consider A) suppressing it with `include_in_advanced_search: false`; B) setting a specific `limit` using `config.advanced_search.form_solr_parameters`; C) [adding a custom view and JS](https://github.com/projectblacklight/blacklight/wiki/Custom-JS-Advanced-Search-Faceting) for multi-select facets. 
-  - See [#3742](https://github.com/projectblacklight/blacklight/pull/3742) for more details.
+    - To turn off advanced search, set `config.advanced_search.enabled = false`
+    - If you had created a separate Solr `advanced` requestHandler for BL8, you can likely remove it and use the default `config.json_solr_path = 'select'`
+    - In your facet field configuration, add `include_in_advanced_search: false` for any field that you don't want to appear in the advanced search form
+    - If you had added `field.clause_params = { edismax: field.solr_parameters.dup }` to any facet field config to support advanced search in BL8, you can now remove it; the correct `clause_params` will now be automatically set correctly.
+    - The default advanced search will display all facet fields, and all possible values for each (`limit: -1`). If any field has too many values for this to be practical, you might consider A) suppressing it with `include_in_advanced_search: false`; B) setting a specific `limit` using `config.advanced_search.form_solr_parameters`; C) [adding a custom view and JS](https://github.com/projectblacklight/blacklight/wiki/Custom-JS-Advanced-Search-Faceting) for multi-select facets. 
+    - See [#3742](https://github.com/projectblacklight/blacklight/pull/3742) for more details.
 
-1. CSS and JS asset names for import
-  - If you use `importmap-rails` to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
-
-  - If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
-
-  - For SCSS, if you used to `@import 'blacklight-frontend/app/assets/stylesheets/blacklight/blacklight';`, it should now be switched to `@import 'blacklight-frontend/stylesheets/blacklight';`.
+1. **CSS and JS asset names for import**
+    - If you use `importmap-rails` to access Blacklight Javascript files, change the line `import 'blacklight'` to `import 'blacklight-frontend'`. (probably in an `application.js` file)
+    - If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
+    - For SCSS, if you used to `@import 'blacklight-frontend/app/assets/stylesheets/blacklight/blacklight';`, it should now be switched to `@import 'blacklight-frontend/stylesheets/blacklight';`.
 
 ### Other Changes
 1. The `shared/header_navbar` partial no longer exists.  If you used this in your application, then `render blacklight_config.header_component.new(blacklight_config: blacklight_config)` instead.
