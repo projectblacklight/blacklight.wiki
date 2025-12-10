@@ -9,7 +9,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [Spotlight](https://github.com/sul-dlss/spotlight) Curated digital collections
 * [GeoBlacklight](https://github.com/geoblacklight/geoblacklight) Discovery and access for geospatial data
 * [ArcLight](https://github.com/projectblacklight/arclight/) Discovery for archival materials
-* [Blacklight Maps](https://github.com/projectblacklight/blacklight-maps)
+* [Blacklight Maps](https://github.com/projectblacklight/blacklight-maps) (currently working in Blacklight 7.x, plans to upgrade in 2026)
 * [Blacklight Heatmaps](https://github.com/sul-dlss/blacklight_heatmaps)
 * [blacklight-oembed](https://github.com/sul-dlss/blacklight-oembed) Embedding oEmbed resources in search results
 * [Blacklight Hierarchy](https://github.com/sul-dlss/blacklight-hierarchy) Hierarchical facets for Blacklight
