@@ -3,7 +3,6 @@
 A few add-ons are are more or less 'officially supported', and all Blacklight developers have commit rights on them. (although some may not have received attention in a while if developers have been busy. Feel free to ask on the list for current status):
 
 * [Advanced search](https://github.com/projectblacklight/blacklight_advanced_search) (similar functionality is available in core Blacklight since version 8.x)
-* [CQL search](https://github.com/projectblacklight/blacklight_cql)
 * [Range limit](https://github.com/projectblacklight/blacklight_range_limit) (can work with years as integers)
 * [Blacklight Gallery](https://github.com/projectblacklight/blacklight-gallery)
 * [Spotlight](https://github.com/sul-dlss/spotlight) Curated digital collections
@@ -28,6 +27,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 * [[Blacklight oEmbed|https://github.com/cbeer/blacklight_oembed]]: [[oEmbed|http://oembed.com]] endpoint that provides framework for allowing third-party sites (Wordpress, Facebook, etc) to embed content given a URL. 
 * [[Blacklight Google Analytics|https://github.com/jronallo/blacklight_google_analytics]]: Quick start for setting up Google Analytics for a Blacklight site, including Event Tracking of Blacklight-specific page elements like facets.
 * [Blacklight Vue](https://github.com/projectblacklight/blacklight-vue)
+* [CQL search](https://github.com/projectblacklight/blacklight_cql)
 
 ## Custom functionality in Blacklight applications
 
