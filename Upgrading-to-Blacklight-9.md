@@ -55,16 +55,16 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery)
 
 
-### Testing in progress
+### Testing in progress / needs release
 
 1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
 1. [arclight](https://github.com/projectblacklight/arclight/) https://github.com/projectblacklight/arclight/pull/1596 (needs a release cut, currently against beta 1)
 1. [spotlight](https://github.com/projectblacklight/spotlight) Due to: https://github.com/projectblacklight/spotlight/pull/3429 (test build failed)
+1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 
 ### Not yet tested
 
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
 1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search) - estimated release in early 2026
-1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
 
