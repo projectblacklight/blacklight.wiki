@@ -4,7 +4,7 @@ A few add-ons are are more or less 'officially supported', and all Blacklight de
 
 * [Advanced search](https://github.com/projectblacklight/blacklight_advanced_search)
 * [CQL search](https://github.com/projectblacklight/blacklight_cql)
-* [Date range limit](https://github.com/projectblacklight/blacklight_range_limit)
+* [Range limit](https://github.com/projectblacklight/blacklight_range_limit)
 * [Blacklight Gallery](https://github.com/projectblacklight/blacklight-gallery)
 * [Spotlight](https://github.com/sul-dlss/spotlight) Curated digital collections
 * [GeoBlacklight](https://github.com/geoblacklight/geoblacklight) Discovery and access for geospatial data
