@@ -53,19 +53,18 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. [blacklight_range_limit](https://github.com/projectblacklight/blacklight_range_limit) - Tested and working in blacklight 9.x pre-releases as of blacklight_range_limit 9.0
 1. [blacklight_dynamic_sitemap](https://github.com/sul-dlss/blacklight_dynamic_sitemap)
 1. [blacklight-gallery](https://github.com/projectblacklight/blacklight-gallery)
-1. [arclight](https://github.com/projectblacklight/arclight/) https://github.com/projectblacklight/arclight/pull/1596 (needs a release cut)
 
-### Tested and in need of upgrade
-1. [spotlight](https://github.com/projectblacklight/spotlight) Due to: https://github.com/projectblacklight/spotlight/pull/3429
 
 ### Testing in progress
 
 1. [blacklight_marc](https://github.com/projectblacklight/blacklight_marc)
+1. [arclight](https://github.com/projectblacklight/arclight/) https://github.com/projectblacklight/arclight/pull/1596 (needs a release cut, currently against beta 1)
+1. [spotlight](https://github.com/projectblacklight/spotlight) Due to: https://github.com/projectblacklight/spotlight/pull/3429 (test build failed)
 
 ### Not yet tested
 
 1. [blacklight_oai_provider](https://github.com/projectblacklight/blacklight_oai_provider)
-1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search)
+1. [blacklight_iiif_search](https://github.com/boston-library/blacklight_iiif_search) - estimated release in early 2026
 1. [blacklight_advanced_search](https://github.com/projectblacklight/blacklight_advanced_search) - release needed
 1. [geoblacklight](https://github.com/geoblacklight/geoblacklight) - a number of UI issues, in progress PR open
 
