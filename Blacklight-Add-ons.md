@@ -2,9 +2,9 @@
 
 A few add-ons are are more or less 'officially supported', and all Blacklight developers have commit rights on them. (although some may not have received attention in a while if developers have been busy. Feel free to ask on the list for current status):
 
-* [Advanced search](https://github.com/projectblacklight/blacklight_advanced_search)
+* [Advanced search](https://github.com/projectblacklight/blacklight_advanced_search) (similar functionality is available in core Blacklight since version 8.x)
 * [CQL search](https://github.com/projectblacklight/blacklight_cql)
-* [Range limit](https://github.com/projectblacklight/blacklight_range_limit)
+* [Range limit](https://github.com/projectblacklight/blacklight_range_limit) (can work with years as integers)
 * [Blacklight Gallery](https://github.com/projectblacklight/blacklight-gallery)
 * [Spotlight](https://github.com/sul-dlss/spotlight) Curated digital collections
 * [GeoBlacklight](https://github.com/geoblacklight/geoblacklight) Discovery and access for geospatial data
