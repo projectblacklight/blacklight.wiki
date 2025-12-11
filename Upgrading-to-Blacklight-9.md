@@ -29,6 +29,13 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
     - If you used to use `import 'blacklight-frontend/app/assets/javascripts/blacklight/blacklight'`, it should now be switched to `import 'blacklight-frontend'`
     - For SCSS, if you used to `@import 'blacklight-frontend/app/assets/stylesheets/blacklight/blacklight';`, it should now be switched to `@import 'blacklight-frontend/stylesheets/blacklight';`.
 
+1. **Rendering Pipeline.**
+The [rendering pipeline now always returns an array](https://github.com/projectblacklight/blacklight/pull/3743). Furthermore, the join step is no longer run by default, which means that multi-valued fields are not combined into a single string. Instead, a `dd` element is rendered for each value in a multi-valued field. If you want to preserve the joining behavior, you can opt into it with:
+The join step is optional and no longer runs by default. Opt in with:
+    - a `join: true` option on the field config,
+    - a `join: true` option passed to the field presenter
+    - `separator_options` on the field config.
+
 ### Other Changes
 1. The `shared/header_navbar` partial no longer exists.  If you used this in your application, then `render blacklight_config.header_component.new(blacklight_config: blacklight_config)` instead.
 
@@ -41,6 +48,7 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 1. `Blacklight::DocumentComponent`'s initializer no longer accepts a presenter parameter.  Instead, pass a `Blacklight::DocumentPresenter` to the document parameter.
 
 1. `Blacklight::DocumentTitleComponent`'s initializer no longer accepts a document parameter.  Instead, pass a `Blacklight::DocumentPresenter` to the presenter parameter.
+
 
 -----------
 
