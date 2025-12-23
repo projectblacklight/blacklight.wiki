@@ -31,7 +31,6 @@ Blacklight 9 includes some backwards-incompatible changes. Follow this guide to 
 
 1. **Rendering Pipeline.**
 The [rendering pipeline now always returns an array](https://github.com/projectblacklight/blacklight/pull/3743). Furthermore, the join step is no longer run by default, which means that multi-valued fields are not combined into a single string. Instead, a `dd` element is rendered for each value in a multi-valued field. If you want to preserve the joining behavior, you can opt into it with:
-The join step is optional and no longer runs by default. Opt in with:
     - a `join: true` option on the field config,
     - a `join: true` option passed to the field presenter
     - `separator_options` on the field config.
