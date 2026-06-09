@@ -26,9 +26,9 @@ Before releasing, ensure that you're on the main branch.
 
     * (**For Blacklight 7**, use `npm run js-compile-bundle` instead of `bundle exec rake build:npm`)
 
-    * Note that running `npm publish` tags the release as `latest`, which we only want to happen for releases within the current major version. You can fix this via e.g. `$ npm dist-tag add blacklight-frontend@9.0.0 latest`
+    * Note that running `npm publish` tags the release as `latest`, which we only want to happen for releases within the current major version. So if you're publishing a new release of an older Blacklight version, you can fix this via e.g. `$ npm dist-tag add blacklight-frontend@9.0.0 latest`
 
-    * If you are a blacklight committer who does not have privileges to release the ruby gem or npm package, ask someone else who does to add you!
+    * If you are a Blacklight committer who does not have privileges to release the ruby gem or npm package, ask someone else who does to add you!
 
       * https://rubygems.org/gems/blacklight/
       * https://www.npmjs.com/package/blacklight-frontend
