@@ -19,13 +19,16 @@ Before releasing, ensure that you're on the main branch.
       ```bash
       $ bundle exec rake release
       $ bundle exec rake build:npm
+      $ npm login
       $ npm publish
       ```
     The npm build step is necessary before publishing, because it creates some artifacts that are required. 
 
-    * (For Blacklight 7, it may be `npm run js-compile-bundle` instead of `bundle exec rake build:npm`)
+    * (**For Blacklight 7**, use `npm run js-compile-bundle` instead of `bundle exec rake build:npm`)
 
-    * If you are a blacklight committer who does not privileges to release ruby gem or npm package, ask someone else who does to add you!
+    * Note that running `npm publish` tags the release as `latest`, which we only want to happen for releases within the current major version. You can fix this via e.g. `$ npm dist-tag add blacklight-frontend@9.0.0 latest`
+
+    * If you are a blacklight committer who does not have privileges to release the ruby gem or npm package, ask someone else who does to add you!
 
       * https://rubygems.org/gems/blacklight/
       * https://www.npmjs.com/package/blacklight-frontend
