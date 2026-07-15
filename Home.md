@@ -91,6 +91,8 @@ There are many ways to override Blacklight's out-of-the-box user experience and 
 - [["raw" JSON API|Legacy-JSON-API]]
 
 ## Support
+
+### Communication
 Don't be scared to ask a question on the `#blacklight` channel in the [Code4Lib Slack team](http://code4lib.slack.com). If you're not on Code4Lib Slack, you can [request an invitation](http://code4lib.org/slack). This is the primary place where conversation takes place.
 
 We appreciate you checking the documentation first and asking an educated question, but don't beat your head against the wall -- sometimes the existing documentation may be out of date and inaccurate.
@@ -102,9 +104,29 @@ In order to reduce spam, the first time you post your email will be held in a mo
 * [[Mailing List|http://groups.google.com/group/blacklight-development]]
 * [[Monthly Community Call|https://github.com/projectblacklight/blacklight/wiki/Blacklight-Community-Call]]
 
+### Versions Supported
+The Blacklight community actively supports the most current version of Blacklight. This support includes bug fixes, code refactoring to accommodate evolving dependencies, and new feature development.
+
+After a new version is released, there is no active support for previous versions. All versions preceding the current version can be effectively considered "End of Life," though no specific EOL date will be assigned. Community members may still patch or backport features to previous versions as per their needs, but it should not be expected.
+
+
 ## Contributing to Blacklight
 
+### Roles
+**Contributor**: Anyone is welcome to contribute to the Blacklight project. You can participate in Blacklight Community discussions, and provide pull requests, documentation, suggestions, and criticism. 
+
+**Committer**: A committer is a contributor who has write access to the code repository, and the role carries some expectations around engagement in community discussions, code review, and maintenance. See [Becoming a Committer](https://github.com/projectblacklight/blacklight/wiki/Contributing-to-Blacklight#becoming-a-committer).
+
+### Decision-Making
+Priorities for Blacklight are often discussed at the monthly Community Call and annual Blacklight Summit. They are generally based around the needs of participating institutions. Significant changes are expected to be vetted in consultation with the community via the Community Call, Slack, mailing list, and discussions on GitHub issues or pull requests. Decisions are typically indicated in the form of whether or not PRs get approved and merged by committers.
+
+The [Blacklight Community Call](https://github.com/projectblacklight/blacklight/wiki/Blacklight-Community-Call) can help answer questions, brainstorm new initiatives, and identify challenges for future prioritization. The annual Blacklight Summit ([example from 2025](https://sites.google.com/stanford.edu/blacklightsummit2025/home)) is a moment for the community to present initiatives at their institutions, learn more about specific issues, and engage in conversation with colleagues from other institutions.
+
+A Blacklight Usability Working Group was also formed in July 2026. This group will be a good place to propose, discuss, and help steer new feature development.
+
+### More About Contributing to Blacklight
 * [[Contributing to Blacklight]]
+* [Pull Requests for Blacklight](https://github.com/projectblacklight/blacklight/blob/main/CONTRIBUTING.md#making-your-changes)
 * [[How to release a version]]
 * [[Testing and Developing Blacklight]]
 
