@@ -1,5 +1,3 @@
-# Vector and hybrid search
-
 This recipe changes a stock Blacklight 9 install so it can run **vector (semantic) search** against Solr dense vector fields. A second part adds **hybrid search**, which combines keyword and vector results. It follows the approach used in [sul-dlss-labs/semantic-search](https://github.com/sul-dlss-labs/semantic-search) (see [`search_builder.rb`](https://github.com/sul-dlss-labs/semantic-search/blob/main/webapp/app/models/search_builder.rb)).
 
 Blacklight needs no patches for any of this. The work is done by:
