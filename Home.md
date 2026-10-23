@@ -81,6 +81,7 @@ There are many ways to override Blacklight's out-of-the-box user experience and 
 
 ### Other Customizations
 * [[User Authentication]]: Connecting Blacklight with an existing Authentication system
+* [[Vector and Hybrid search]]
 
 ### Other Plugins
 * There are lots of plugins and add-ons, documented [here](https://github.com/projectblacklight/blacklight/wiki/Blacklight-Add-ons).
