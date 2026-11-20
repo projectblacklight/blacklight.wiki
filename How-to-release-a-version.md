@@ -49,7 +49,7 @@ Before releasing, ensure that you're on the main branch.
 
       ### Tested dependencies
       
-      This version of Blacklight works on Ruby on Rails 6.1 - 7.0. (This can be found in https://github.com/projectblacklight/blacklight/blob/main/.github/workflows/ruby.yml)
+      This version of Blacklight works on Ruby on Rails 6.1 - 7.0. (This can be found in https://github.com/projectblacklight/blacklight/blob/main/.github/matrix.json)
       ```
       
 
