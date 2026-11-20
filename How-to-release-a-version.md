@@ -10,16 +10,18 @@ Before releasing, ensure that you're on the main branch.
 
      For pre-releases, rubygems versions look like eg `3.0.0.beta1`, but npm package versions (which don't allow a fourth period) look like `3.0.0-beta1`. 
 
+    Then run `npm install` so `package-lock.json` picks up the new version, and commit all three files. (`rake release` refuses to run if the working tree isn't clean, and `npm install` would otherwise change the lockfile partway through the release.)
+
 1. Release the gem and npm package
       ```bash
-      $ bundle exec rake release
-      $ bundle exec rake build:npm
       $ npm login
-      $ npm publish
+      $ bundle exec rake release
       ```
-    The npm build step is necessary before publishing, because it creates some artifacts that are required. 
+    For Blacklight 8 and later, `rake release` does everything: it builds the JavaScript (`build:npm`), builds the gem, tags and pushes the release, pushes the gem to rubygems.org, and runs `npm publish`. To skip the npm step, use `npm_push=no bundle exec rake release`.
 
-    * (**For Blacklight 7**, use `npm run js-compile-bundle` instead of `bundle exec rake build:npm`)
+    * If your rubygems.org account has MFA enabled, the gem push will fail when it can't prompt for a code (for example when run by a script or agent). The tag is already pushed at that point, so finish with `gem push pkg/blacklight-{version}.gem --otp {code}` and then `npm publish`.
+
+    * **For Blacklight 7**, `rake release` doesn't publish to npm. Afterwards run `npm run js-compile-bundle` and then `npm publish`.
 
     * Note that running `npm publish` tags the release as `latest`, which we only want to happen for releases within the current major version. So if you're publishing a new release of an older Blacklight version, you can fix this via e.g. `$ npm dist-tag add blacklight-frontend@9.0.0 latest`
 
